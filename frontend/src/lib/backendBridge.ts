@@ -495,3 +495,342 @@ export async function decideImpactAnalysis(
     return { ok: false, status: 503, message: err instanceof Error ? err.message : '网络异常' };
   }
 }
+
+/* ============================================================================
+ * Scientific Model Gateway, Persisted Campaigns, Real Wet-Lab CSV & 5-Step Agent
+ * ============================================================================ */
+
+export interface GatewayModelEntry {
+  model_id: string;
+  name: string;
+  zh_name: string;
+  category: string;
+  status: 'active' | 'fixed_reference_only' | 'gated_offline' | 'offline_eval_only';
+  production_eligible: boolean;
+  provenance_tier: ProvenanceTier;
+  surrogate_provenance_tier?: ProvenanceTier;
+  modalities: string[];
+  description_zh: string;
+  evidence_note: string;
+}
+
+export interface ModelGatewayCatalog {
+  gateway_version: string;
+  domain_focus: string;
+  supported_modalities: string[];
+  models: GatewayModelEntry[];
+}
+
+export interface ServerWetLabRecord {
+  record_id: string;
+  program_id: string;
+  candidate_id: string;
+  round_num: number;
+  mutation_tokens: string[];
+  spr_kd_nm: number;
+  cho_titer_g_l: number;
+  cell_ic50_nm: number;
+  sec_monomer_pct: number;
+  outcome: 'pass' | 'fail';
+  source_kind: 'csv_import' | 'manual_entry' | 'sample_seed';
+  fail_note?: string | null;
+  recorded_by: string;
+  recorded_role: string;
+  recorded_at: string;
+}
+
+export interface ServerWetLabSummary {
+  total_records: number;
+  real_measured_records: number;
+  sample_seed_records: number;
+  pass_count: number;
+  fail_count: number;
+  failed_mutations: string[];
+  has_real_wetlab_evidence: boolean;
+}
+
+export interface ServerDiscoveryCampaign {
+  campaign_id: string;
+  program_id: string;
+  round_num: number;
+  engine_id: string;
+  engine_label: string;
+  dossier_version: number;
+  config: Record<string, unknown>;
+  funnel: {
+    l1_generated: number;
+    l2_naturalness_passed: number;
+    l3_liability_passed: number;
+    l4_pi_and_developable: number;
+    top_wetlab_queue: number;
+  };
+  failure_attribution: {
+    total_eliminated: number;
+    single_cause: number;
+    multi_cause: number;
+    by_factor: Record<string, number>;
+    top_hotspots: { motif: string; count: number }[];
+  };
+  wetlab_feedback_applied: {
+    records_used: number;
+    failed_mutations_penalized: string[];
+    candidates_penalized: number;
+  };
+  pareto_count: number;
+  top_picks: {
+    candidate_id: string;
+    round_num: number;
+    mutation_tokens: string[];
+    computed_biophysics: {
+      pi: number;
+      gravy: number;
+      e01_percent: number;
+      high_risk_hotspots: number;
+      total_liabilities: number;
+    };
+    surrogate_predictions: {
+      affinity_proxy_iptm: number;
+      cho_titer_proxy_g_l: number;
+      naturalness_proxy: number;
+      mhc2_hydrophobic_risk_proxy: number;
+    };
+    cmc_developability_score: number;
+    weighted_utility: number;
+    wetlab_penalty_applied: number;
+    shared_failed_mutations: string[];
+  }[];
+  created_at: string;
+}
+
+export interface ScientificAgentStep {
+  step: number;
+  code: string;
+  title: string;
+  status: 'completed' | 'warning' | 'awaiting_human';
+  provenance_tier: ProvenanceTier;
+  summary: string;
+  details: Record<string, unknown>;
+}
+
+export interface ScientificAgentRunRecord {
+  run_id: string;
+  program_id: string;
+  molecule_name: string;
+  modality: string;
+  goal_text: string;
+  campaign_id: string;
+  linked_assessment_id: string | null;
+  evidence_verdict: string;
+  evidence_verdict_label: string;
+  steps: ScientificAgentStep[];
+  recommended_actions: string[];
+  top_candidates: {
+    candidate_id: string;
+    mutations: string[];
+    pi: number;
+    utility: number;
+    affinity_proxy: number;
+    titer_proxy: number;
+  }[];
+  created_by: string;
+  created_role: string;
+  created_at: string;
+}
+
+export async function fetchModelGatewayCatalog(
+  role: RoleId,
+  actorName: string
+): Promise<ModelGatewayCatalog | null> {
+  if (!qmsApiBase || role === 'sponsor') return null;
+  try {
+    const res = await fetch(`${qmsApiBase}/model-gateway/catalog`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'X-Actor-Role': role, 'X-Actor-Name': actorName },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as ModelGatewayCatalog;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchServerCampaigns(
+  role: RoleId,
+  actorName: string,
+  programId: string
+): Promise<ServerDiscoveryCampaign[]> {
+  if (!qmsApiBase || role === 'sponsor') return [];
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/discovery/campaigns`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'X-Actor-Role': role, 'X-Actor-Name': actorName },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.items) ? (data.items as ServerDiscoveryCampaign[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function runServerDiscoveryCampaign(
+  role: RoleId,
+  actorName: string,
+  programId: string,
+  payload: Record<string, unknown>
+): Promise<{ ok: boolean; status: number; message: string; campaign?: ServerDiscoveryCampaign }> {
+  if (!qmsApiBase) return { ok: false, status: 503, message: '未连接 FastAPI 后端' };
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/discovery/campaigns`, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-Actor-Role': role,
+        'X-Actor-Name': actorName,
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await res.json().catch(() => ({}));
+    return {
+      ok: res.ok,
+      status: res.status,
+      message: data?.message || data?.detail || `HTTP ${res.status}`,
+      campaign: data?.campaign as ServerDiscoveryCampaign | undefined,
+    };
+  } catch (err) {
+    return { ok: false, status: 503, message: err instanceof Error ? err.message : '网络异常' };
+  }
+}
+
+export async function fetchServerWetLabRecords(
+  role: RoleId,
+  actorName: string,
+  programId: string
+): Promise<{ items: ServerWetLabRecord[]; summary: ServerWetLabSummary } | null> {
+  if (!qmsApiBase || role === 'sponsor') return null;
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/discovery/wetlab-records`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'X-Actor-Role': role, 'X-Actor-Name': actorName },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return {
+      items: Array.isArray(data?.items) ? (data.items as ServerWetLabRecord[]) : [],
+      summary: data?.summary as ServerWetLabSummary,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function ingestServerWetLabRecords(
+  role: RoleId,
+  actorName: string,
+  programId: string,
+  body: Record<string, unknown>
+): Promise<{
+  ok: boolean;
+  status: number;
+  message: string;
+  items?: ServerWetLabRecord[];
+  inserted_count?: number;
+  summary?: ServerWetLabSummary;
+  program?: CrdmoProgram;
+}> {
+  if (!qmsApiBase) return { ok: false, status: 503, message: '未连接 FastAPI 后端' };
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/discovery/wetlab-records`, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-Actor-Role': role,
+        'X-Actor-Name': actorName,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await res.json().catch(() => ({}));
+    return {
+      ok: res.ok,
+      status: res.status,
+      message: data?.message || data?.detail || `HTTP ${res.status}`,
+      items: Array.isArray(data?.items) ? (data.items as ServerWetLabRecord[]) : undefined,
+      inserted_count: typeof data?.inserted_count === 'number' ? data.inserted_count : undefined,
+      summary: data?.summary as ServerWetLabSummary | undefined,
+      program: data?.program ? normalizeServerProgram(data.program as CrdmoProgram) : undefined,
+    };
+  } catch (err) {
+    return { ok: false, status: 503, message: err instanceof Error ? err.message : '网络异常' };
+  }
+}
+
+export async function fetchScientificAgentRuns(
+  role: RoleId,
+  actorName: string,
+  programId: string
+): Promise<ScientificAgentRunRecord[]> {
+  if (!qmsApiBase || role === 'sponsor') return [];
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/scientific-agent/runs`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'X-Actor-Role': role, 'X-Actor-Name': actorName },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.items) ? (data.items as ScientificAgentRunRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function runScientificAgentWorkflow(
+  role: RoleId,
+  actorName: string,
+  programId: string,
+  goal: string,
+  createImpactDraft = true
+): Promise<{
+  ok: boolean;
+  status: number;
+  message: string;
+  run?: ScientificAgentRunRecord;
+  campaign?: ServerDiscoveryCampaign;
+  assessment?: ImpactAssessmentRecord | null;
+}> {
+  if (!qmsApiBase) return { ok: false, status: 503, message: '未连接 FastAPI 后端' };
+  try {
+    const res = await fetch(`${qmsApiBase}/programs/${encodeURIComponent(programId)}/scientific-agent/run`, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-Actor-Role': role,
+        'X-Actor-Name': actorName,
+      },
+      body: JSON.stringify({ goal, create_impact_draft: createImpactDraft }),
+      signal: AbortSignal.timeout(12000),
+    });
+    const data = await res.json().catch(() => ({}));
+    return {
+      ok: res.ok,
+      status: res.status,
+      message: data?.message || data?.detail || `HTTP ${res.status}`,
+      run: data?.run as ScientificAgentRunRecord | undefined,
+      campaign: data?.campaign as ServerDiscoveryCampaign | undefined,
+      assessment: (data?.assessment as ImpactAssessmentRecord | null) ?? null,
+    };
+  } catch (err) {
+    return { ok: false, status: 503, message: err instanceof Error ? err.message : '网络异常' };
+  }
+}

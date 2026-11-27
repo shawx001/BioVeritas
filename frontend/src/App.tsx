@@ -13,6 +13,7 @@ import {
   Layers,
   RefreshCw,
   ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import type {
   ActionResult,
@@ -86,6 +87,7 @@ import { QaStageView, ValidationStageView } from './components/QaValidationStage
 import { AgentCopilotDrawer, AuditLedgerModal } from './components/AgentAuditPanels';
 import { CrossStageImpactPanel } from './components/CrossStageImpactPanel';
 import { RegulatoryGlossaryModal } from './components/ProvenanceBadge';
+import { ScientificAgentPanel } from './components/ScientificAgentPanel';
 import type { StoryDemoSpec } from './lib/regulatoryTerms';
 import type { CampaignSubTab } from './components/AiDiscoveryCampaign';
 import type { InSilicoCampaignResult, TradeoffPresetId } from './lib/inSilicoDiscovery';
@@ -118,6 +120,7 @@ export function App() {
   const [showAuditModal, setShowAuditModal] = useState(false);
   const [showGlossaryModal, setShowGlossaryModal] = useState(false);
   const [showImpactPanel, setShowImpactPanel] = useState(false);
+  const [showScientificAgent, setShowScientificAgent] = useState(false);
   const [copilotSeedPrompt, setCopilotSeedPrompt] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastBanner | null>(null);
   const [campaignSnapshot, setCampaignSnapshot] = useState<InSilicoCampaignResult | null>(null);
@@ -348,7 +351,7 @@ export function App() {
                 <div className="text-sm font-semibold tracking-tight flex items-center gap-1.5">
                   BioVeritas
                   <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/10 text-teal-200 whitespace-nowrap">
-                    Quality Intelligence
+                    Biologics Intelligence
                   </span>
                 </div>
               </div>
@@ -570,6 +573,23 @@ export function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowScientificAgent((prev) => !prev);
+                    setTimeout(() => {
+                      document.getElementById('scientific-agent-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 80);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
+                    showScientificAgent
+                      ? 'bg-slate-900 text-teal-200 border-slate-900'
+                      : 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  5 步科研 Agent
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -814,6 +834,23 @@ export function App() {
               </aside>
 
               <section className="lg:col-span-9 space-y-5">
+                {showScientificAgent && (
+                  <ScientificAgentPanel
+                    program={activeProgram}
+                    activeRole={activeRole}
+                    backendConnected={health.connected}
+                    onOpenImpactCard={() => {
+                      setShowImpactPanel(true);
+                      setTimeout(() => {
+                        document.getElementById('cross-stage-impact-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 100);
+                    }}
+                    onAskCopilot={(prompt) => {
+                      setCopilotSeedPrompt(prompt);
+                      setShowAgentDrawer(true);
+                    }}
+                  />
+                )}
                 {showImpactPanel && (
                   <CrossStageImpactPanel
                     program={activeProgram}
@@ -876,6 +913,16 @@ export function App() {
                     externalPreset={agentPresetRequest}
                     externalSubTab={agentSubTabRequest}
                     onCampaignComputed={setCampaignSnapshot}
+                    onProgramUpdated={(updated, msg) => {
+                      setPrograms((prev) => prev.map((p) => (p.program_id === updated.program_id ? updated : p)));
+                      setToast({ ok: true, status: 201, message: msg });
+                    }}
+                    onOpenScientificAgent={() => {
+                      setShowScientificAgent(true);
+                      setTimeout(() => {
+                        document.getElementById('scientific-agent-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 80);
+                    }}
                   />
                 )}
 

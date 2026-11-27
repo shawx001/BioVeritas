@@ -1,7 +1,7 @@
 """SQLAlchemy Core tables for the dossier, its immutable revisions and certificates."""
 
 from sqlalchemy import (
-    JSON, CheckConstraint, Column, ForeignKey, ForeignKeyConstraint, Integer,
+    Float, JSON, CheckConstraint, Column, ForeignKey, ForeignKeyConstraint, Integer,
     MetaData, String, Table, Text, UniqueConstraint,
 )
 
@@ -72,6 +72,53 @@ impact_assessments = Table(
     Column("decided_at", String, nullable=True),
     Column("decision_rationale", Text, nullable=True),
     UniqueConstraint("program_id", "idempotency_key"),
+)
+
+discovery_campaigns = Table(
+    "discovery_campaigns", metadata,
+    Column("campaign_id", String, primary_key=True),
+    Column("program_id", ForeignKey("programs.program_id"), nullable=False),
+    Column("round_num", Integer, nullable=False),
+    Column("engine_id", String, nullable=False),
+    Column("dossier_version", Integer, nullable=False),
+    Column("config_json", JSON, nullable=False),
+    Column("result_json", JSON, nullable=False),
+    Column("created_by", String, nullable=False),
+    Column("created_role", String, nullable=False),
+    Column("created_at", String, nullable=False),
+)
+
+wetlab_records = Table(
+    "wetlab_records", metadata,
+    Column("record_id", String, primary_key=True),
+    Column("program_id", ForeignKey("programs.program_id"), nullable=False),
+    Column("candidate_id", String, nullable=False),
+    Column("round_num", Integer, nullable=False),
+    Column("mutation_tokens_json", JSON, nullable=False),
+    Column("spr_kd_nm", Float, nullable=False),
+    Column("cho_titer_g_l", Float, nullable=False),
+    Column("cell_ic50_nm", Float, nullable=False),
+    Column("sec_monomer_pct", Float, nullable=False),
+    Column("outcome", String, nullable=False),
+    Column("source_kind", String, nullable=False),
+    Column("fail_note", Text, nullable=True),
+    Column("recorded_by", String, nullable=False),
+    Column("recorded_role", String, nullable=False),
+    Column("recorded_at", String, nullable=False),
+)
+
+scientific_agent_runs = Table(
+    "scientific_agent_runs", metadata,
+    Column("run_id", String, primary_key=True),
+    Column("program_id", ForeignKey("programs.program_id"), nullable=False),
+    Column("goal_text", Text, nullable=False),
+    Column("campaign_id", String, nullable=True),
+    Column("assessment_id", String, nullable=True),
+    Column("status", String, nullable=False),
+    Column("payload_json", JSON, nullable=False),
+    Column("created_by", String, nullable=False),
+    Column("created_role", String, nullable=False),
+    Column("created_at", String, nullable=False),
 )
 
 

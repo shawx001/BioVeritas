@@ -37,7 +37,7 @@ export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
           setOpen((v) => !v);
         }}
         title="点击查看数据来源、版本、时间与计算方式"
-        className={`inline-flex items-center gap-1 rounded-full border font-medium transition-colors cursor-pointer ${
+        className={`inline-flex items-center gap-1 rounded-full border font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
           compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[11px]'
         } ${meta.badgeClass}`}
       >

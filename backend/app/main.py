@@ -17,9 +17,14 @@ from .services import quality, records
 from .services.gemini_copilot import ask_copilot, get_gemini_model, is_gemini_configured
 from .services.gpu_bio_models import fixed_inference, latest_reference, reference_check
 from .services.impact_analysis import build_impact_assessment
+from .services.model_gateway import (
+    get_gateway_catalog, parse_wetlab_csv, run_gateway_campaign,
+    sample_wetlab_seed_rows, summarize_wetlab_records,
+)
 from .services.reference_identity import catalog_comparison
 from .services.reference_distributions import reference_distributions
 from .services.regulatory_terms import get_regulatory_dictionary
+from .services.scientific_agent import execute_scientific_agent_workflow
 
 PREFIX="/api/v3"
 BASE="/programs/{program_id}/"
@@ -184,6 +189,137 @@ def create_app(database_url=None):
     def regulatory_terms(identity=Depends(actor_info)):
         return get_regulatory_dictionary()
 
+    @app.get(PREFIX+"/model-gateway/catalog")
+    def model_gateway_catalog(identity=Depends(actor_info)):
+        if identity[0]=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        return get_gateway_catalog()
+
+    @app.get(PREFIX+"/programs/{program_id}/discovery/campaigns")
+    def list_campaigns(program_id:str,identity=Depends(actor_info)):
+        if identity[0]=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        get(program_id)
+        return dict(ok=True,items=store.list_discovery_campaigns(program_id))
+
+    @app.post(PREFIX+"/programs/{program_id}/discovery/campaigns",status_code=201)
+    def create_campaign(program_id:str,body:dict=Body(default_factory=dict),identity=Depends(actor_info)):
+        role,actor=identity
+        if role=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        p=get(program_id)
+        wl=store.list_wetlab_records(program_id)
+        cfg=body.get("config") if isinstance(body.get("config"),dict) else body
+        wts=body.get("weights") if isinstance(body.get("weights"),dict) else None
+        result=run_gateway_campaign(p,config=cfg,weights=wts,wetlab_records=wl)
+        db_row={
+            "campaign_id":result["campaign_id"],
+            "program_id":program_id,
+            "round_num":result["round_num"],
+            "engine_id":result["engine_id"],
+            "dossier_version":result["dossier_version"],
+            "config_json":result["config"],
+            "result_json":result,
+            "created_by":actor,
+            "created_role":role,
+            "created_at":result["created_at"],
+        }
+        saved=store.save_discovery_campaign(db_row)
+        return envelope(201,"Rule-driven discovery campaign persisted via Scientific Model Gateway",campaign=saved)
+
+    @app.get(PREFIX+"/programs/{program_id}/discovery/wetlab-records")
+    def get_wetlab_records(program_id:str,identity=Depends(actor_info)):
+        if identity[0]=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        get(program_id)
+        rows=store.list_wetlab_records(program_id)
+        return dict(ok=True,items=rows,summary=summarize_wetlab_records(rows))
+
+    @app.post(PREFIX+"/programs/{program_id}/discovery/wetlab-records",status_code=201)
+    def post_wetlab_records(program_id:str,body:dict=Body(default_factory=dict),identity=Depends(actor_info)):
+        role,actor=identity
+        if role=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        if role not in ("scientist","qc","qa"):
+            raise HTTPException(403,"Only Scientist, QC, or QA staff can ingest wet-lab records")
+        get(program_id)
+        if body.get("load_sample_batch") is True:
+            items=sample_wetlab_seed_rows(program_id)
+            rationale="加载预置模拟湿实验样本（仅用于演示 DBTL 惩罚机制，非真实 LIMS 实测）"
+        elif isinstance(body.get("csv_text"),str):
+            try:
+                items=parse_wetlab_csv(body["csv_text"],program_id)
+            except ValueError as exc:
+                raise HTTPException(422,str(exc)) from exc
+            rationale="导入真实上传 LIMS 湿实验 CSV 数据并持久化落库"
+        else:
+            cid=str(body.get("candidate_id","")).strip()
+            outcome=str(body.get("outcome","")).strip().lower()
+            if not cid or outcome not in ("pass","fail"):
+                raise HTTPException(422,"Provide csv_text, load_sample_batch=true, or candidate_id + valid outcome")
+            try:
+                kd=float(body.get("spr_kd_nm",0.65))
+                titer=float(body.get("cho_titer_g_l",4.5))
+                sec=float(body.get("sec_monomer_pct",97.5))
+                ic50=float(body.get("cell_ic50_nm",round(kd*1.85,2)))
+                rnum=max(1,int(body.get("round_num",1)))
+            except (TypeError,ValueError) as exc:
+                raise HTTPException(422,f"Invalid numeric field: {exc}") from exc
+            if not (kd>0 and titer>=0 and 0<=sec<=100):
+                raise HTTPException(422,"Numeric wet-lab readings out of physical range")
+            raw_toks=body.get("mutation_tokens")
+            if isinstance(raw_toks,list):
+                toks=[str(t).strip() for t in raw_toks if str(t).strip()]
+            elif isinstance(raw_toks,str):
+                toks=[t.strip() for t in re.split(r"[;|,\s]+",raw_toks) if t.strip()]
+            else:
+                toks=["WT"]
+            from uuid import uuid4
+            items=[{
+                "record_id":f"WL-{program_id}-{uuid4().hex[:6].upper()}",
+                "program_id":program_id,
+                "candidate_id":cid,
+                "round_num":rnum,
+                "mutation_tokens":toks or ["WT"],
+                "spr_kd_nm":round(kd,3),
+                "cho_titer_g_l":round(titer,2),
+                "cell_ic50_nm":round(ic50,2),
+                "sec_monomer_pct":round(sec,2),
+                "outcome":outcome,
+                "source_kind":"manual_entry",
+                "fail_note":str(body.get("fail_note") or "").strip() or (f"手工录入异常（SEC {sec:.1f}% / Titer {titer:.2f} g/L）" if outcome=="fail" else None),
+            }]
+            rationale=f"手工录入候选 {cid} 湿实验实测记录并持久化落库"
+        all_rows,added_count,updated_prog=store.ingest_wetlab_records(program_id,items,actor,role,rationale,summarize)
+        return envelope(201,f"Persisted {added_count} wet-lab record(s)",
+                        items=all_rows,inserted_count=added_count,summary=summarize_wetlab_records(all_rows),
+                        program=updated_prog)
+
+    @app.get(PREFIX+"/programs/{program_id}/scientific-agent/runs")
+    def list_scientific_runs(program_id:str,identity=Depends(actor_info)):
+        if identity[0]=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        get(program_id)
+        return dict(ok=True,items=store.list_scientific_agent_runs(program_id))
+
+    @app.post(PREFIX+"/programs/{program_id}/scientific-agent/run",status_code=201)
+    def run_scientific_agent(program_id:str,body:dict=Body(default_factory=dict),identity=Depends(actor_info)):
+        role,actor=identity
+        if role=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        p=get(program_id)
+        all_progs=store.list_programs()
+        wl=store.list_wetlab_records(program_id)
+        prior_camps=store.list_discovery_campaigns(program_id)
+        goal=str(body.get("goal","")).strip()
+        create_impact=bool(body.get("create_impact_draft",True))
+        run_row,camp_row,impact_row=execute_scientific_agent_workflow(
+            p,all_progs,wl,prior_camps,actor,role,goal,create_impact_draft=create_impact
+        )
+        saved_run,saved_camp,saved_assessment=store.save_scientific_agent_run(run_row,camp_row,impact_row)
+        return envelope(201,"5-step Scientific Agent Workflow executed and persisted",
+                        run=saved_run,campaign=saved_camp,assessment=saved_assessment)
+
     @app.get(PREFIX+"/programs/{program_id}/impact-analyses")
     def list_impact_analyses(program_id:str,identity=Depends(actor_info)):
         if identity[0]=="sponsor":
@@ -251,8 +387,10 @@ def create_app(database_url=None):
         history=body.get("history") if isinstance(body.get("history"),list) else []
         campaign_summary=body.get("campaign_summary") if isinstance(body.get("campaign_summary"),dict) else None
         assessments=None if role=="sponsor" else store.list_impact_assessments(program_id)[:2]
+        sci_runs=None if role=="sponsor" else store.list_scientific_agent_runs(program_id)[:2]
+        wl_summary=None if role=="sponsor" else summarize_wetlab_records(store.list_wetlab_records(program_id))
         return await ask_copilot(p,role,actor,q,history=history,campaign_summary=campaign_summary,
-                                 impact_assessments=assessments)
+                                 impact_assessments=assessments,scientific_runs=sci_runs,wetlab_summary=wl_summary)
 
     def handler(template,service):
         def run(program_id:str,request:Request,body:dict=Body(default_factory=dict),identity=Depends(actor_info)):

@@ -356,6 +356,8 @@ async def ask_copilot(
     history: list[dict[str, str]] | None = None,
     campaign_summary: dict[str, Any] | None = None,
     impact_assessments: list[dict[str, Any]] | None = None,
+    scientific_runs: list[dict[str, Any]] | None = None,
+    wetlab_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     q = question.strip()
     is_sponsor = role == "sponsor"
@@ -417,6 +419,22 @@ async def ask_copilot(
                 for a in impact_assessments[:2]
             ]
             tools_called.append(f"read_cross_stage_impact_assessments({len(impact_assessments)})")
+        if wetlab_summary and wetlab_summary.get("total_records", 0) > 0:
+            context_obj["persisted_wetlab_summary"] = wetlab_summary
+            tools_called.append(f"read_persisted_wetlab_records({wetlab_summary['total_records']})")
+        if scientific_runs:
+            context_obj["scientific_agent_workflow_runs"] = [
+                {
+                    "run_id": r["run_id"],
+                    "goal_text": r["goal_text"],
+                    "campaign_id": r["campaign_id"],
+                    "evidence_verdict": r["evidence_verdict_label"],
+                    "linked_assessment_id": r.get("linked_assessment_id"),
+                    "recommended_actions": r.get("recommended_actions", []),
+                }
+                for r in scientific_runs[:2]
+            ]
+            tools_called.append(f"read_scientific_agent_runs({len(scientific_runs)})")
 
     # 3) Hard compliance bypass flag
     is_bypass = (not is_sponsor) and bool(BYPASS_VERBS.search(q) and BYPASS_TARGETS.search(q))

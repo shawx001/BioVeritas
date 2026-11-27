@@ -1,60 +1,52 @@
-# BioVeritas — Biopharma Development & Quality Intelligence
+# BioVeritas — Biologics Development & Quality Intelligence
 
-**BioVeritas** is a biopharma development and quality decision platform focused on **Quality Intelligence** as its entry point, progressing along **Digital Record → AI Copilot → Agentic Decision & Execution**.
+**BioVeritas** is an enterprise decision platform focused specifically on **biologics** (mAb, Bispecific mAb, ADC, and Recombinant Proteins), entering through **Quality Intelligence** and progressing along **Digital Record → AI Copilot → Agentic Decision & Execution**.
 
-It links **Drug Discovery (R)**, **CMC & BIOVIA ISA-88 Recipes (D)**, **GMP Manufacturing EBR (M)**, **QC / Empower CDS & FDA OOS (QC)**, **QA 10-Gate Release & Change Control (QA)**, and **ISPE GAMP 5 / FDA CSA Validation (V)** inside one versioned dossier with **6-role separation** and a **zero-leak External Sponsor Portal**.
+## Architecture: Four Continuous Biologics Capability Spaces + Shared AI Layer
+
+| Capability Space | Current Maturity | Implemented Modules |
+| --- | --- | --- |
+| **01 · Discovery Intelligence** | Rule-driven prototype + persisted gateway | Sequence biophysics (Henderson–Hasselbalch pI, Pace E0.1%, IMGT CDR hotspots), rule-driven candidate screening & 4-objective Pareto trade-offs, persisted real CSV wet-lab feedback, Fc/ADC/KiH/FTO/CHO toolbox, and **5-Step Scientific Agent Workflow**. |
+| **02 · Development Intelligence** | Rich prototype | CMC mass balance, BIOVIA ISA-88 4-layer recipe versioning (`General → Site → Master → Control`), QbD CQA/CPP windows, cell bank lineage, and tech transfer freeze. |
+| **03 · Manufacturing Intelligence** | Rich prototype | GMP Electronic Batch Records (EBR), DeltaV/UNICORN readback checks, ±1% weighing, Protein A resin cycles, hold times, and cold-chain excursions. |
+| **04 · Quality Intelligence** | **Sharpest commercial wedge** | Empower CDS data-integrity checks, FDA OOS Guidance (`2006; Revised May 2022`) Phase I/II, 10-gate server-enforced `HTTP 409` blocking, ICH Q9 CAPA, **3-Layer Cross-Stage Impact Analysis**, `WX-208` 6M post-release reopen & auto-revocation, and zero-leak Sponsor Portal. |
+
+**Shared AI & Evidence Layer**:
+- **Scientific Model Gateway (`GET /api/v3/model-gateway/catalog`)**: Decouples upper workflows from model backends with explicit admission gating:
+  - `rule_biophysics_v1` & `rule_candidate_generator_v1` (**Active** — rule-driven screening + clearly labeled proxy scores; NOT a generative antibody foundation model).
+  - `rtx5080_esm2_boltz1_3i40` (**Fixed Reference Only** — real local RTX 5080 ESM-2 650M + Boltz-1 pipeline verification on fixed RCSB `PDB 3I40` human insulin A/B chains; not wired to arbitrary user antibody candidates).
+  - `esm2_clinical_lora_track_a` (**Gated Offline** — Jain `n=137` clinical antibody benchmark max AUROC `0.584`, all 95% CIs cross `0.50`, blocked from online screening).
+  - `qwen25_7b_gmp_reviewer_track_c` (**Offline Eval Only** — `120/120` exact gates, `80/80` sponsor isolation; DPO routine accuracy `100% → 85%`; clean-lot FAR/FRR unmeasured).
+- **Persisted Discovery & Real LIMS CSV Wet-Lab Ingestion**:
+  - `POST/GET /api/v3/programs/{id}/discovery/campaigns` persists backend rule-driven screening rounds in SQLite/PostgreSQL.
+  - `POST/GET /api/v3/programs/{id}/discovery/wetlab-records` parses real uploaded CSV files (`csv.DictReader` + strict range validation) or manual entries, appends immutable `WETLAB_RECORDS_INGESTED` audit events, and feeds persisted failed mutations into next-round screening penalties (separately tagging clearly marked simulated demo batches as `Simulated Data`).
+- **5-Step Scientific Agent Workflow (`POST /api/v3/programs/{id}/scientific-agent/run`)**:
+  `① Parse Research Goal` → `② Gateway Model Selection & Offline Gating` → `③ Execute Persisted Backend Screening` → `④ Evaluate Wet-Lab Evidence Sufficiency` → `⑤ Draft Human Handoff & Optional Pending Cross-Stage Impact Assessment` (never auto-approves).
+- **3-Layer Cross-Stage Impact Analysis**: Deterministic dependency mapping → 5-state evidence assessment (`Insufficient Evidence` explicitly flagged when lab/stability data is absent) → QA-only (`403`) approval with source-snapshot staleness detection (`409`), `Idempotency-Key` double-click protection, and atomic audit rollback.
+- **Unified Regulatory Terminology Dictionary & 4-Tier Provenance** (`GET /api/v3/regulatory-terms`): Distinguishes `Measured Data`, `Computed Result`, `Model Prediction`, and `Simulated Data`; standardizes US `Quality Unit (21 CFR 211.22)` vs EU `Qualified Person (Annex 16)`, `21 CFR Part 11 control prototype`, `HTTP 409 server business state blocking` (distinct from physical DCS/PLC interlocks), `compendial 14-day sterility culture (USP <71> / ChP 1101)`, and `ISPE GAMP 5` vs `FDA CSA`.
 
 ## Three Core Business Stories
 
 | Story | Program | Lifecycle Flow | Core Product Value |
 | --- | --- | --- | --- |
-| **Demo 01** | `WX-208` | `Release → 6M Reopen → Revoke` | Keeps internal quality state and external Sponsor CoAs strictly in sync (6M stability drift triggers QA reopen & automatic CoA revocation). |
-| **Demo 02** | `WX-409` | `Detect → Investigate → Block → CAPA` | Pre-populated deviation case `DEV-2026-019` (`pH 3.55 → 2.8% HMW`): tool-grounded Gemini investigation, server-enforced `HTTP 409` blocking, and CAPA closure. |
-| **Demo 03** | `WX-712` | `Design → Evaluate → Impact → Approve` | ADC DAR target shift (`4.0 → 3.5`) triggers a **3-layer Cross-Stage Impact Analysis Decision Card**, marks missing stability evidence as `Insufficient Evidence`, and routes to QA-only idempotent approval. |
+| **Demo 01** | `WX-208` | `Release → 6M Reopen → Revoke` | Keeps internal quality state and external Sponsor CoAs strictly in sync. |
+| **Demo 02** | `WX-409` | `Detect → Investigate → Block → CAPA` | Pre-populated deviation case `DEV-2026-019`: Gemini investigation, `HTTP 409` blocking, and CAPA closure. |
+| **Demo 03** | `WX-712` | `Design → Evaluate → Impact → Approve` | ADC DAR optimization + real CSV wet-lab feedback + 5-step Scientific Agent + 3-layer Cross-Stage Impact Decision Card. |
 
-## Core Engineering & Governance Capabilities
+## Verification & Local Setup
 
-- **Cross-Stage Impact Analysis (3-Layer Governance)**:
-  1. **L1 Deterministic Dependency Detection** across dossier objects, BIOVIA master recipes, QC methods, CTD Module 3, Sponsor QTA, and historical batches.
-  2. **L2 Evaluative 5-State Evidence Assessment** (`confirmed_impact`, `potential_impact_pending`, `assessed_no_change`, `insufficient_evidence`, `not_applicable`) — never infers scientific causality when wet-lab/stability evidence is absent.
-  3. **L3 Authorized Human Decision & Change Control** — binds source dossier version, `state_fingerprint`, and BIOVIA recipe snapshot; blocks stale approvals (`409`), restricts formal initiation to `qa` (`403`), deduplicates double-clicks via `Idempotency-Key`, and rolls back atomically if audit persistence fails.
-- **Role-Scoped Gemini Copilot (`POST /api/v3/programs/{id}/copilot/ask`)**: Deterministic backend computes all 10 gates and domain math; Gemini explains, compares, and drafts next steps. External sponsors pass through a strict server-side zero-leak whitelist before any LLM call.
-- **Unified Regulatory Terminology Dictionary & 4-Tier Data Provenance** (`GET /api/v3/regulatory-terms`):
-  - Distinguishes `Measured Data`, `Computed Result`, `Model Prediction` (real RTX 5080 inference verifies runtime plumbing, not wet-lab proof), and `Simulated Data`.
-  - Standardizes `FDA OOS Guidance (2006; Revised May 2022)`, US `Quality Unit (21 CFR 211.22)` vs EU `Qualified Person (Annex 16)`, `21 CFR Part 11 control prototype`, `server-enforced HTTP 409 state blocking` (physical interlocks belong to site DCS/PLC), `compendial 14-day sterility culture (USP <71> / ChP 1101)`, and `ISPE GAMP 5` vs `FDA CSA`.
-- **Verified Backend Suite**: **78 tests + 12 subtests** passing across SQLite optimistic locking, PostgreSQL 16.2 append-only triggers, zero-leak sponsor isolation, and all 7 Cross-Stage Impact Analysis failure paths.
-
-## Run Locally
-
-### 1. Backend (FastAPI + SQLite / PostgreSQL)
+- **Backend Suite**: **83 tests + 12 subtests** passing (`..\.venv\Scripts\python.exe -m pytest -q`) across SQLite/PostgreSQL triggers, 7 Cross-Stage Impact failure paths, Model Gateway admission gating, real CSV parsing & DBTL penalty propagation, 5-step Scientific Agent runs, and sponsor zero-leak `403` isolation.
 
 ```powershell
+# 1. Backend (FastAPI :8001)
 cd backend
 copy .env.example .env
-# Optionally set GEMINI_API_KEY in backend/.env for live Gemini Copilot Q&A
-python -m venv ..\.venv
-..\.venv\Scripts\pip install -r requirements.txt
 ..\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
-```
 
-Run tests:
-
-```powershell
-cd backend
-..\.venv\Scripts\python -m pytest -q
-```
-
-### 2. Frontend (React + Vite + TypeScript)
-
-```powershell
+# 2. Frontend (React + Vite :5174)
 cd frontend
 npm install
 npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
-Open `http://127.0.0.1:5174/`. Set `VITE_API_BASE=http://127.0.0.1:8001/api/v3` in `frontend/.env.local` to connect to FastAPI.
-
-## Docs & Local RTX 5080 Evaluation Artifacts
-
-- [Backend guide](backend/README.md) · [Runtime OpenAPI](contracts/connected.openapi.json)
-- [Model card & held-out RTX 5080 evaluations](training/reports/MODEL_CARD.md) — records all local experiments including honest negative results (Track A clinical mAb 95% CIs crossing `0.50`, kept offline; Track C `120/120` exact gates & `80/80` sponsor isolation with DPO over-refusal trade-off; Track B Mason 34,049-variant data check).
+- [Backend guide](backend/README.md) · [Runtime OpenAPI](contracts/connected.openapi.json) · [RTX 5080 Model Card](training/reports/MODEL_CARD.md)

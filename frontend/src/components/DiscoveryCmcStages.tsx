@@ -41,6 +41,8 @@ interface DiscoveryStageProps {
   externalPreset?: TradeoffPresetId | null;
   externalSubTab?: CampaignSubTab | null;
   onCampaignComputed?: (result: InSilicoCampaignResult) => void;
+  onProgramUpdated?: (updated: CrdmoProgram, message: string) => void;
+  onOpenScientificAgent?: () => void;
 }
 
 const ChargeCurveSvg: React.FC<{
@@ -100,6 +102,8 @@ export const DiscoveryStageView: React.FC<DiscoveryStageProps> = ({
   externalPreset,
   externalSubTab,
   onCampaignComputed,
+  onProgramUpdated,
+  onOpenScientificAgent,
 }) => {
   const { discovery } = program;
   const [selectedId, setSelectedId] = useState(discovery.selected_variant_id);
@@ -250,7 +254,7 @@ export const DiscoveryStageView: React.FC<DiscoveryStageProps> = ({
         <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200/80 text-xs">
           {(
             [
-              { id: 'campaign', label: 'AI 找药与虚拟筛选' },
+              { id: 'campaign', label: '规则筛选与湿实验回传' },
               { id: 'fto', label: 'FTO · 模态 · 密码子' },
               { id: 'sequence', label: '序列与突变沙箱' },
               { id: 'compare', label: '候选横向账本' },
@@ -276,6 +280,8 @@ export const DiscoveryStageView: React.FC<DiscoveryStageProps> = ({
         <AiDiscoveryCampaign
           program={program}
           activeRole={activeRole}
+          actorName={actorName}
+          backendConnected={backendConnected}
           config={aiConfig}
           onConfigChange={setAiConfig}
           selectedId={aiSelectedId}
@@ -284,6 +290,8 @@ export const DiscoveryStageView: React.FC<DiscoveryStageProps> = ({
           externalPreset={externalPreset}
           externalSubTab={externalSubTab}
           onCampaignComputed={onCampaignComputed}
+          onProgramUpdated={onProgramUpdated}
+          onOpenScientificAgent={onOpenScientificAgent}
           onPromoteCandidate={(cand) => {
             const tierLabel =
               cand.stage_reached === 'pareto_top'

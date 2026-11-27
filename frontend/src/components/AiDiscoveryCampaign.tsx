@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -7,6 +7,8 @@ import {
   BarChart3,
   CheckCircle2,
   Cpu,
+  Database,
+  Download,
   Filter,
   FlaskConical,
   GitBranch,
@@ -20,6 +22,14 @@ import {
   Upload,
 } from 'lucide-react';
 import type { CrdmoProgram, RoleId } from '../types/crdmo';
+import {
+  fetchServerCampaigns,
+  fetchServerWetLabRecords,
+  ingestServerWetLabRecords,
+  runServerDiscoveryCampaign,
+  type ServerDiscoveryCampaign,
+  type ServerWetLabRecord,
+} from '../lib/backendBridge';
 import { ProvenanceBadge } from './ProvenanceBadge';
 import {
   type GeneratedCandidate,
@@ -39,6 +49,8 @@ export type CampaignSubTab = 'tradeoff' | 'failure' | 'wetlab' | 'lineage';
 interface AiDiscoveryCampaignProps {
   program: CrdmoProgram;
   activeRole: RoleId;
+  actorName?: string;
+  backendConnected?: boolean;
   config: InSilicoConfig;
   onConfigChange: React.Dispatch<React.SetStateAction<InSilicoConfig>>;
   selectedId: string | null;
@@ -48,11 +60,32 @@ interface AiDiscoveryCampaignProps {
   externalPreset?: TradeoffPresetId | null;
   externalSubTab?: CampaignSubTab | null;
   onCampaignComputed?: (result: InSilicoCampaignResult) => void;
+  onProgramUpdated?: (updated: CrdmoProgram, message: string) => void;
+  onOpenScientificAgent?: () => void;
+}
+
+function serverRowToLocal(r: ServerWetLabRecord): WetLabAssayRecord & { source_kind?: string } {
+  return {
+    id: r.record_id,
+    candidate_id: r.candidate_id,
+    round: r.round_num,
+    mutation_tokens: r.mutation_tokens,
+    spr_kd_nm: r.spr_kd_nm,
+    cho_titer_g_l: r.cho_titer_g_l,
+    cell_ic50_nm: r.cell_ic50_nm,
+    sec_monomer_pct: r.sec_monomer_pct,
+    outcome: r.outcome,
+    fail_note: r.fail_note ?? undefined,
+    recorded_at: r.recorded_at.slice(0, 19).replace('T', ' '),
+    source_kind: r.source_kind,
+  };
 }
 
 export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
   program,
   activeRole,
+  actorName = 'dr.chen.rd',
+  backendConnected = false,
   config,
   onConfigChange,
   selectedId,
@@ -62,13 +95,20 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
   externalPreset,
   externalSubTab,
   onCampaignComputed,
+  onProgramUpdated,
+  onOpenScientificAgent,
 }) => {
   const [subTab, setSubTab] = useState<CampaignSubTab>('tradeoff');
   const [activePreset, setActivePreset] = useState<TradeoffPresetId>('balanced');
   const [weights, setWeights] = useState<TradeoffWeights>(TRADEOFF_PRESETS.balanced.weights);
-  const [wetLabRecords, setWetLabRecords] = useState<WetLabAssayRecord[]>(() =>
-    getSampleWetLabRecords(program.program_id).slice(0, 2)
+  const [wetLabRecords, setWetLabRecords] = useState<(WetLabAssayRecord & { source_kind?: string })[]>(() =>
+    getSampleWetLabRecords(program.program_id).slice(0, 2).map((r) => ({ ...r, source_kind: 'sample_seed' }))
   );
+  const [serverCampaigns, setServerCampaigns] = useState<ServerDiscoveryCampaign[]>([]);
+  const [persistingCampaign, setPersistingCampaign] = useState(false);
+  const [wetLabBusy, setWetLabBusy] = useState(false);
+  const [wetLabStatusMsg, setWetLabStatusMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const csvInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFcId, setSelectedFcId] = useState<string>(
     program.program_id === 'WX-712' ? 'igg1-wt' : 'igg1-lalapg'
   );
@@ -84,11 +124,34 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
   const [newWlSec, setNewWlSec] = useState('98.2');
   const [newWlOutcome, setNewWlOutcome] = useState<'pass' | 'fail'>('pass');
 
+  const syncBackendDiscovery = useCallback(async () => {
+    if (!backendConnected || activeRole === 'sponsor') return;
+    const [wlRes, camps] = await Promise.all([
+      fetchServerWetLabRecords(activeRole, actorName, program.program_id),
+      fetchServerCampaigns(activeRole, actorName, program.program_id),
+    ]);
+    if (wlRes) {
+      setWetLabRecords(
+        wlRes.items.length > 0
+          ? wlRes.items.map(serverRowToLocal)
+          : []
+      );
+    }
+    setServerCampaigns(camps);
+  }, [backendConnected, activeRole, actorName, program.program_id]);
+
   useEffect(() => {
-    setWetLabRecords(getSampleWetLabRecords(program.program_id).slice(0, 2));
     setSelectedFcId(program.program_id === 'WX-712' ? 'igg1-wt' : 'igg1-lalapg');
     setRoundSnapshots({});
-  }, [program.program_id]);
+    setWetLabStatusMsg(null);
+    if (backendConnected && activeRole !== 'sponsor') {
+      void syncBackendDiscovery();
+    } else {
+      setWetLabRecords(
+        getSampleWetLabRecords(program.program_id).slice(0, 2).map((r) => ({ ...r, source_kind: 'sample_seed' }))
+      );
+    }
+  }, [program.program_id, backendConnected, activeRole, syncBackendDiscovery]);
 
   useEffect(() => {
     if (externalPreset && TRADEOFF_PRESETS[externalPreset]) {
@@ -231,19 +294,156 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
     onSelectId(null);
   };
 
-  const handleLoadFullLimsCsv = () => {
-    setWetLabRecords(getSampleWetLabRecords(program.program_id));
+  const handlePersistCampaignToGateway = async () => {
+    if (!backendConnected || persistingCampaign) return;
+    setPersistingCampaign(true);
+    try {
+      const res = await runServerDiscoveryCampaign(activeRole, actorName, program.program_id, {
+        config: {
+          sample_size: config.library_size,
+          round: config.round,
+          pi_min: config.pi_min,
+          pi_max: config.pi_max,
+          preset: activePreset,
+        },
+        weights: {
+          affinity: weights.affinity,
+          titer: weights.expression,
+          cmc: weights.developability,
+          mhc2: weights.immunogenicity,
+        },
+      });
+      if (res.ok && res.campaign) {
+        setServerCampaigns((prev) => [res.campaign!, ...prev]);
+        setWetLabStatusMsg({
+          ok: true,
+          text: `后端网关已落库轮次 ${res.campaign.campaign_id}（采样 ${res.campaign.funnel.l1_generated} 条，已应用 ${res.campaign.wetlab_feedback_applied.failed_mutations_penalized.length} 项持久化失败突变惩罚）。`,
+        });
+      } else {
+        setWetLabStatusMsg({ ok: false, text: res.message });
+      }
+    } finally {
+      setPersistingCampaign(false);
+    }
   };
 
-  const handleAddWetLabRow = () => {
-    const cid = newWlCandId.trim() || selected?.id || `${program.program_id}-AI-R${config.round}-001`;
+  const handleDownloadCsvTemplate = () => {
+    const sampleCsv = [
+      'candidate_id,round_num,mutation_tokens,spr_kd_nm,cho_titer_g_l,cell_ic50_nm,sec_monomer_pct,outcome,fail_note',
+      `${program.program_id}-LAB-001,${config.round},H:N52Q;H:D54E,0.42,5.3,0.79,98.6,pass,`,
+      `${program.program_id}-LAB-002,${config.round},H:Y98W;H:D101R,1.35,1.9,2.60,90.8,fail,SEC单体90.8%聚集偏高`,
+    ].join('\n');
+    const blob = new Blob([sampleCsv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${program.program_id}_lims_wetlab_template.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRealCsvFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const csvText = await file.text();
+    if (!backendConnected) {
+      setWetLabStatusMsg({ ok: false, text: '当前为离线前端模式；请连接 FastAPI 后端以持久化真实 CSV。' });
+      return;
+    }
+    setWetLabBusy(true);
+    setWetLabStatusMsg(null);
+    try {
+      const res = await ingestServerWetLabRecords(activeRole, actorName, program.program_id, {
+        csv_text: csvText,
+      });
+      if (res.ok && res.items) {
+        setWetLabRecords(res.items.map(serverRowToLocal));
+        setWetLabStatusMsg({
+          ok: true,
+          text: `已解析并持久化文件「${file.name}」，写入 ${res.inserted_count ?? 0} 条实测记录并同步审计流（刷新不丢失）。`,
+        });
+        if (res.program && onProgramUpdated) {
+          onProgramUpdated(res.program, `已解析并持久化 LIMS CSV（${res.inserted_count ?? 0} 条记录）`);
+        }
+      } else {
+        setWetLabStatusMsg({ ok: false, text: `CSV 解析失败（HTTP ${res.status}）：${res.message}` });
+      }
+    } finally {
+      setWetLabBusy(false);
+    }
+  };
+
+  const handleLoadSampleSeedBatch = async () => {
+    if (backendConnected) {
+      setWetLabBusy(true);
+      setWetLabStatusMsg(null);
+      try {
+        const res = await ingestServerWetLabRecords(activeRole, actorName, program.program_id, {
+          load_sample_batch: true,
+        });
+        if (res.ok && res.items) {
+          setWetLabRecords(res.items.map(serverRowToLocal));
+          setWetLabStatusMsg({
+            ok: true,
+            text: `已写入 ${res.inserted_count ?? 0} 条预置演示样本（已标为「模拟数据」，区别于真实上传 CSV）。`,
+          });
+          if (res.program && onProgramUpdated) {
+            onProgramUpdated(res.program, '已写入预置演示湿实验样本（模拟数据）');
+          }
+        } else {
+          setWetLabStatusMsg({ ok: false, text: res.message });
+        }
+      } finally {
+        setWetLabBusy(false);
+      }
+    } else {
+      setWetLabRecords(getSampleWetLabRecords(program.program_id).map((r) => ({ ...r, source_kind: 'sample_seed' })));
+    }
+  };
+
+  const handleAddWetLabRow = async () => {
+    const cid = newWlCandId.trim() || selected?.id || `${program.program_id}-GW-R${config.round}-001`;
     const matched = result.candidates.find((c) => c.id === cid) ?? selected;
     const secVal = Number(newWlSec) || 95;
-    const row: WetLabAssayRecord = {
+    const tokens = matched?.mutation_tokens.slice(0, 4) ?? ['H:N52Q'];
+    if (backendConnected) {
+      setWetLabBusy(true);
+      setWetLabStatusMsg(null);
+      try {
+        const res = await ingestServerWetLabRecords(activeRole, actorName, program.program_id, {
+          candidate_id: cid,
+          round_num: config.round,
+          mutation_tokens: tokens,
+          spr_kd_nm: Number(newWlKd) || 0.8,
+          cho_titer_g_l: Number(newWlTiter) || 4.2,
+          sec_monomer_pct: secVal,
+          outcome: newWlOutcome,
+        });
+        if (res.ok && res.items) {
+          setWetLabRecords(res.items.map(serverRowToLocal));
+          setNewWlCandId('');
+          setWetLabStatusMsg({
+            ok: true,
+            text: `候选 ${cid} 手工实测记录已持久化至 SQLite 并写入审计流（刷新不丢失）。`,
+          });
+          if (res.program && onProgramUpdated) {
+            onProgramUpdated(res.program, `候选 ${cid} 湿实验记录已持久化落库`);
+          }
+        } else {
+          setWetLabStatusMsg({ ok: false, text: `录入失败（HTTP ${res.status}）：${res.message}` });
+        }
+      } finally {
+        setWetLabBusy(false);
+      }
+      return;
+    }
+
+    const row: WetLabAssayRecord & { source_kind?: string } = {
       id: `WL-${Date.now().toString().slice(-4)}`,
       candidate_id: cid,
       round: config.round,
-      mutation_tokens: matched?.mutation_tokens.slice(0, 4) ?? ['H:N52Q'],
+      mutation_tokens: tokens,
       spr_kd_nm: Number(newWlKd) || 0.8,
       cho_titer_g_l: Number(newWlTiter) || 4.2,
       cell_ic50_nm: Number(((Number(newWlKd) || 0.8) * 1.9).toFixed(2)),
@@ -251,6 +451,7 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
       outcome: newWlOutcome,
       fail_note: newWlOutcome === 'fail' ? `人工录回湿实验异常（SEC ${secVal}% / Titer ${newWlTiter} g/L）` : undefined,
       recorded_at: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
+      source_kind: 'manual_entry',
     };
     setWetLabRecords((prev) => [row, ...prev]);
     setNewWlCandId('');
@@ -280,6 +481,9 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
             </div>
             <div className="text-slate-500">
               结合表位：<span className="font-mono text-slate-700">{result.target.epitope_residues}</span>
+              <span className="ml-2 text-[11px] text-teal-800 font-medium">
+                · 规则驱动候选序列生成与成药性筛选引擎（非自主生成大模型；ipTM/滴度为代理评分，需湿实验验证）
+              </span>
             </div>
           </div>
 
@@ -294,21 +498,39 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
             <ProvenanceBadge
               tier="predicted"
               source="成药性代理评分（ipTM / CHO 滴度）"
-              method="在线打分采用代理预测模型，不等同于真实湿实验结果"
+              method="代理评分模型输出，非真实 Boltz-1 折叠或湿实验测定"
               version={`DBTL-R${config.round}`}
               compact
             />
             <ProvenanceBadge
-              tier="measured"
-              source={`湿实验 LIMS 回传表 (${wetLabRecords.length} 条)`}
-              method="SPR / SEC / CHO 实测记录回灌并校准下一轮权重"
-              version="LIMS-CSV"
+              tier={wetLabRecords.some((r) => r.source_kind !== 'sample_seed') ? 'measured' : 'simulated'}
+              source={`后端持久化湿实验表 (${wetLabRecords.length} 条)`}
+              method="支持真实上传 CSV 与手工录入持久化至 SQLite，用于下轮惩罚调整"
+              version={backendConnected ? 'SQLite' : 'Local'}
               compact
             />
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-              <Cpu className="w-3 h-3 text-teal-700" />
-              DBTL 第 {config.round} 轮 · {result.elapsed_ms} ms
-            </span>
+            {backendConnected && (
+              <button
+                type="button"
+                disabled={persistingCampaign}
+                onClick={() => void handlePersistCampaignToGateway()}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0F766E] text-white hover:bg-teal-800 cursor-pointer disabled:opacity-50"
+                title="通过后端 Scientific Model Gateway 实算并落库本轮筛选"
+              >
+                <Database className="w-3 h-3" />
+                {persistingCampaign ? '落库中…' : `落库到网关 (已存 ${serverCampaigns.length} 轮)`}
+              </button>
+            )}
+            {onOpenScientificAgent && (
+              <button
+                type="button"
+                onClick={onOpenScientificAgent}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-teal-200 hover:bg-slate-800 cursor-pointer"
+              >
+                <Sparkles className="w-3 h-3" />
+                5 步科研 Agent
+              </button>
+            )}
           </div>
         </div>
 
@@ -887,38 +1109,101 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-semibold text-slate-900 text-sm">
-                    湿实验 LIMS 实测回传账本（SPR KD · CHO 滴度 · 细胞 IC50 · SEC 单体率）
+                    湿实验反馈持久化账本（真实 CSV 上传 · 手工落库 · 失败突变惩罚学习）
                   </h4>
                   <p className="text-slate-500 mt-0.5">
-                    真实回灌实验结果，自动惩罚翻车突变组合并抬升实测通过骨架，打通干→湿→干学习闭环。
+                    支持上传真实 LIMS CSV 文件或手工录入并持久化到 SQLite 与审计流；当前反馈用于下一轮规则采样惩罚（不含企业 LIMS 自动对接与在线重训）。
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLoadFullLimsCsv}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-medium hover:bg-teal-100 cursor-pointer"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  导入本批次 4 条 LIMS 实测 CSV
-                </button>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <input
+                    ref={csvInputRef}
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="hidden"
+                    onChange={(e) => void handleRealCsvFileUpload(e)}
+                  />
+                  <button
+                    type="button"
+                    disabled={wetLabBusy}
+                    onClick={() => csvInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F766E] text-white font-medium hover:bg-teal-800 cursor-pointer disabled:opacity-50"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    上传真实 CSV 落库
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadCsvTemplate}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    CSV 模板
+                  </button>
+                  <button
+                    type="button"
+                    disabled={wetLabBusy}
+                    onClick={() => void handleLoadSampleSeedBatch()}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-medium hover:bg-amber-100 cursor-pointer disabled:opacity-50"
+                    title="写入明确标记为“模拟数据”的演示样本，便于快速体验失败突变惩罚机制"
+                  >
+                    加载预置演示样本（模拟）
+                  </button>
+                </div>
               </div>
+
+              {wetLabStatusMsg && (
+                <div
+                  className={`rounded-lg px-3 py-2 text-xs ${
+                    wetLabStatusMsg.ok
+                      ? 'bg-teal-50 text-teal-900 border border-teal-200'
+                      : 'bg-rose-50 text-rose-800 border border-rose-200'
+                  }`}
+                >
+                  {wetLabStatusMsg.text}
+                </div>
+              )}
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 text-[10.5px] text-slate-500">
                       <th className="py-2 pr-2">候选编号</th>
+                      <th className="py-2 px-2">来源标签</th>
                       <th className="py-2 px-2">突变标签</th>
-                      <th className="py-2 px-2 text-right">SPR KD (nM)</th>
-                      <th className="py-2 px-2 text-right">CHO 滴度</th>
-                      <th className="py-2 px-2 text-right">SEC 单体%</th>
-                      <th className="py-2 pl-2 text-right">实测结论</th>
+                      <th className="py-2 px-2 text-right">SPR KD</th>
+                      <th className="py-2 px-2 text-right">滴度</th>
+                      <th className="py-2 px-2 text-right">SEC%</th>
+                      <th className="py-2 pl-2 text-right">结论</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+                    {wetLabRecords.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="py-5 text-center font-sans text-xs text-slate-400">
+                          当前项目 SQLite 尚无湿实验记录。可点击右上角「上传真实 CSV 落库」、下方手工录入，或加载预置演示样本。
+                        </td>
+                      </tr>
+                    )}
                     {wetLabRecords.map((r) => (
                       <tr key={r.id}>
                         <td className="py-2 pr-2 font-semibold text-slate-900">{r.candidate_id}</td>
+                        <td className="py-2 px-2 font-sans">
+                          <ProvenanceBadge
+                            tier={r.source_kind === 'sample_seed' ? 'simulated' : 'measured'}
+                            source={
+                              r.source_kind === 'csv_import'
+                                ? '上传 LIMS CSV 文件（SQLite 持久化）'
+                                : r.source_kind === 'manual_entry'
+                                  ? '科学家手工录入（SQLite 持久化）'
+                                  : '预置演示样本（非真实湿实验）'
+                            }
+                            method="用于下轮规则筛选失败突变惩罚"
+                            version={`R${r.round}`}
+                            timestamp={r.recorded_at}
+                            compact
+                          />
+                        </td>
                         <td className="py-2 px-2 text-slate-600">{r.mutation_tokens.join(' · ')}</td>
                         <td className="py-2 px-2 text-right">{r.spr_kd_nm}</td>
                         <td className="py-2 px-2 text-right">{r.cho_titer_g_l} g/L</td>
@@ -994,11 +1279,12 @@ export const AiDiscoveryCampaign: React.FC<AiDiscoveryCampaignProps> = ({
                 </select>
                 <button
                   type="button"
-                  onClick={handleAddWetLabRow}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#1E293B] text-white font-medium hover:bg-slate-800 cursor-pointer"
+                  disabled={wetLabBusy}
+                  onClick={() => void handleAddWetLabRow()}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#1E293B] text-white font-medium hover:bg-slate-800 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-3 h-3" />
-                  录回实测
+                  {backendConnected ? '持久化录入' : '录回实测'}
                 </button>
               </div>
             </div>

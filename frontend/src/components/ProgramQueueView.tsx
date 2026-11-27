@@ -95,22 +95,25 @@ export const ProgramQueueView: React.FC<ProgramQueueViewProps> = ({
 
   return (
     <div className="max-w-[1160px] mx-auto px-6 py-8 space-y-7">
-      {/* Header — Focused Product Positioning */}
+      {/* Header — Focused Biologics Product Positioning */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div className="space-y-2 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-teal-700 font-semibold">
-              BIOPHARMA DEVELOPMENT &amp; QUALITY INTELLIGENCE
+              BIOLOGICS DEVELOPMENT &amp; QUALITY INTELLIGENCE
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-teal-50 text-teal-800 border border-teal-200">
+              聚焦生物药（mAb / 双抗 / ADC / 重组蛋白）
+            </span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-100 text-slate-700 border border-slate-200">
               Digital Record → AI Copilot → Agentic Decision &amp; Execution
             </span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            生物制药研发与质量智能决策平台（以 Quality Intelligence 切入）
+            生物药研发、工艺与质量智能决策平台（以 Quality Intelligence 切入）
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
-            以质量风控、异常闭环与受控放行为核心切入点，将上游分子设计与 CMC 配方变更、下游 GMP/QC/QA 审批和外部申办方交付串在同一份可审计卷宗里。
+            聚焦生物药领域，以质量风控、异常闭环与受控放行为核心切入点，底层通过统一 Scientific Model Gateway 与审计账本连接上游研发筛选、工艺配方、GMP 生产和外部客户交付。
             当前视角：<span className="font-medium text-slate-900">{activeRole.label}</span>。
           </p>
         </div>
@@ -121,9 +124,61 @@ export const ProgramQueueView: React.FC<ProgramQueueViewProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-medium hover:bg-slate-800 transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          新建分子质量卷宗
+          新建生物药质量卷宗
         </button>
       </div>
+
+      {/* 4 Continuous Biologics Capability Spaces + Shared AI Infrastructure */}
+      <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-semibold text-slate-900">
+            四个连续生物药能力空间（底层共享统一模型网关、跨阶段影响引擎与不可篡改审计层）
+          </span>
+          <span className="font-mono text-[10.5px] text-teal-700">
+            AI 开始参与生物药研发与生产决策
+          </span>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[10.5px] font-semibold text-teal-800">01 · Discovery</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">规则原型 + 持久化</span>
+            </div>
+            <div className="font-semibold text-slate-900">抗体工程与规则筛选</div>
+            <p className="text-[11px] text-slate-500">序列物化、Pareto 权衡、真 CSV 湿实验回传与 5 步科研 Agent</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[10.5px] font-semibold text-teal-800">02 · Development</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">较完整原型</span>
+            </div>
+            <div className="font-semibold text-slate-900">CMC 与受控工艺配方</div>
+            <p className="text-[11px] text-slate-500">BIOVIA ISA-88 配方升版、QbD 窗口、细胞库与技术转移</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[10.5px] font-semibold text-teal-800">03 · Manufacturing</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">较完整原型</span>
+            </div>
+            <div className="font-semibold text-slate-900">GMP 批记录与生产控制</div>
+            <p className="text-[11px] text-slate-500">EBR 电子批记录、DeltaV 回读、填料寿命与物料平衡</p>
+          </div>
+          <div className="rounded-xl border border-teal-300 bg-teal-50/60 p-3 space-y-1">
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[10.5px] font-semibold text-teal-900">04 · Quality</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#0F766E] text-white font-medium">核心切入点</span>
+            </div>
+            <div className="font-semibold text-teal-950">质量风控与受控放行</div>
+            <p className="text-[11px] text-teal-900/80">FDA OOS、10 门禁 409 拦截、CAPA、跨阶段影响审批与零泄露 CoA</p>
+          </div>
+        </div>
+        <div className="rounded-lg bg-[#0B1F1C] text-teal-100 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+          <span>SHARED AI &amp; EVIDENCE LAYER</span>
+          <span className="text-teal-200/90">
+            Scientific Model Gateway · 5-Step Scientific Agent · Gemini Copilot · Cross-Stage Impact Analysis · SHA-256 Audit Ledger
+          </span>
+        </div>
+      </section>
 
       {/* 3 Core Business Stories (Guided 10-Min Demo Navigator) */}
       <section className="space-y-3">

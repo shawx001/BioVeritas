@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { CrdmoProgram, DiscoveryVariant } from '../types/crdmo';
+import { ProvenanceBadge } from './ProvenanceBadge';
 import {
   computeAdcDarDistribution,
   computeBispecificAssembly,
@@ -68,6 +69,31 @@ export const AiddDeepPanels: React.FC<AiddDeepPanelsProps> = ({ program, variant
 
   return (
     <div className="space-y-5">
+      {/* Scientific Evidence Tier Boundary Strip */}
+      <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+        <span>
+          <strong className="text-slate-900">工具箱证据等级区分：</strong>
+          pI / 消光系数 / CDR 热点 / 双抗 KiH / 密码子优化为确定性公式或规则计算；
+          <strong>MHC-II 疏水锚点 ≠ 真实临床免疫原性</strong>，
+          <strong>FTO 序列相似度 ≠ 法律专利侵权判定</strong>，
+          <strong>ADC DAR 理论分布 ≠ 真实偶联实测</strong>。
+        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <ProvenanceBadge
+            tier="computed"
+            source="抗体工程规则工具箱"
+            method="Henderson-Hasselbalch pI · Pace E0.1% · IMGT 热点 · KiH/DAR 理论分布 · CHO 密码子规则"
+            compact
+          />
+          <ProvenanceBadge
+            tier="predicted"
+            source="MHC-II 疏水锚点代理"
+            method="基于疏水锚点规则的风险代理评分，不等同于体内免疫原性实测"
+            compact
+          />
+        </div>
+      </div>
+
       {/* Row 1: Patent FTO + MHC-II Immunogenicity */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         {/* Patent FTO Scanner */}

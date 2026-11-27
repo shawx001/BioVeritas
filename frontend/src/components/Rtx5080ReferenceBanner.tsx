@@ -65,13 +65,13 @@ export const Rtx5080ReferenceBanner: React.FC<Rtx5080ReferenceBannerProps> = ({
             RTX 5080 LIVE GPU NODE ({configuredAiMode ?? 'rtx5080'})
           </span>
           <span className="font-semibold text-white">
-            本机真实 ESM-2 650M + Boltz-1 参考结构复核（人胰岛素 · PDB 3I40 A/B 双链）
+            RTX 5080 固定参考样本推理链路验证（ESM-2 650M + Boltz-1 · 人胰岛素 PDB 3I40 A/B 双链）
           </span>
           <ProvenanceBadge
             tier="predicted"
-            source="本机 RTX 5080 GPU 节点（ESM-2 650M + Boltz-1）"
-            method="真实 GPU 前向推理；仅证明推理链路真实运行，不等同于湿实验证实"
-            version={report?.model_backend ?? 'rtx5080'}
+            source="本机 RTX 5080 GPU 节点 · 固定参考样本 PDB 3I40"
+            method="真实 GPU 前向推理链路验证；当前仅针对固定人胰岛素参考蛋白，尚未接入候选抗体在线折叠主链路"
+            version={report?.model_backend ?? 'rtx5080-fixed-3i40'}
             timestamp={report?.completed_at?.slice(0, 19).replace('T', ' ') ?? '按需触发'}
             compact
           />

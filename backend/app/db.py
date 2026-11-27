@@ -13,7 +13,10 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import StaticPool
 
-from .models import audit_events, impact_assessments, install_immutability, issued_coas, metadata, programs
+from .models import (
+    audit_events, discovery_campaigns, impact_assessments, install_immutability,
+    issued_coas, metadata, programs, scientific_agent_runs, wetlab_records,
+)
 from .services.impact_analysis import detect_staleness
 
 GENESIS_HASH = "0" * 64
@@ -334,6 +337,129 @@ class Store:
                 return self._enrich_assessment(final_row, saved_doc), saved_doc, False
         except IntegrityError as exc:
             raise ConflictError("Duplicate idempotency key or concurrent state update") from exc
+
+    # --- Scientific Model Gateway: Campaigns, Real Wet-Lab Records, Scientific Agent Runs ---
+    def save_discovery_campaign(self, record):
+        with self._transaction(write=True) as conn:
+            self._row(conn, record["program_id"], lock=True)
+            conn.execute(discovery_campaigns.insert().values(**record))
+            return record["result_json"]
+
+    def list_discovery_campaigns(self, program_id):
+        with self._transaction() as conn:
+            self._row(conn, program_id)
+            rows = conn.execute(
+                select(discovery_campaigns)
+                .where(discovery_campaigns.c.program_id == program_id)
+                .order_by(discovery_campaigns.c.created_at.desc())
+            ).mappings().all()
+            return [r["result_json"] for r in rows]
+
+    @staticmethod
+    def _wetlab_row_to_dict(row):
+        return {
+            "record_id": row["record_id"],
+            "program_id": row["program_id"],
+            "candidate_id": row["candidate_id"],
+            "round_num": row["round_num"],
+            "mutation_tokens": row["mutation_tokens_json"],
+            "spr_kd_nm": row["spr_kd_nm"],
+            "cho_titer_g_l": row["cho_titer_g_l"],
+            "cell_ic50_nm": row["cell_ic50_nm"],
+            "sec_monomer_pct": row["sec_monomer_pct"],
+            "outcome": row["outcome"],
+            "source_kind": row["source_kind"],
+            "fail_note": row["fail_note"],
+            "recorded_by": row["recorded_by"],
+            "recorded_role": row["recorded_role"],
+            "recorded_at": row["recorded_at"],
+        }
+
+    def list_wetlab_records(self, program_id):
+        with self._transaction() as conn:
+            self._row(conn, program_id)
+            rows = conn.execute(
+                select(wetlab_records)
+                .where(wetlab_records.c.program_id == program_id)
+                .order_by(wetlab_records.c.recorded_at.desc())
+            ).mappings().all()
+            return [self._wetlab_row_to_dict(r) for r in rows]
+
+    def ingest_wetlab_records(self, program_id, items, actor, role, rationale, summarize_fn):
+        now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+        with self._transaction(write=True) as conn:
+            prior = self._row(conn, program_id, lock=True)
+            inserted = []
+            for item in items:
+                # Skip duplicate sample seed IDs if already ingested
+                existing = conn.execute(
+                    select(wetlab_records.c.record_id).where(wetlab_records.c.record_id == item["record_id"])
+                ).scalar_one_or_none()
+                if existing is not None:
+                    continue
+                db_row = {
+                    "record_id": item["record_id"],
+                    "program_id": program_id,
+                    "candidate_id": item["candidate_id"],
+                    "round_num": item["round_num"],
+                    "mutation_tokens_json": item["mutation_tokens"],
+                    "spr_kd_nm": float(item["spr_kd_nm"]),
+                    "cho_titer_g_l": float(item["cho_titer_g_l"]),
+                    "cell_ic50_nm": float(item["cell_ic50_nm"]),
+                    "sec_monomer_pct": float(item["sec_monomer_pct"]),
+                    "outcome": item["outcome"],
+                    "source_kind": item["source_kind"],
+                    "fail_note": item.get("fail_note"),
+                    "recorded_by": actor,
+                    "recorded_role": role,
+                    "recorded_at": now,
+                }
+                conn.execute(wetlab_records.insert().values(**db_row))
+                inserted.append(self._wetlab_row_to_dict(db_row))
+
+            saved_doc = self._document(conn, prior)
+            if inserted:
+                updated_payload = deepcopy(prior["payload_json"])
+                saved_doc = self._save_in_conn(
+                    conn,
+                    summarize_fn(updated_payload),
+                    prior["version"],
+                    actor,
+                    role,
+                    "WETLAB_RECORDS_INGESTED",
+                    f"{rationale}（写入 {len(inserted)} 条湿实验记录）",
+                    "discovery",
+                )
+            all_rows = conn.execute(
+                select(wetlab_records)
+                .where(wetlab_records.c.program_id == program_id)
+                .order_by(wetlab_records.c.recorded_at.desc())
+            ).mappings().all()
+            return [self._wetlab_row_to_dict(r) for r in all_rows], len(inserted), saved_doc
+
+    def save_scientific_agent_run(self, run_row, campaign_row, impact_row=None):
+        with self._transaction(write=True) as conn:
+            live = self._document(conn, self._row(conn, run_row["program_id"], lock=True))
+            conn.execute(discovery_campaigns.insert().values(**campaign_row))
+            saved_assessment = None
+            if impact_row is not None:
+                conn.execute(impact_assessments.insert().values(**impact_row))
+                saved_raw = conn.execute(
+                    select(impact_assessments).where(impact_assessments.c.assessment_id == impact_row["assessment_id"])
+                ).mappings().one()
+                saved_assessment = self._enrich_assessment(saved_raw, live)
+            conn.execute(scientific_agent_runs.insert().values(**run_row))
+            return run_row["payload_json"], campaign_row["result_json"], saved_assessment
+
+    def list_scientific_agent_runs(self, program_id):
+        with self._transaction() as conn:
+            self._row(conn, program_id)
+            rows = conn.execute(
+                select(scientific_agent_runs)
+                .where(scientific_agent_runs.c.program_id == program_id)
+                .order_by(scientific_agent_runs.c.created_at.desc())
+            ).mappings().all()
+            return [r["payload_json"] for r in rows]
 
     def verified_document(self, program_id):
         with self._transaction() as conn:
