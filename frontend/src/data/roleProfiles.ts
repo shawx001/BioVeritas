@@ -1,0 +1,58 @@
+import type { RoleProfile } from '../types/crdmo';
+
+export const ROLE_PROFILES: RoleProfile[] = [
+  {
+    id: 'scientist',
+    label: '研发 / CMC 科学家',
+    shortLabel: '研发/CMC',
+    actorName: 'dr.chen.rd',
+    department: 'Discovery & Process Dev',
+    defaultStage: 'discovery',
+    permissionsSummary: '抗体序列突变分析、成药性锁定、物料衡算与 QbD/ICH Q2(R2) 冻结；不可干预 GMP 放行。',
+  },
+  {
+    id: 'production',
+    label: '生产主操 (MSAT)',
+    shortLabel: '生产主操',
+    actorName: 'op.zhao.mfg',
+    department: 'GMP Manufacturing Suite B',
+    defaultStage: 'manufacturing',
+    permissionsSummary: '清场与 EM 核验、BOM 扫码称量 ±1%、实时 IPC 录入、低 pH 灭活与滤芯完整性双签。',
+  },
+  {
+    id: 'qc',
+    label: 'QC 分析员',
+    shortLabel: 'QC 分析员',
+    actorName: 'qc.sun.lims',
+    department: 'Quality Control / LIMS',
+    defaultStage: 'qc',
+    permissionsSummary: '核验 SST 系统适用性、执行 FDA OOS Phase I 五项核查与 Phase II 调查、监控 OOT/稳定性趋势。',
+  },
+  {
+    id: 'qa',
+    label: 'QA / QP 放行官',
+    shortLabel: 'QA / QP',
+    actorName: 'qp.lin.wei',
+    department: 'Independent Quality Assurance',
+    defaultStage: 'qa',
+    permissionsSummary: '8 门禁 BRBE 审核、ICH Q9 RPN 与 CAPA 有效性关闭、独立四眼 21 CFR Part 11 批次放行。',
+  },
+  {
+    id: 'validation',
+    label: '验证工程师 (CSV/PV)',
+    shortLabel: '验证工程师',
+    actorName: 'val.xu.csv',
+    department: 'CSV & Process Validation',
+    defaultStage: 'validation',
+    permissionsSummary: 'GAMP 5 CSA 风险评估、交互联锁沙箱注入测试、环境漂移对齐、RTM 与三批 PPQ Cpk 签批。',
+  },
+  {
+    id: 'sponsor',
+    label: '申办方客户门户',
+    shortLabel: '申办方门户',
+    actorName: 'sponsor.aurelia',
+    department: 'External Client (Zero-Leak)',
+    defaultStage: 'sponsor_portal',
+    permissionsSummary: '零泄露脱敏视图：仅见里程碑、已批准 CTD/CoA 交付物与申办方签批，完全隔离内部草稿。',
+  },
+];

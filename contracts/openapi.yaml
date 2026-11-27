@@ -1,0 +1,367 @@
+openapi: 3.1.0
+info:
+  title: BioVeritas CRDMO OS API
+  version: 3.0.0
+  description: >
+    Deterministic scientific calculation, BIOVIA ISA-88 Recipe governance & 21 CFR Part 11
+    compliance REST contract for BioVeritas CRDMO OS v3.0. Mirrors frontend/src/lib/bioScienceMath.ts,
+    v3EnterpriseMath.ts, inSilicoDiscovery.ts, and crdmoEngine.ts 1:1: Stage 01 AIDD 4-stage screening,
+    Patent FTO INN identity, MHC-II proxy, KiH/DAR, CHO-K1 codon optimization & antibody sequence
+    biophysics (Mw, pI/Z(pH), Pace E0.1%, GRAVY, IMGT liabilities); Stage 02 BIOVIA ISA-88 Recipe
+    (L1->L4, site scaling, SHA-256 lifecycle), high-conc formulation mOsm/viscosity, QbD 2D Design Space,
+    mass balance, NOR⊂PAR & ICH Q2(R2); Stage 03 GMP EBR (Control Recipe DCS readback, Resin cycles,
+    Hold-Time, CIP/SIP/CHT, Batch Genealogy, Cold-Chain MKT, BOM ±1%, EM, VI, A280, PUPSIT); Stage 04 QC
+    (Waters Empower CDS audit integrity, 4PL bioassay, 14-day USP <71> sterility & 2x reserve samples,
+    SST pre-gate, FDA OOS 2022, Shewhart OOT & ICH Q1A); Stage 05 QA (10-gate BRBE G01..G10, LMS
+    21 CFR 211.25 training lock, Change Control/QTA, MVDA Golden Batch RCA, ATR sign-off, ICH Q9 RPN,
+    21 CFR Part 11 four-eyes & automatic SHA-256 Electronic CoA); Stage 06 Validation (GAMP 5 CSA,
+    ISPE Risk-MaPP Cleaning MACO, BIOVIA/MES/DCS/Empower OT-IT IQ/OQ, interlock probes, 3-batch PPQ Cpk);
+    and Zero-Leak External Sponsor Portal.
+servers:
+  - url: http://127.0.0.1:8001/api/v3
+    description: Local FastAPI CRDMO Compliance & Optional RTX 5080 Bio-AI Engine
+
+components:
+  parameters:
+    ActorRole:
+      name: X-Actor-Role
+      in: header
+      required: true
+      schema:
+        type: string
+        enum: [scientist, production, qc, qa, validation, sponsor]
+    ActorName:
+      name: X-Actor-Name
+      in: header
+      required: true
+      schema:
+        type: string
+  schemas:
+    MutateSequenceRequest:
+      type: object
+      required: [variant_id, label, sequence_edit, vh_sequence, vl_sequence, base_variant_id]
+      properties:
+        variant_id: { type: string }
+        label: { type: string }
+        sequence_edit: { type: string }
+        vh_sequence: { type: string }
+        vl_sequence: { type: string }
+        base_variant_id: { type: string }
+    MassBalanceUpdateRequest:
+      type: object
+      properties:
+        scale_l: { type: number }
+        titer_g_per_l: { type: number }
+        yield_harvest: { type: number }
+        yield_proa: { type: number }
+        yield_vi: { type: number }
+        yield_ciex: { type: number }
+        yield_nf: { type: number }
+        yield_ufdf: { type: number }
+        resin_dbc_g_per_l: { type: number }
+        column_vol_l: { type: number }
+        fill_conc_mg_per_ml: { type: number }
+        fill_vol_ml: { type: number }
+        overfill_pct: { type: number }
+    QbDBoundsRequest:
+      type: object
+      required: [nor_min, nor_max, par_min, par_max]
+      properties:
+        nor_min: { type: number }
+        nor_max: { type: number }
+        par_min: { type: number }
+        par_max: { type: number }
+    BomCheckRequest:
+      type: object
+      properties:
+        qa_status: { type: string, enum: [Released, Quarantined, Expired] }
+        actual_kg: { type: number }
+        verify: { type: boolean }
+        verifier_name: { type: string }
+    EbrReadingRequest:
+      type: object
+      required: [verifier_name, rationale]
+      properties:
+        numeric_reading: { type: number }
+        vi_ph: { type: number }
+        vi_hold_minutes: { type: number }
+        a280_reading: { type: number }
+        dilution_factor: { type: number }
+        filter_bubble_point_mbar: { type: number }
+        verifier_name: { type: string }
+        rationale: { type: string }
+    InterlockProbeRequest:
+      type: object
+      required: [probe_type]
+      properties:
+        probe_type: { type: string, enum: [elution_ph, vi_timer, four_eyes] }
+        test_ph: { type: number }
+        test_vi_ph: { type: number }
+        test_vi_min: { type: number }
+        test_signer: { type: string }
+    PpqBatchesRequest:
+      type: object
+      required: [batches]
+      properties:
+        batches:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items: { type: number }
+
+paths:
+  /health:
+    get:
+      summary: Engine health & persistence status
+      responses:
+        '200': { description: Healthy }
+  /programs:
+    get:
+      summary: List CRDMO molecule programs
+      responses:
+        '200': { description: Program list }
+    post:
+      summary: Create new CRDMO molecule program starting at Stage 01
+      responses:
+        '201': { description: Created }
+  /programs/{program_id}:
+    get:
+      summary: Full 6-stage dossier (403 for sponsor role)
+      responses:
+        '200': { description: Full dossier }
+        '403': { description: Sponsor role forbidden }
+  /programs/{program_id}/discovery/ai-screen:
+    post:
+      summary: Run multi-objective in-silico antibody library generation & 4-stage screening funnel (supports local RTX 5080 ESM-2 / ProteinMPNN / Boltz-1 hook)
+      responses:
+        '200': { description: Funnel counts, Pareto frontier candidates & Top wet-lab queue }
+  /programs/{program_id}/discovery/mutate:
+    post:
+      summary: Run sequence liability scan, Mw, Henderson-Hasselbalch pI/Z(pH) & Pace E0.1%
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MutateSequenceRequest' }
+      responses:
+        '200': { description: Variant created/updated with computed biophysics }
+  /programs/{program_id}/discovery/lock:
+    post:
+      summary: Lock sequence hash & propagate E0.1% + pI delta downstream (409 on CDR N-glyc/Cys/HMW/Tm)
+      responses:
+        '200': { description: Locked }
+        '409': { description: Redline violation }
+  /programs/{program_id}/cmc/mass-balance:
+    patch:
+      summary: Update scale-up & step yields, recomputing DS kg, ProA cycles & theoretical vials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MassBalanceUpdateRequest' }
+      responses:
+        '200': { description: Recomputed }
+  /programs/{program_id}/cmc/qbd/{row_id}:
+    patch:
+      summary: Update NOR/PAR bounds with strict PAR_min <= NOR_min < NOR_max <= PAR_max validation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QbDBoundsRequest' }
+      responses:
+        '200': { description: Updated }
+        '422': { description: NOR exceeds PAR }
+  /programs/{program_id}/cmc/methods/{method_id}:
+    patch:
+      summary: Update ICH Q2(R2) method qualification metrics (R2 >= 0.99, recovery 90-110%)
+      responses:
+        '200': { description: Updated }
+  /programs/{program_id}/cmc/tech-transfer:
+    post:
+      summary: Freeze Tech Transfer & MBR (409 if unlocked sequence, invalid NOR/PAR, or unqualified critical method)
+      responses:
+        '200': { description: Frozen }
+        '409': { description: Gate blocked }
+  /programs/{program_id}/manufacturing/bom/{item_id}:
+    patch:
+      summary: Verify BOM QA Released status & ±1.0% weighing tolerance with four-eyes verifier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BomCheckRequest' }
+      responses:
+        '200': { description: Updated }
+        '409': { description: Quarantined/Expired or weighing > ±1.0% }
+  /programs/{program_id}/manufacturing/steps/{step_id}:
+    post:
+      summary: Submit real numeric IPC reading (elution pH, Low-pH VI <=3.60 & >=60m, UF/DF A280 & PUPSIT >=3450 mbar)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EbrReadingRequest' }
+      responses:
+        '200': { description: Verified }
+        '409': { description: CPP breach / VI fail / PUPSIT fail / calibration expired / four-eyes conflict }
+  /programs/{program_id}/manufacturing/yield-reconciliation:
+    patch:
+      summary: Update good/sample/reject vial counts reconciled against Stage 02 theoretical vials (98.0%-102.0%)
+      responses:
+        '200': { description: Reconciled }
+  /programs/{program_id}/qc/assays/{assay_id}/sst:
+    patch:
+      summary: Update SST Rs (>=1.8); failure flags Invalid Run (not OOS)
+      responses:
+        '200': { description: SST updated }
+  /programs/{program_id}/qc/oos/{oos_id}/advance:
+    post:
+      summary: Advance FDA 2022 OOS Phase I (5 mandatory checks) -> QA-approved Retest (n=3) -> Phase II closure
+      responses:
+        '200': { description: OOS advanced }
+        '409': { description: Incomplete 5-point Phase I or missing retest protocol }
+  /programs/{program_id}/qa/capa/{deviation_id}/effectiveness:
+    post:
+      summary: Verify CAPA effectiveness evidence (mandatory when ICH Q9 RPN >= 36)
+      responses:
+        '200': { description: Verified }
+  /programs/{program_id}/qa/capa/{deviation_id}/close:
+    post:
+      summary: Close deviation/CAPA (409 if OOS open, validation unapproved, or RPN >= 36 unverified)
+      responses:
+        '200': { description: Closed }
+        '409': { description: Gate blocked }
+  /programs/{program_id}/qa/release:
+    post:
+      summary: 8-gate BRBE + 21 CFR Part 11 independent four-eyes QP disposition
+      responses:
+        '200': { description: Disposition recorded }
+        '409': { description: Any of G01..G08 failed or signer participated in M/QC }
+  /programs/{program_id}/qa/post-release-events:
+    post:
+      summary: Record post-release stability OOT and reopen review while preserving release snapshot
+      responses:
+        '200': { description: Reopened }
+  /programs/{program_id}/validation/resolve-drift/{drift_id}:
+    post:
+      summary: Align Staging vs GMP Prod configuration drift
+      responses:
+        '200': { description: Aligned }
+  /programs/{program_id}/validation/run-sandbox:
+    post:
+      summary: Execute resettable sandbox IQ/OQ/PQ regression & verify RTM
+      responses:
+        '200': { description: Passed }
+        '409': { description: Unresolved env drift }
+  /programs/{program_id}/validation/probes:
+    post:
+      summary: Execute live interactive boundary interlock probe (pH / VI / four-eyes)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InterlockProbeRequest' }
+      responses:
+        '200': { description: Probe trace recorded }
+  /programs/{program_id}/validation/ppq/{metric_id}:
+    patch:
+      summary: Update 3-batch PPQ values and recompute unbiased Cpk / Cpu (pass >= 1.33)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PpqBatchesRequest' }
+      responses:
+        '200': { description: Cpk recomputed }
+  /programs/{program_id}/validation/approve:
+    post:
+      summary: Approve validation report & unlock MBR (409 if drift, unpassed tests, or required PPQ Cpk < 1.33)
+      responses:
+        '200': { description: Approved }
+        '409': { description: Gate blocked }
+  /programs/{program_id}/discovery/fto-codon:
+    post:
+      summary: Run Patent FTO INN identity scan, MHC-II immunogenicity proxy, modality KiH/DAR, and CHO-K1 codon optimization
+      responses:
+        '200': { description: FTO, immunogenicity, modality & lossless CHO-K1 DNA QC returned }
+  /programs/{program_id}/cmc/biovia-recipe/site:
+    patch:
+      summary: Switch BIOVIA ISA-88 Site Recipe scaling (returns 409 on column capacity conflict)
+      responses:
+        '200': { description: Site recipe scaled }
+        '409': { description: Equipment column capacity mismatch }
+  /programs/{program_id}/cmc/biovia-recipe/approve:
+    post:
+      summary: QA sign-off promoting BIOVIA Master Recipe draft to Effective with SHA-256 lock
+      responses:
+        '200': { description: Master Recipe Effective }
+        '403': { description: QA role required }
+  /programs/{program_id}/cmc/formulation:
+    patch:
+      summary: Update high-concentration formulation and compute colligative mOsm/kg & viscosity cP
+      responses:
+        '200': { description: Formulation profile recomputed }
+  /programs/{program_id}/manufacturing/control-recipe/readback:
+    post:
+      summary: Verify BIOVIA -> MES -> DeltaV/UNICORN Control Recipe readback (or inject override -> 409)
+      responses:
+        '200': { description: Readback 0-drift verified }
+        '409': { description: DCS override detected }
+  /programs/{program_id}/manufacturing/interlocks:
+    patch:
+      summary: Update Resin Cycle counter, Intermediate Hold-Time, Equipment CIP/SIP/CHT state, or Cold-Chain MKT
+      responses:
+        '200': { description: Interlock state updated }
+        '409': { description: Lifetime / Hold-Time / CHT / MKT breach }
+  /programs/{program_id}/qc/empower-audit:
+    post:
+      summary: Audit Waters Empower 3 CDS trial injections & manual reintegrations (409 on integrity violation)
+      responses:
+        '200': { description: Empower CDS clean }
+        '409': { description: Data integrity hold }
+  /programs/{program_id}/qc/sterility-retention:
+    patch:
+      summary: Update USP <71> 14-day sterility incubation and 21 CFR 211.170 2x reserve sample vials
+      responses:
+        '200': { description: Compliant }
+        '409': { description: Incomplete 14-day sterility or insufficient reserve samples }
+  /programs/{program_id}/qa/lms-training:
+    patch:
+      summary: Toggle LMS SOP training qualification (expired actor blocked HTTP 403 on e-sign & G09)
+      responses:
+        '200': { description: LMS active }
+        '409': { description: Training expired lock }
+  /programs/{program_id}/qa/atr-sign:
+    post:
+      summary: QA pre-release 21 CFR Part 11 Audit Trail Review sign-off (unlocks Gate G10)
+      responses:
+        '200': { description: ATR signed }
+        '409': { description: Empower integrity hold blocks ATR }
+  /programs/{program_id}/validation/cleaning-maco:
+    patch:
+      summary: Compute ISPE Risk-MaPP PDE MACO & swab residue limit (409 on residue breach)
+      responses:
+        '200': { description: Cleaning MACO pass }
+        '409': { description: Cross-contamination limit exceeded }
+  /programs/{program_id}/validation/interface-iqoq:
+    patch:
+      summary: Toggle BIOVIA <-> MES <-> DCS / Empower OT/IT interface SHA-256 verification
+      responses:
+        '200': { description: Interface verified }
+        '409': { description: Payload mismatch blocks G07 }
+  /programs/{program_id}/sponsor-portal:
+    get:
+      summary: Zero-leak sanitized external sponsor projection
+      responses:
+        '200': { description: Sanitized view }
+  /programs/{program_id}/sponsor-portal/sign:
+    post:
+      summary: Sponsor online acknowledgement on an approved deliverable
+      responses:
+        '200': { description: Signed }
+  /programs/{program_id}/audit-bundle:
+    get:
+      summary: Export versioned ALCOA+ immutable audit dossier JSON
+      responses:
+        '200': { description: Audit JSON }

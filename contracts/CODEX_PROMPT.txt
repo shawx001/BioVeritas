@@ -1,0 +1,22 @@
+You are collaborating on the BioVeritas Studio portfolio project located at:
+C:\Users\user\.gemini\antigravity\scratch\bioveritas
+
+The React + TypeScript Biopharma AIDD & GMP EBR Validation Workbench (`frontend/`, port :5174) and REST API contract (`contracts/openapi.yaml`, `frontend/src/types/ebr.ts`) are already complete and verified.
+
+Please read `CODEX_BACKEND_HANDOFF.md`, `contracts/openapi.yaml`, and `frontend/src/types/ebr.ts` first, then implement the backend, resettable EBR sandbox, verifier, and RL post-training stack without breaking `frontend/` or `contracts/`:
+
+1. Milestone 1 (Start here so Frontend :5174 <-> Backend :8001 works live immediately):
+   - Build `ebr_sandbox/` (Neo4j Bolt driver + automatic in-memory NetworkX fallback, Staging vs GMP Prod env diff engine, sandboxed LIMS/IQ-OQ runner with injectable 503 STALE_BUFFER_LOCK fault and `reset_fixture` OPD recovery tool).
+   - Build `verifier/` (hidden assertions evaluator + 3-part GRPO verifiable reward function with hard-zero premature-stop/omitted-mandatory-test overrides and duplicate-call penalty).
+   - Build `backend/` FastAPI server on port 8001 (CORS enabled for http://localhost:5174 and http://127.0.0.1:5174) implementing all 9 endpoints in `contracts/openapi.yaml` with Pydantic v2 schemas mirroring `frontend/src/types/ebr.ts` 1:1. Persist QA 21 CFR Part 11 signatures and QA-corrected SFT flywheel traces in SQLite/JSONL.
+   - Pass pytest + curl smoke checks before moving to Milestone 2.
+
+2. Milestone 2 (150-Task Protocol-Family Benchmark & RTX 5080 Live Agent):
+   - Build `benchmark/build_ebr_bench.py` with strict protocol-family zero-leakage holdout split (150 tasks).
+   - Wire 4-bit NF4 Qwen local inference into `backend/app/services/policy_runner.py` (peak VRAM <= 12.5 GB on RTX 5080 16GB).
+
+3. Milestone 3 (SFT + OPD + GRPO Pipeline):
+   - Implement `posttrain/train_lora_sft.py` (action-only loss masking tool returns with -100), `harvest_opd_pairs.py` + `train_opd_student.py` (9B student failure -> frozen 27B teacher recovery), `train_grpo_local_5080.py` (TRL GRPO local runner), and `verl_ebr_env.py` + `configs/grpo_ebr_verl.yaml` (verl + vLLM G=8, KL=0.001).
+   - Output real holdout evaluation metrics into `rl_lab_summary.json` consumed by `GET /api/v1/rl-lab/summary`.
+
+Hardware target: Windows + 1x NVIDIA RTX 5080 (16GB VRAM, Blackwell sm_120 -> PyTorch >= 2.7 cu128). Backend port: 8001 (runs side-by-side with VeriUBO on 8000).

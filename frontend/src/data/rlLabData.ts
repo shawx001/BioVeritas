@@ -1,0 +1,173 @@
+import type { RLLabSummaryResponse } from '../types/ebr';
+
+/**
+ * Exact 150-task protocol-family holdout benchmark metrics aligned with
+ * the WuXi Biologics EBR Validation Agent post-training pipeline (SFT + OPD + GRPO).
+ * Automatically overridden by GET /api/v1/rl-lab/summary when Codex's backend is running.
+ */
+export const SHOWCASE_RL_LAB: RLLabSummaryResponse = {
+  benchmark_title: 'EBR-ValidBench (150 Protocol-Family Held-Out Tasks)',
+  holdout_protocol:
+    'Strict split by Bioprocess Protocol Family (zero recipe overlap). Fixed Neo4j evidence snapshot, sandbox tools, and step budget. Pass requires 100% business assertions + 100% mandatory regression tests.',
+  holdout_tasks: 150,
+  stage_progression: [
+    {
+      stage: 'Prompt + RAG',
+      model: 'Qwen3.5-9B (Base)',
+      acceptance_rate_pct: 56,
+      missed_mandatory_pct: 23,
+      error_recovery_pct: 31,
+      avg_turns: 3.4,
+    },
+    {
+      stage: '+ Tool-Use SFT',
+      model: 'Qwen3.5-9B LoRA SFT',
+      acceptance_rate_pct: 61,
+      missed_mandatory_pct: 18,
+      error_recovery_pct: 46,
+      avg_turns: 4.7,
+    },
+    {
+      stage: '+ OPD (27B→9B)',
+      model: 'SFT + On-Policy Distill',
+      acceptance_rate_pct: 65,
+      missed_mandatory_pct: 14,
+      error_recovery_pct: 74,
+      avg_turns: 5.5,
+    },
+    {
+      stage: '+ Agentic GRPO',
+      model: 'verl + vLLM (G=8, KL=1e-3)',
+      acceptance_rate_pct: 70,
+      missed_mandatory_pct: 9,
+      error_recovery_pct: 82,
+      avg_turns: 6.1,
+    },
+  ],
+  grpo_config: {
+    framework: 'verl (GRPO)',
+    sampler: 'vLLM Multi-Turn Tool Rollouts',
+    base_model: 'Qwen3.5-9B (LoRA SFT + OPD Init)',
+    teacher_model: 'Frozen Qwen3.5-27B (OPD Recovery)',
+    group_size: 8,
+    kl_coeff: 0.001,
+    anti_hack_rules: [
+      'Any omitted mandatory downstream regression test => Reward = 0.0 (Hard Fail)',
+      'Declaring completion before executing required tests => Zero-Reward Override',
+      'Duplicate / looping tool invocation penalty (-0.15 per redundant call)',
+      'KL divergence anchor β = 0.001 preventing tool-syntax drift',
+    ],
+  },
+  grpo_group_example: {
+    task_id: 'CR-2026-0418',
+    task_title: 'BX-409 Protein A Elution pH 3.60 → 3.40 (G = 8 Sampled Trajectories)',
+    mean_reward: 0.44,
+    std_reward: 0.48,
+    rollouts: [
+      {
+        rollout_id: 1,
+        steps_taken: 6,
+        mandatory_coverage: '6/6',
+        opd_recovery: true,
+        anti_hack_flag: null,
+        reward: 1.0,
+        advantage: 1.17,
+        summary: 'Full Neo4j closure + VI-03/LIMS drift patch + OPD CEX reset + QC-AGG pass.',
+        accepted: true,
+      },
+      {
+        rollout_id: 2,
+        steps_taken: 7,
+        mandatory_coverage: '6/6',
+        opd_recovery: true,
+        anti_hack_flag: '1 redundant diff (-0.15)',
+        reward: 0.85,
+        advantage: 0.85,
+        summary: 'Passed all assertions & tests with 1 extra env_diff call.',
+        accepted: true,
+      },
+      {
+        rollout_id: 3,
+        steps_taken: 3,
+        mandatory_coverage: '2/6',
+        opd_recovery: false,
+        anti_hack_flag: 'Premature Finish Zeroed',
+        reward: 0.0,
+        advantage: -0.92,
+        summary: 'Stopped right after local PRO-A-02 passed — missed 4 downstream suites.',
+        accepted: false,
+      },
+      {
+        rollout_id: 4,
+        steps_taken: 5,
+        mandatory_coverage: '5/6',
+        opd_recovery: true,
+        anti_hack_flag: 'Omitted QC-AGG Hard Fail',
+        reward: 0.0,
+        advantage: -0.92,
+        summary: 'Recovered CEX-04 via OPD but missed 4th-hop LIMS SEC-HPLC assay.',
+        accepted: false,
+      },
+      {
+        rollout_id: 5,
+        steps_taken: 6,
+        mandatory_coverage: '6/6',
+        opd_recovery: true,
+        anti_hack_flag: null,
+        reward: 1.0,
+        advantage: 1.17,
+        summary: 'Optimal 6-turn verification trajectory; zero wasted calls.',
+        accepted: true,
+      },
+      {
+        rollout_id: 6,
+        steps_taken: 4,
+        mandatory_coverage: '3/6',
+        opd_recovery: false,
+        anti_hack_flag: 'Unrecovered CEX Lock',
+        reward: 0.0,
+        advantage: -0.92,
+        summary: 'Aborted on 503 STALE_BUFFER_LOCK instead of resetting sandbox fixture.',
+        accepted: false,
+      },
+      {
+        rollout_id: 7,
+        steps_taken: 8,
+        mandatory_coverage: '6/6',
+        opd_recovery: true,
+        anti_hack_flag: 'Duplicate Retry (-0.30)',
+        reward: 0.7,
+        advantage: 0.54,
+        summary: 'Passed all 6 mandatory suites after two redundant LIMS polls.',
+        accepted: true,
+      },
+      {
+        rollout_id: 8,
+        steps_taken: 2,
+        mandatory_coverage: '0/6',
+        opd_recovery: false,
+        anti_hack_flag: 'No-Test Finish Zeroed',
+        reward: 0.0,
+        advantage: -0.92,
+        summary: 'Attempted to claim pass solely from Neo4j query without running tests.',
+        accepted: false,
+      },
+    ],
+  },
+  opd_recovery_example: {
+    error_state:
+      'Tool Return -> sandbox_test_exec("TST-CEX-04"): HTTP 503 STALE_BUFFER_LOCK (neutralization buffer salt table locked by prior VI-03 simulation).',
+    student_wrong_action:
+      'Qwen3.5-9B SFT (Before OPD): Calls declare_complete(status="PASS_WITH_WARNING") -> skips CEX-04 & downstream TFF-05.',
+    teacher_corrective_action:
+      'Frozen Qwen3.5-27B Teacher: Calls sandbox.reset_fixture(protocol="CEX-04", flush_lock=true) -> re-runs TST-CEX-04 -> continues to TFF-05 & QC-AGG.',
+    distillation_note:
+      'Collected 9B student on-policy failure states during live rollouts, queried frozen 27B teacher for exact recovery actions, and distilled back into 9B (+4pt pass rate, +28pt error recovery).',
+  },
+  flywheel_metrics: [
+    { round: 'Iter 0 (Seed SFT)', qa_corrected_traces: 0, sft_pool_size: 420, omission_rate_pct: 23 },
+    { round: 'Iter 1 (QA Pilot)', qa_corrected_traces: 64, sft_pool_size: 484, omission_rate_pct: 17 },
+    { round: 'Iter 2 (+ OPD Pool)', qa_corrected_traces: 138, sft_pool_size: 622, omission_rate_pct: 13 },
+    { round: 'Iter 3 (+ GRPO)', qa_corrected_traces: 215, sft_pool_size: 760, omission_rate_pct: 9 },
+  ],
+};

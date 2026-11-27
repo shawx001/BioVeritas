@@ -1,0 +1,34 @@
+{
+  "split_sha256": "f5601424146778f7b8de1b90090312a1db26fcfe5d842316b989302b6cca4eca",
+  "predictions_sha256": "2f831bac48cdccc53042b6fb8ba13156f1cbd0fe8973476cb37777b73e323a19",
+  "esm_sha256": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "peak_allocated_bytes": 4198182400,
+  "peak_reserved_bytes": 4422893568,
+  "setup_seconds": 10.165856899999199,
+  "summed_independent_fit_seconds": 30.71490860000631,
+  "elapsed_seconds": 42.15538910000032,
+  "elapsed_basis": "wall seconds in this invocation including setup",
+  "reused_fits": 0,
+  "seeds": [
+    17,
+    37,
+    73
+  ],
+  "independent_fits": 15,
+  "trainable_parameter_counts": [
+    4455704
+  ],
+  "epochs": 2,
+  "batch_size": 8,
+  "optimizer": "AdamW",
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "script_sha256": "af3a9a850cd303fce62cd09d34f318c726ba72326caecce062b4c3243ee035da",
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.1,
+  "target_layers": "21..32 inclusive (zero-based), Q/K/V, attention output, feedforward input/output"
+}

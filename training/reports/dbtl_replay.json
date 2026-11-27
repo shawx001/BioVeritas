@@ -1,0 +1,249 @@
+{
+  "experiment": "Mason HER2 historical assay replay",
+  "status": "partial",
+  "doi": "10.1038/s41551-021-00699-9",
+  "source_commit": "eec710e5af3a99b2d52e45fc858bc2a9a25b5a62",
+  "source_sha256": {
+    "data/mHER_H3_AgNeg.csv": "a6c1e64e722bba661a521592c5dac96ccae1525bab44d574ed092fbd6f29f7b4",
+    "data/mHER_H3_AgPos.csv": "94518256505068bfdeb132f82469508637903bd6370c2f36985cf8d2a4e41bef",
+    "helpers.R": "287c8b436a116f596d4116482fca6aa60bab46e98b04bccc5aaf5a639ab2fefa"
+  },
+  "cohort": {
+    "input_rows": 38839,
+    "distinct_records": 36391,
+    "conflicting_labels_excluded": 2342,
+    "unique_unambiguous_records": 34049,
+    "binding_positive": 8935
+  },
+  "endpoint_audit": {
+    "numbering": "ANARCII IMGT",
+    "engine_sha256": "023eb8815dabfe1e9e95dddcf3dbaad60b89210c521917987f7d0a8767895fef",
+    "fixed_high_or_blocker_cdr_hits_outside_variable_region": 1,
+    "scope": "Fixed reference of the two H3-only author label files. At least one shared CDR quality exclusion is outside the varying segment. The conjunctive endpoint is false for every observation independently of binding and pI."
+  },
+  "random_baseline": [
+    {
+      "seed": 17,
+      "rounds": [
+        {
+          "round": 1,
+          "cumulative_assays": 16,
+          "cumulative_binding_hits": 4,
+          "cumulative_binding_hit_rate_pct": 25.0,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 2,
+          "cumulative_assays": 32,
+          "cumulative_binding_hits": 5,
+          "cumulative_binding_hit_rate_pct": 15.625,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 3,
+          "cumulative_assays": 48,
+          "cumulative_binding_hits": 8,
+          "cumulative_binding_hit_rate_pct": 16.666666666666668,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 4,
+          "cumulative_assays": 64,
+          "cumulative_binding_hits": 11,
+          "cumulative_binding_hit_rate_pct": 17.1875,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 37,
+      "rounds": [
+        {
+          "round": 1,
+          "cumulative_assays": 16,
+          "cumulative_binding_hits": 4,
+          "cumulative_binding_hit_rate_pct": 25.0,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 2,
+          "cumulative_assays": 32,
+          "cumulative_binding_hits": 9,
+          "cumulative_binding_hit_rate_pct": 28.125,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 3,
+          "cumulative_assays": 48,
+          "cumulative_binding_hits": 12,
+          "cumulative_binding_hit_rate_pct": 25.0,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 4,
+          "cumulative_assays": 64,
+          "cumulative_binding_hits": 18,
+          "cumulative_binding_hit_rate_pct": 28.125,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "rounds": [
+        {
+          "round": 1,
+          "cumulative_assays": 16,
+          "cumulative_binding_hits": 3,
+          "cumulative_binding_hit_rate_pct": 18.75,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 2,
+          "cumulative_assays": 32,
+          "cumulative_binding_hits": 9,
+          "cumulative_binding_hit_rate_pct": 28.125,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 3,
+          "cumulative_assays": 48,
+          "cumulative_binding_hits": 13,
+          "cumulative_binding_hit_rate_pct": 27.083333333333332,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 4,
+          "cumulative_assays": 64,
+          "cumulative_binding_hits": 17,
+          "cumulative_binding_hit_rate_pct": 26.5625,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "rounds": [
+        {
+          "round": 1,
+          "cumulative_assays": 16,
+          "cumulative_binding_hits": 4,
+          "cumulative_binding_hit_rate_pct": 25.0,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 2,
+          "cumulative_assays": 32,
+          "cumulative_binding_hits": 6,
+          "cumulative_binding_hit_rate_pct": 18.75,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 3,
+          "cumulative_assays": 48,
+          "cumulative_binding_hits": 9,
+          "cumulative_binding_hit_rate_pct": 18.75,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 4,
+          "cumulative_assays": 64,
+          "cumulative_binding_hits": 12,
+          "cumulative_binding_hit_rate_pct": 18.75,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 137,
+      "rounds": [
+        {
+          "round": 1,
+          "cumulative_assays": 16,
+          "cumulative_binding_hits": 5,
+          "cumulative_binding_hit_rate_pct": 31.25,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 2,
+          "cumulative_assays": 32,
+          "cumulative_binding_hits": 9,
+          "cumulative_binding_hit_rate_pct": 28.125,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 3,
+          "cumulative_assays": 48,
+          "cumulative_binding_hits": 12,
+          "cumulative_binding_hit_rate_pct": 25.0,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        },
+        {
+          "round": 4,
+          "cumulative_assays": 64,
+          "cumulative_binding_hits": 13,
+          "cumulative_binding_hit_rate_pct": 20.3125,
+          "cumulative_joint_hits": 0,
+          "cumulative_joint_hit_rate_pct": 0.0
+        }
+      ]
+    }
+  ],
+  "random_round_means": [
+    {
+      "cumulative_assays": 16,
+      "mean_cumulative_joint_hits": 0,
+      "mean_cumulative_binding_hit_rate_pct": 25.0
+    },
+    {
+      "cumulative_assays": 32,
+      "mean_cumulative_joint_hits": 0,
+      "mean_cumulative_binding_hit_rate_pct": 23.75
+    },
+    {
+      "cumulative_assays": 48,
+      "mean_cumulative_joint_hits": 0,
+      "mean_cumulative_binding_hit_rate_pct": 22.5
+    },
+    {
+      "cumulative_assays": 64,
+      "mean_cumulative_joint_hits": 0,
+      "mean_cumulative_binding_hit_rate_pct": 22.1875
+    }
+  ],
+  "selection": "Uniform without replacement over unambiguous historical sequence IDs. Each seed starts with no observations.",
+  "observed_positive_label": "AgClass=1 in the authors' sorted-library data, not a quantitative KD",
+  "executed_arms": [
+    "Random_WetLab"
+  ],
+  "unexecuted_arms": [
+    "ZeroShot_ESM2",
+    "BioVeritas_DBTL_ActiveLearning"
+  ],
+  "matched_hit_experiment_savings_pct": null,
+  "savings_reason": "There is no attainable positive joint-hit target. Binding alone is secondary.",
+  "outputs_sha256": "7cc424cc407f50ee98904e008b9bcf5a46aced72a2bacbdca7436d7cde6a1fd7",
+  "raw_observations_file": "mason_random_observations_7cc424cc407f50ee.jsonl",
+  "script_sha256": "e460ce9f2a79d3a47e4bad5d232e077478efdd043646234994635ef6b74bd511",
+  "elapsed_seconds": 0.705,
+  "execution_device": "CPU; no protein model was run in this replay"
+}

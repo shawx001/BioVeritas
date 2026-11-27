@@ -1,0 +1,3882 @@
+[
+  {
+    "program_id": "WX-409",
+    "program_code": "CRDMO-WX-409",
+    "molecule_name": "WX-409 (Anti-PD-L1 × Anti-TIGIT 双抗)",
+    "modality": "Bispecific mAb",
+    "sponsor_name": "Aurelia BioTherapeutics",
+    "target_indication": "晚期非小细胞肺癌（IND / Clinical Phase I）",
+    "priority": "P1",
+    "version": 6,
+    "state_fingerprint": "a94c7e18f2b0d4c3e8914b7a30f62d51",
+    "updated_at": "2026-11-26 14:15",
+    "gates": [],
+    "discovery": {
+      "selected_variant_id": "WX-409-v2",
+      "baseline_pi": 8.63,
+      "locked_e01_percent": 1.488,
+      "sequence_lock_hash": "seq-sha256-7f31e9a4c8b204d9",
+      "locked_by": "dr.chen.rd",
+      "locked_at": "2026-10-12 10:20",
+      "pi_shift_note": "VH-N52Q / D54E / N57Q 消除 CDR-H2 脱酰胺与异构化热点，表面电荷优化使理论 pI 下移，已向 CMC 传递纯化窗口预警并写入消光系数 E0.1% 至阶段 03/04。",
+      "variants": [
+        {
+          "variant_id": "WX-409-v2",
+          "label": "推荐锁定变体 · CDR-H2 去热点 + 表面电荷优化",
+          "sequence_edit": "VH N52Q/D54E/N57Q 去脱酰胺异构化 + FR 表面电荷下调",
+          "vh_sequence": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSSYATSWVRQAPGEGLEWVSAIQGEGSQTYYADSVEGRFTISQDNAQNSLYLQMNSLQAEDTAVYYCARDEGYYSYFDYWGQGTLVTVSS",
+          "vl_sequence": "DIQMTQSPSSLSASVGDRVTITCQASQSISSYLNWYQQEPGEAPQLLIYAASSLQSGVPSRFSGSGSGTDFTLTISSLQPEDFATYYCQQSYSTPLTFGQGTQVEIK",
+          "vh_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 25
+            },
+            {
+              "name": "CDR1",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 58
+            },
+            {
+              "name": "FR3",
+              "start": 59,
+              "end": 96
+            },
+            {
+              "name": "CDR3",
+              "start": 97,
+              "end": 109
+            },
+            {
+              "name": "FR4",
+              "start": 110,
+              "end": 120
+            }
+          ],
+          "vl_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 26
+            },
+            {
+              "name": "CDR1",
+              "start": 27,
+              "end": 32
+            },
+            {
+              "name": "FR2",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "name": "CDR2",
+              "start": 50,
+              "end": 52
+            },
+            {
+              "name": "FR3",
+              "start": 53,
+              "end": 88
+            },
+            {
+              "name": "CDR3",
+              "start": 89,
+              "end": 97
+            },
+            {
+              "name": "FR4",
+              "start": 98,
+              "end": 107
+            }
+          ],
+          "kd_nm": 0.38,
+          "tm_celsius": 71.2,
+          "hmw_agg_pct": 1.2,
+          "titer_g_per_l": 7.8,
+          "immunogenicity_risk": "Low",
+          "developability_score": 94,
+          "predicted_cmc_impact": "理论 pI 下移显著，需收紧 Protein A 洗脱 pH（PRO-DSP-02）与阳离子交换电导率窗口。",
+          "ai_rationale": "彻底清除 CDR-H2 脱酰胺（NG）与异构化（DG）高危位点，同时消光系数 E0.1% 稳定、热稳优良。",
+          "passes_redlines": true,
+          "biophysics": {
+            "mw_kda": 144.51,
+            "pi_value": 5.67,
+            "extinction_coeff_m": 207360,
+            "e01_percent": 1.435,
+            "gravy": -0.289,
+            "max_cdr_hydrophobic_patch": 1.84,
+            "charge_curve": [
+              {
+                "ph": 3,
+                "net_charge": 117.85
+              },
+              {
+                "ph": 4,
+                "net_charge": 65.1
+              },
+              {
+                "ph": 5,
+                "net_charge": 11.5
+              },
+              {
+                "ph": 5.5,
+                "net_charge": 2.12
+              },
+              {
+                "ph": 6,
+                "net_charge": -3.97
+              },
+              {
+                "ph": 7,
+                "net_charge": -16.74
+              },
+              {
+                "ph": 7.4,
+                "net_charge": -19.88
+              },
+              {
+                "ph": 8,
+                "net_charge": -22.74
+              },
+              {
+                "ph": 9,
+                "net_charge": -30.66
+              },
+              {
+                "ph": 10,
+                "net_charge": -64.39
+              }
+            ],
+            "liabilities": []
+          }
+        },
+        {
+          "variant_id": "WX-409-v1",
+          "label": "野生型母本 · 含 CDR-H2 NG 热点（可点击突变）",
+          "sequence_edit": "未改造双抗母本（VH 第 52 位 NG 脱酰胺 + 第 54 位 DG 异构化）",
+          "vh_sequence": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSSYAMSWVRQAPGKGLEWVSAINGDGSNTYYADSVKGRFTISRDNAKNSLYLQMNSLRAEDTAVYYCARDRGYYSYFDYWGQGTLVTVSS",
+          "vl_sequence": "DIQMTQSPSSLSASVGDRVTITCRASQSISSYLNWYQQKPGKAPKLLIYAASSLQSGVPSRFSGSGSGTDFTLTISSLQPEDFATYYCQQSYSTPLTFGQGTKVEIK",
+          "vh_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 25
+            },
+            {
+              "name": "CDR1",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 58
+            },
+            {
+              "name": "FR3",
+              "start": 59,
+              "end": 96
+            },
+            {
+              "name": "CDR3",
+              "start": 97,
+              "end": 109
+            },
+            {
+              "name": "FR4",
+              "start": 110,
+              "end": 120
+            }
+          ],
+          "vl_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 26
+            },
+            {
+              "name": "CDR1",
+              "start": 27,
+              "end": 32
+            },
+            {
+              "name": "FR2",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "name": "CDR2",
+              "start": 50,
+              "end": 52
+            },
+            {
+              "name": "FR3",
+              "start": 53,
+              "end": 88
+            },
+            {
+              "name": "CDR3",
+              "start": 89,
+              "end": 97
+            },
+            {
+              "name": "FR4",
+              "start": 98,
+              "end": 107
+            }
+          ],
+          "kd_nm": 0.62,
+          "tm_celsius": 66.8,
+          "hmw_agg_pct": 2.3,
+          "titer_g_per_l": 5.4,
+          "immunogenicity_risk": "Low",
+          "developability_score": 76,
+          "predicted_cmc_impact": "CDR-H2 存在 NG 脱酰胺与 DG 异构化位点，40°C 加速稳定性下酸性电荷峰快速上升。",
+          "ai_rationale": "点击下方序列里的 N52 或 D54 即可在线演示单点突变消除热点并实时重算 pI 与净电荷曲线。",
+          "passes_redlines": true,
+          "biophysics": {
+            "mw_kda": 144.71,
+            "pi_value": 9.07,
+            "extinction_coeff_m": 207360,
+            "e01_percent": 1.433,
+            "gravy": -0.308,
+            "max_cdr_hydrophobic_patch": 1.84,
+            "charge_curve": [
+              {
+                "ph": 3,
+                "net_charge": 140.51
+              },
+              {
+                "ph": 4,
+                "net_charge": 91.3
+              },
+              {
+                "ph": 5,
+                "net_charge": 42.31
+              },
+              {
+                "ph": 5.5,
+                "net_charge": 33.71
+              },
+              {
+                "ph": 6,
+                "net_charge": 27.9
+              },
+              {
+                "ph": 7,
+                "net_charge": 15.24
+              },
+              {
+                "ph": 7.4,
+                "net_charge": 12.11
+              },
+              {
+                "ph": 8,
+                "net_charge": 9.24
+              },
+              {
+                "ph": 9,
+                "net_charge": 1.11
+              },
+              {
+                "ph": 10,
+                "net_charge": -34.33
+              }
+            ],
+            "liabilities": [
+              {
+                "motif": "NG",
+                "category": "deamidation",
+                "chain": "VH",
+                "position": 52,
+                "in_cdr": true,
+                "severity": "high",
+                "downstream_impact": "脱酰胺热点：加速稳定性与长期储存下产生酸性电荷峰漂移，降低结合效价。"
+              },
+              {
+                "motif": "DG",
+                "category": "isomerization",
+                "chain": "VH",
+                "position": 54,
+                "in_cdr": true,
+                "severity": "high",
+                "downstream_impact": "天冬氨酸异构化热点：影响 CDR 构象稳定性与 icIEF 主峰比例。"
+              },
+              {
+                "motif": "NT",
+                "category": "deamidation",
+                "chain": "VH",
+                "position": 57,
+                "in_cdr": true,
+                "severity": "medium",
+                "downstream_impact": "脱酰胺热点：加速稳定性与长期储存下产生酸性电荷峰漂移，降低结合效价。"
+              }
+            ]
+          }
+        },
+        {
+          "variant_id": "WX-409-v3",
+          "label": "高危对照 · CDR-H2 N-糖基化 NAS（红线拦截）",
+          "sequence_edit": "CDR-H2 引入 NAS 糖基化基序 + CDR-H3 疏水补丁 WFILVWF",
+          "vh_sequence": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSSYAMSWVRQAPGKGLEWVSAINASGSNTYYADSVKGRFTISRDNAKNSLYLQMNSLRAEDTAVYYCARWFILVWFFDYWGQGTLVTVSS",
+          "vl_sequence": "DIQMTQSPSSLSASVGDRVTITCRASQSISSYLNWYQQKPGKAPKLLIYAASSLQSGVPSRFSGSGSGTDFTLTISSLQPEDFATYYCQQSYSTPLTFGQGTKVEIK",
+          "vh_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 25
+            },
+            {
+              "name": "CDR1",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 58
+            },
+            {
+              "name": "FR3",
+              "start": 59,
+              "end": 96
+            },
+            {
+              "name": "CDR3",
+              "start": 97,
+              "end": 109
+            },
+            {
+              "name": "FR4",
+              "start": 110,
+              "end": 120
+            }
+          ],
+          "vl_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 26
+            },
+            {
+              "name": "CDR1",
+              "start": 27,
+              "end": 32
+            },
+            {
+              "name": "FR2",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "name": "CDR2",
+              "start": 50,
+              "end": 52
+            },
+            {
+              "name": "FR3",
+              "start": 53,
+              "end": 88
+            },
+            {
+              "name": "CDR3",
+              "start": 89,
+              "end": 97
+            },
+            {
+              "name": "FR4",
+              "start": 98,
+              "end": 107
+            }
+          ],
+          "kd_nm": 0.19,
+          "tm_celsius": 58.4,
+          "hmw_agg_pct": 3.4,
+          "titer_g_per_l": 4.1,
+          "immunogenicity_risk": "High",
+          "developability_score": 48,
+          "predicted_cmc_impact": "触发 Fab N-糖基化硬阻断 + HMW% > 2.5% + Tm < 60°C，服务端 409 拒绝锁定。",
+          "ai_rationale": "典型不可成药反例，用于验证序列扫描硬阻断与成药性红线。",
+          "passes_redlines": false,
+          "biophysics": {
+            "mw_kda": 144.85,
+            "pi_value": 9.21,
+            "extinction_coeff_m": 220420,
+            "e01_percent": 1.522,
+            "gravy": -0.156,
+            "max_cdr_hydrophobic_patch": 1.84,
+            "charge_curve": [
+              {
+                "ph": 3,
+                "net_charge": 138.96
+              },
+              {
+                "ph": 4,
+                "net_charge": 91.53
+              },
+              {
+                "ph": 5,
+                "net_charge": 44.01
+              },
+              {
+                "ph": 5.5,
+                "net_charge": 35.62
+              },
+              {
+                "ph": 6,
+                "net_charge": 29.87
+              },
+              {
+                "ph": 7,
+                "net_charge": 17.25
+              },
+              {
+                "ph": 7.4,
+                "net_charge": 14.12
+              },
+              {
+                "ph": 8,
+                "net_charge": 11.29
+              },
+              {
+                "ph": 9,
+                "net_charge": 3.56
+              },
+              {
+                "ph": 10,
+                "net_charge": -29.67
+              }
+            ],
+            "liabilities": [
+              {
+                "motif": "NAS",
+                "category": "n_glyc",
+                "chain": "VH",
+                "position": 52,
+                "in_cdr": true,
+                "severity": "blocker",
+                "downstream_impact": "Fab 区 N-糖基化导致糖型高度不均一，影响靶点结合并导致放行质量标准失控。"
+              },
+              {
+                "motif": "NT",
+                "category": "deamidation",
+                "chain": "VH",
+                "position": 57,
+                "in_cdr": true,
+                "severity": "medium",
+                "downstream_impact": "脱酰胺热点：加速稳定性与长期储存下产生酸性电荷峰漂移，降低结合效价。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cmc": {
+      "mbr_version": "MBR-409-v2.1",
+      "tech_transfer_frozen": true,
+      "frozen_by": "dr.chen.rd",
+      "frozen_at": "2026-10-28 16:40",
+      "ctd_module3_readiness_pct": 94,
+      "upstream_delta_alert": "已继承阶段 01 序列锁与理论 pI 变化：PRO-DSP-02 洗脱 pH 已收紧至 NOR 3.35–3.45 / PAR 3.30–3.50，理论装量已同步至阶段 05 QA 物料平衡。",
+      "mass_balance": {
+        "scale_l": 2000,
+        "titer_g_per_l": 7.6,
+        "yield_harvest": 0.95,
+        "yield_proa": 0.92,
+        "yield_vi": 0.98,
+        "yield_ciex": 0.9,
+        "yield_nf": 0.97,
+        "yield_ufdf": 0.95,
+        "resin_dbc_g_per_l": 45,
+        "column_vol_l": 80,
+        "fill_conc_mg_per_ml": 50,
+        "fill_vol_ml": 5,
+        "overfill_pct": 4
+      },
+      "qbd_rows": [
+        {
+          "id": "qbd-1",
+          "cqa_name": "高聚体含量 (HMW%)",
+          "criticality": "Critical",
+          "target_spec": "≤ 2.0%",
+          "linked_cpp": "PRO-DSP-02 Protein A 洗脱 pH",
+          "unit": "pH",
+          "nor_min": 3.35,
+          "nor_max": 3.45,
+          "par_min": 3.3,
+          "par_max": 3.5,
+          "analytical_method_id": "MTH-SEC",
+          "analytical_method_label": "SOP-QC-SEC-012 (SEC-UPLC)",
+          "impacted_by_upstream": true,
+          "impact_note": "受表面电荷下调影响，pH > 3.50 易诱发洗脱峰拖尾与局部聚集。"
+        },
+        {
+          "id": "qbd-2",
+          "cqa_name": "电荷异构体主峰 (%)",
+          "criticality": "Critical",
+          "target_spec": "≥ 65.0%",
+          "linked_cpp": "PRO-DSP-03 阳离子层析电导率",
+          "unit": "mS/cm",
+          "nor_min": 12,
+          "nor_max": 13.5,
+          "par_min": 11.5,
+          "par_max": 14,
+          "analytical_method_id": "MTH-ICIEF",
+          "analytical_method_label": "SOP-QC-ICIEF-004 (icIEF)",
+          "impacted_by_upstream": true,
+          "impact_note": "N52Q 清除脱酰胺后酸性峰显著收窄，电导率控制窗口同步更新。"
+        },
+        {
+          "id": "qbd-3",
+          "cqa_name": "双靶点结合效价 (Potency)",
+          "criticality": "Critical",
+          "target_spec": "80% – 125%",
+          "linked_cpp": "PRO-USP-02 生物反应器温度",
+          "unit": "°C",
+          "nor_min": 36.2,
+          "nor_max": 36.8,
+          "par_min": 36,
+          "par_max": 37,
+          "analytical_method_id": "MTH-ELISA",
+          "analytical_method_label": "SOP-QC-ELISA-019",
+          "impacted_by_upstream": false
+        },
+        {
+          "id": "qbd-4",
+          "cqa_name": "宿主细胞蛋白残留 (HCP)",
+          "criticality": "Key",
+          "target_spec": "≤ 20 ppm",
+          "linked_cpp": "PRO-DSP-01 深层过滤压差",
+          "unit": "bar",
+          "nor_min": 0.4,
+          "nor_max": 1.2,
+          "par_min": 0.2,
+          "par_max": 1.5,
+          "analytical_method_id": "MTH-HCP",
+          "analytical_method_label": "SOP-QC-HCP-008",
+          "impacted_by_upstream": false
+        }
+      ],
+      "method_qualifications": [
+        {
+          "method_id": "MTH-SEC",
+          "method_name": "SEC-UPLC 分子排阻聚体法",
+          "sop_code": "SOP-QC-SEC-012",
+          "specificity_pass": true,
+          "linearity_r2": 0.9994,
+          "recovery_pct": 99.2,
+          "repeatability_rsd_pct": 0.42,
+          "max_rsd_limit": 2,
+          "loq_note": "LOQ 0.08% (≤ 10% 限度)",
+          "qualified": true
+        },
+        {
+          "method_id": "MTH-ICIEF",
+          "method_name": "icIEF 毛细管等电聚焦电荷异质性",
+          "sop_code": "SOP-QC-ICIEF-004",
+          "specificity_pass": true,
+          "linearity_r2": 0.9961,
+          "recovery_pct": 97.8,
+          "repeatability_rsd_pct": 1.15,
+          "max_rsd_limit": 2,
+          "loq_note": "pI 重复性 ±0.03",
+          "qualified": true
+        },
+        {
+          "method_id": "MTH-ELISA",
+          "method_name": "PD-L1/TIGIT 双靶点结合 ELISA",
+          "sop_code": "SOP-QC-ELISA-019",
+          "specificity_pass": true,
+          "linearity_r2": 0.9942,
+          "recovery_pct": 102.4,
+          "repeatability_rsd_pct": 4.1,
+          "max_rsd_limit": 10,
+          "loq_note": "4PL 平行性 0.96",
+          "qualified": true
+        },
+        {
+          "method_id": "MTH-HCP",
+          "method_name": "CHO 宿主细胞蛋白残留 (MSD)",
+          "sop_code": "SOP-QC-HCP-008",
+          "specificity_pass": true,
+          "linearity_r2": 0.9958,
+          "recovery_pct": 96.5,
+          "repeatability_rsd_pct": 5.8,
+          "max_rsd_limit": 10,
+          "loq_note": "LOQ 1.5 ppm",
+          "qualified": true
+        }
+      ],
+      "process_blocks": [
+        {
+          "code": "CLD",
+          "title": "细胞株开发 (CHO-K1)",
+          "summary": "单克隆源性验证完成，60 PDL 传代稳定。",
+          "key_params": "克隆 #C18 · 7.8 g/L",
+          "status": "locked"
+        },
+        {
+          "code": "USP",
+          "title": "2000L 灌流培养",
+          "summary": "14 天补料灌流，在线拉曼控糖。",
+          "key_params": "2000L SUB · 7.6 g/L",
+          "status": "locked"
+        },
+        {
+          "code": "DSP",
+          "title": "三步层析 + 低 pH 病毒灭活",
+          "summary": "ProA + VI (≥60m) + CIEX + 纳滤。",
+          "key_params": "洗脱 pH 3.40±0.10",
+          "status": "needs_update"
+        },
+        {
+          "code": "DP",
+          "title": "UF/DF 浓缩与无菌灌装",
+          "summary": "50 mg/mL，PUPSIT 滤芯完整测试。",
+          "key_params": "5.0 mL/瓶 · +4% 过量",
+          "status": "locked"
+        }
+      ],
+      "biovia_recipe": {
+        "general_recipe_id": "GR-WX-409-PLATFORM",
+        "site_id": "WuXi-SuiteB-2000L",
+        "site_scale_l": 2000,
+        "site_column_cm": 80,
+        "required_column_cm": 80,
+        "master_recipe_id": "MR-WX-409-S88",
+        "active_version": "v3.2",
+        "draft_version": "v3.3-draft",
+        "lifecycle_status": "Draft_Pending_QA",
+        "recipe_sha256": "bio-s88-sha256-4d7c1e90b3a281f5",
+        "approved_by": "qp.lin.wei (v3.2)",
+        "approved_at": "2026-10-15 11:20",
+        "control_recipe_lot": "LOT-2026-0418",
+        "download_verified": true,
+        "phases": [
+          {
+            "phase_id": "ph-usp-01",
+            "unit_procedure": "UP-01 上游细胞培养 (USP)",
+            "operation": "OP-01.2 2000L 补料灌流降温期",
+            "phase_code": "PH-USP-TEMP",
+            "phase_name": "反应器温度与 DO 串级控制",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "2000L Single-Use Bioreactor",
+            "param_name": "生产期温度设定值",
+            "unit": "°C",
+            "setpoint": 34,
+            "nor_min": 33.7,
+            "nor_max": 34.3,
+            "par_min": 33.5,
+            "par_max": 34.5,
+            "dcs_interlock_limit": "Hi-Hi 35.0°C / Lo-Lo 33.0°C 自动切备用温控回路",
+            "formula_note": "按 BIOVIA General Recipe 恒温模板下发",
+            "dcs_readback_value": 34,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-02",
+            "unit_procedure": "UP-02 Protein A 亲和捕获 (DSP)",
+            "operation": "OP-02.3 酸性洗脱与 UV 切峰",
+            "phase_code": "PH-ELUTE-01",
+            "phase_name": "柠檬酸缓冲液线性洗脱 pH 控制",
+            "control_system": "Cytiva UNICORN",
+            "equipment_class": "ÄKTAprocess 80cm Column Skid",
+            "param_name": "洗脱液目标 pH",
+            "unit": "pH",
+            "setpoint": 3.4,
+            "nor_min": 3.35,
+            "nor_max": 3.45,
+            "par_min": 3.3,
+            "par_max": 3.5,
+            "dcs_interlock_limit": "> 3.50 或 < 3.30 触发 5s 停泵 + 切废液阀",
+            "formula_note": "Buffer Vol = 5.0 × CV；受 Stage 01 pI 下移影响拟升版至 v3.3",
+            "prev_version_sp": 3.55,
+            "changed_in_draft": true,
+            "dcs_readback_value": 3.4,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-vi",
+            "unit_procedure": "UP-03 病毒安全控制 (DSP)",
+            "operation": "OP-03.1 低 pH 病毒灭活孵育",
+            "phase_code": "PH-VI-HOLD",
+            "phase_name": "静态低 pH 计时联锁（双冗余探头）",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "500L Jacketed VI Tank",
+            "param_name": "有效灭活保持时间",
+            "unit": "min",
+            "setpoint": 65,
+            "nor_min": 62,
+            "nor_max": 75,
+            "par_min": 60,
+            "par_max": 90,
+            "dcs_interlock_limit": "pH > 3.60 自动重置计时器，不足 60 min 锁死中和阀",
+            "formula_note": "ICH Q5A 强制红线：pH ≤ 3.60 且连续 ≥ 60 min",
+            "dcs_readback_value": 65,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dp-ufdf",
+            "unit_procedure": "UP-04 超滤浓缩与无菌灌装 (DP)",
+            "operation": "OP-04.2 UF/DF 换液与 PUPSIT 除菌过滤",
+            "phase_code": "PH-UFDF-CONC",
+            "phase_name": "跨膜压 TMP 与终浓度自动折算",
+            "control_system": "Mobius UF/DF",
+            "equipment_class": "TFF 30kDa Cassette Skid",
+            "param_name": "超滤跨膜压 (TMP)",
+            "unit": "bar",
+            "setpoint": 1,
+            "nor_min": 0.85,
+            "nor_max": 1.15,
+            "par_min": 0.7,
+            "par_max": 1.35,
+            "dcs_interlock_limit": "> 1.50 bar 自动降泵速保护膜包防剪切聚集",
+            "formula_note": "关联 Stage 01 锁定 E0.1% 与 BIOVIA Formulation 处方缓冲液",
+            "dcs_readback_value": 1,
+            "manual_override_detected": false
+          }
+        ]
+      },
+      "cell_bank": {
+        "mcb_lot": "MCB-WX-409-2025-01",
+        "wcb_lot": "WCB-WX-409-2026-02",
+        "host_cell_line": "CHO-K1 GS-/- (WuXiUP 无血清驯化)",
+        "current_pdl": 44,
+        "livca_limit_pdl": 60,
+        "mycoplasma_sterility_pass": true
+      },
+      "viral_clearance": [
+        {
+          "step_name": "Protein A 亲和层析洗脱",
+          "mechanism": "特异性色谱分离去除",
+          "xmulv_lrv": 4.2,
+          "mvm_lrv": 2.1
+        },
+        {
+          "step_name": "低 pH 病毒灭活 (pH ≤ 3.60, ≥ 60 min)",
+          "mechanism": "包膜病毒化学灭活",
+          "xmulv_lrv": 5.4,
+          "mvm_lrv": 0
+        },
+        {
+          "step_name": "阴离子交换层析 (AEX Flow-through)",
+          "mechanism": "静电吸附正交去除",
+          "xmulv_lrv": 4.6,
+          "mvm_lrv": 4.1
+        },
+        {
+          "step_name": "20 nm 除病毒纳米过滤 (Planova 20N)",
+          "mechanism": "尺寸排阻物理截留",
+          "xmulv_lrv": 5.1,
+          "mvm_lrv": 4.8
+        }
+      ],
+      "formulation": {
+        "buffer_type": "Histidine",
+        "buffer_mm": 20,
+        "ph": 5.8,
+        "sucrose_mm": 220,
+        "nacl_mm": 0,
+        "arginine_mm": 35,
+        "ps80_pct": 0.04,
+        "protein_conc_mg_ml": 50
+      }
+    },
+    "manufacturing": {
+      "batch_lot_id": "LOT-2026-0418",
+      "mbr_version_in_use": "MBR-409-v2.1",
+      "mbr_validated": true,
+      "facility_suite": "无锡基地 MFG-5 · 2000L 洁净生产车间",
+      "scale": "2000L GMP 临床批",
+      "line_clearance": {
+        "prior_labels_removed": true,
+        "clean_hold_verified": true,
+        "diff_pressure_pa": 18,
+        "area_status_tagged": true,
+        "em_grade_a_05um": 140,
+        "em_grade_a_50um": 2,
+        "em_settle_plate_cfu": 0,
+        "signed_by": "op.zhao.mfg",
+        "verified_by": "op.wang.chk"
+      },
+      "bom_materials": [
+        {
+          "item_id": "bom-1",
+          "material_code": "MAT-MED-200",
+          "name": "CHO 化学限定基础培养基粉",
+          "lot_no": "RM-2026-0811",
+          "qa_status": "Released",
+          "expiry_date": "2027-08-31",
+          "target_kg": 48,
+          "actual_kg": 48.12,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        },
+        {
+          "item_id": "bom-2",
+          "material_code": "MAT-RES-PROA",
+          "name": "MabSelect PrismA 亲和层析填料",
+          "lot_no": "CYT-2026-3304",
+          "qa_status": "Released",
+          "expiry_date": "2028-01-15",
+          "target_kg": 80,
+          "actual_kg": 80.2,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        },
+        {
+          "item_id": "bom-3",
+          "material_code": "MAT-BUF-CIT",
+          "name": "50 mM 柠檬酸钠洗脱缓冲液母料",
+          "lot_no": "BUF-2026-1022",
+          "qa_status": "Released",
+          "expiry_date": "2027-06-30",
+          "target_kg": 25,
+          "actual_kg": 25.08,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        },
+        {
+          "item_id": "bom-4",
+          "material_code": "MAT-FIL-022",
+          "name": "0.22 μm PES 除菌过滤囊（冗余双级）",
+          "lot_no": "FLT-2026-9901",
+          "qa_status": "Released",
+          "expiry_date": "2028-04-30",
+          "target_kg": 2,
+          "actual_kg": 2,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        }
+      ],
+      "equipment": [
+        {
+          "equipment_id": "BIO-2000L-03",
+          "name": "2000L 一次性生物反应器",
+          "calibration_due": "2027-03-15",
+          "calibration_valid": true,
+          "clean_hold_status": "Valid",
+          "cip_sip_state": "Clean_Ready",
+          "dht_hours": 0,
+          "dht_limit_hours": 24,
+          "cht_hours": 14,
+          "cht_limit_hours": 72
+        },
+        {
+          "equipment_id": "AKTA-P-04",
+          "name": "ÄKTAprocess 亲和层析系统",
+          "calibration_due": "2027-02-20",
+          "calibration_valid": true,
+          "clean_hold_status": "Valid",
+          "cip_sip_state": "Clean_Ready",
+          "dht_hours": 0,
+          "dht_limit_hours": 24,
+          "cht_hours": 14,
+          "cht_limit_hours": 72
+        },
+        {
+          "equipment_id": "PH-PROBE-11",
+          "name": "在线双冗余 pH 变送器",
+          "calibration_due": "2027-01-30",
+          "calibration_valid": true,
+          "clean_hold_status": "Valid",
+          "cip_sip_state": "Clean_Ready",
+          "dht_hours": 0,
+          "dht_limit_hours": 24,
+          "cht_hours": 14,
+          "cht_limit_hours": 72
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "ebr-1",
+          "step_code": "PRO-USP-02",
+          "stage_group": "USP",
+          "step_kind": "standard",
+          "title": "2000L 灌流培养与收获放罐",
+          "target_param": "温度 36.5±0.5°C · DO 40±5% · 滴度 ≥ 6.5 g/L",
+          "actual_value": "36.5°C · DO 40.2% · 7.6 g/L",
+          "equipment_id": "BIO-2000L-03",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": "op.wang.chk",
+          "dual_sign_required": true,
+          "status": "completed",
+          "zone_flag": "normal"
+        },
+        {
+          "step_id": "ebr-2",
+          "step_code": "PRO-DSP-02",
+          "stage_group": "DSP",
+          "step_kind": "elution_ph",
+          "title": "Protein A 亲和层析洗脱（实时 IPC 三区校验）",
+          "target_param": "NOR 3.35–3.45 · PAR 3.30–3.50 pH",
+          "actual_value": "pH 3.55（超出 PAR 上限 +0.05）",
+          "numeric_reading": 3.55,
+          "nor_min": 3.35,
+          "nor_max": 3.45,
+          "par_min": 3.3,
+          "par_max": 3.5,
+          "unit": "pH",
+          "equipment_id": "AKTA-P-04",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": null,
+          "dual_sign_required": true,
+          "status": "exception_hold",
+          "zone_flag": "oos_breach",
+          "exception_detail": "洗脱缓冲液配制罐旧版联锁容差 ±0.20 未拦截 pH 3.55，超出 PAR 3.50 触发硬停机并立案偏差 DEV-2026-019。",
+          "linked_deviation_id": "DEV-2026-019"
+        },
+        {
+          "step_id": "ebr-3",
+          "step_code": "PRO-DSP-VI",
+          "stage_group": "DSP",
+          "step_kind": "low_ph_vi",
+          "title": "低 pH 病毒灭活保持（强制 pH ≤ 3.60 且 ≥ 60 min）",
+          "target_param": "pH ≤ 3.60 · 连续保持 ≥ 60 min · 20±2°C",
+          "actual_value": "pH 3.50 · 保持 65 min（已满足病毒清除安全边界）",
+          "vi_ph": 3.5,
+          "vi_hold_minutes": 65,
+          "equipment_id": "PH-PROBE-11",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": "op.wang.chk",
+          "dual_sign_required": true,
+          "status": "completed",
+          "zone_flag": "normal"
+        },
+        {
+          "step_id": "ebr-4",
+          "step_code": "PRO-DP-01",
+          "stage_group": "DP",
+          "step_kind": "ufdf_fill",
+          "title": "UF/DF A280 定容、除菌滤芯起泡点（PUPSIT）与灌装",
+          "target_param": "蛋白浓度 47.5–52.5 mg/mL · 起泡点 ≥ 3450 mbar",
+          "actual_value": "待复核 A280 浓度与滤芯完整性后双签",
+          "a280_reading": 0.746,
+          "dilution_factor": 100,
+          "computed_conc_mg_ml": 50.13,
+          "filter_bubble_point_mbar": 3680,
+          "equipment_id": "PH-PROBE-11",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": null,
+          "dual_sign_required": true,
+          "status": "pending",
+          "zone_flag": "normal"
+        }
+      ],
+      "yield_reconciliation": {
+        "good_vials": 40720,
+        "qc_sample_vials": 420,
+        "rejected_vials": 180
+      },
+      "resin_cycles": [
+        {
+          "id": "res-proa",
+          "name": "MabSelect PrismA 亲和填料 (80cm 柱)",
+          "lot_no": "CYT-2026-3304",
+          "current_cycles": 94,
+          "max_validated_cycles": 100,
+          "status": "warning"
+        },
+        {
+          "id": "res-ciex",
+          "name": "Capto S ImpAct 阳离子精纯填料",
+          "lot_no": "CYT-2026-4119",
+          "current_cycles": 38,
+          "max_validated_cycles": 80,
+          "status": "ok"
+        },
+        {
+          "id": "res-tff",
+          "name": "Pellicon 3 30kDa 超滤膜包组",
+          "lot_no": "MIL-2026-7712",
+          "current_cycles": 16,
+          "max_validated_cycles": 30,
+          "status": "ok"
+        }
+      ],
+      "hold_times": [
+        {
+          "id": "ht-harvest",
+          "intermediate_name": "深层过滤澄清收获液 (Clarified Harvest)",
+          "storage_condition": "2–8°C 密闭袋",
+          "elapsed_hours": 18,
+          "validated_limit_hours": 72,
+          "status": "within_limit"
+        },
+        {
+          "id": "ht-proa",
+          "intermediate_name": "Protein A 酸性洗脱中和液 (ProA Pool)",
+          "storage_condition": "18–25°C 缓冲罐",
+          "elapsed_hours": 21,
+          "validated_limit_hours": 24,
+          "status": "near_limit"
+        },
+        {
+          "id": "ht-prefill",
+          "intermediate_name": "除菌过滤前配制原液 (Pre-Filtration Bulk)",
+          "storage_condition": "2–8°C 不锈钢罐",
+          "elapsed_hours": 5.5,
+          "validated_limit_hours": 12,
+          "status": "within_limit"
+        }
+      ],
+      "genealogy": [
+        {
+          "node_id": "gen-wcb",
+          "tier": "WCB",
+          "code": "WCB-WX-409-2026-02",
+          "name": "工作细胞库冻存管 (#Vial-014)",
+          "lot_no": "WCB-WX-409-2026-02",
+          "supplier_or_suite": "WuXi Cell Bank Cryo-A2",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-med",
+          "tier": "Raw_Material",
+          "code": "MAT-MED-200",
+          "name": "CHO 化学限定基础培养基粉",
+          "lot_no": "RM-2026-0811",
+          "supplier_or_suite": "Cytiva HyClone (COA Verified)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-res",
+          "tier": "Raw_Material",
+          "code": "MAT-RES-PROA",
+          "name": "MabSelect PrismA 亲和填料",
+          "lot_no": "CYT-2026-3304",
+          "supplier_or_suite": "Cytiva Uppsala (Cycle #94)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-fil",
+          "tier": "Raw_Material",
+          "code": "MAT-FIL-022",
+          "name": "0.22 μm PES 双级冗余除菌滤芯",
+          "lot_no": "FLT-2026-9901",
+          "supplier_or_suite": "Sartorius Göttingen",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-ds",
+          "tier": "DS_Lot",
+          "code": "DS-LOT-2026-0418",
+          "name": "WX-409 原液批次 (Drug Substance)",
+          "lot_no": "DS-LOT-2026-0418",
+          "supplier_or_suite": "MFG-5 2000L Suite",
+          "qa_status": "In_Review",
+          "parent_ids": [
+            "gen-wcb",
+            "gen-med",
+            "gen-res"
+          ]
+        },
+        {
+          "node_id": "gen-dp",
+          "tier": "DP_Lot",
+          "code": "LOT-2026-0418",
+          "name": "WX-409 成品西林瓶批次 (Drug Product)",
+          "lot_no": "LOT-2026-0418",
+          "supplier_or_suite": "DP-Line-02 Isolator Fill",
+          "qa_status": "In_Review",
+          "parent_ids": [
+            "gen-ds",
+            "gen-fil"
+          ]
+        }
+      ],
+      "cold_chain": {
+        "storage_zone": "DP 成品 2–8°C GMP 冷库 (Zone-C04)",
+        "normal_temp_c": 5,
+        "normal_hours": 716,
+        "excursion_temp_c": 10.2,
+        "excursion_hours": 4,
+        "upper_mkt_limit_c": 8
+      }
+    },
+    "qc": {
+      "coa_status": "draft_blocked",
+      "assays": [
+        {
+          "assay_id": "LIMS-409-01",
+          "test_name": "高聚体含量 (SEC-UPLC HMW%)",
+          "method_code": "SOP-QC-SEC-012",
+          "spec_limit": "≤ 2.0%",
+          "observed_value": "2.8%",
+          "instrument_id": "UPLC-07",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "resolution_rs": 2.4,
+            "tailing_factor": 1.12,
+            "injection_rsd_pct": 0.14,
+            "blank_pct": 0.01,
+            "summary": "Rs=2.40 (≥1.8) · T=1.12 (≤1.5) · RSD=0.14% (≤1.0%) · 空白=0.01%"
+          },
+          "status": "oos",
+          "linked_oos_id": "OOS-2026-041"
+        },
+        {
+          "assay_id": "LIMS-409-02",
+          "test_name": "PD-L1 / TIGIT 双靶点结合效价 (ELISA)",
+          "method_code": "SOP-QC-ELISA-019",
+          "spec_limit": "80% – 125%",
+          "observed_value": "104.2%",
+          "instrument_id": "PLATE-03",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "curve_r2": 0.996,
+            "summary": "4PL 曲线 R²=0.996 (≥0.98) · 平行性 0.98"
+          },
+          "status": "pass"
+        },
+        {
+          "assay_id": "LIMS-409-03",
+          "test_name": "宿主细胞蛋白残留 (HCP)",
+          "method_code": "SOP-QC-HCP-008",
+          "spec_limit": "≤ 20 ppm",
+          "observed_value": "8.4 ppm",
+          "instrument_id": "MSD-02",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "curve_r2": 0.994,
+            "summary": "加标回收率 96.8% · R²=0.994"
+          },
+          "status": "pass"
+        },
+        {
+          "assay_id": "LIMS-409-04",
+          "test_name": "细菌内毒素 (LAL) 与无菌检查",
+          "method_code": "USP <85> / <71>",
+          "spec_limit": "≤ 0.50 EU/mL · 无菌",
+          "observed_value": "< 0.05 EU/mL · 14 天无菌",
+          "instrument_id": "ENDO-01 / ISO-02",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "summary": "阳性对照回收 102% · 阴性对照无干扰"
+          },
+          "status": "pass"
+        }
+      ],
+      "oos_records": [
+        {
+          "oos_id": "OOS-2026-041",
+          "assay_id": "LIMS-409-01",
+          "test_name": "高聚体含量 (SEC-UPLC HMW%)",
+          "original_observed_value": "2.8%",
+          "spec_limit": "≤ 2.0%",
+          "phase": "phase_1_pending",
+          "phase_1_checks": {
+            "calibration_sst_ok": true,
+            "dilution_math_ok": true,
+            "standards_valid_ok": true,
+            "integration_params_ok": false,
+            "original_solution_retained": false
+          },
+          "phase_1_completed": false,
+          "phase_1_conclusion": null,
+          "phase_1_analyst": null,
+          "retest_protocol_approved": false,
+          "retest_replicates": [],
+          "phase_2_root_cause": null,
+          "linked_deviation_id": "DEV-2026-019",
+          "ai_phase1_checklist": [
+            "UPLC-07 SST 全部通过（Rs=2.40, T=1.12, RSD=0.14%），已排除仪器故障与无效运行",
+            "稀释系数复算无误（50.1 mg/mL → 1.0 mg/mL）且标准品效期有效",
+            "发现同批阶段 03 PRO-DSP-02 洗脱 pH 3.55 越限，请勾选全部 5 项 Phase I 核查并强制保留原液后升级 Phase II"
+          ]
+        }
+      ],
+      "historical_hmw_lots": [
+        {
+          "lot_id": "L-01",
+          "value": 1.08
+        },
+        {
+          "lot_id": "L-02",
+          "value": 1.15
+        },
+        {
+          "lot_id": "L-03",
+          "value": 1.12
+        },
+        {
+          "lot_id": "L-04",
+          "value": 1.21
+        },
+        {
+          "lot_id": "L-05",
+          "value": 1.18
+        },
+        {
+          "lot_id": "L-06",
+          "value": 1.24
+        },
+        {
+          "lot_id": "L-07",
+          "value": 1.19
+        },
+        {
+          "lot_id": "L-08",
+          "value": 1.26
+        },
+        {
+          "lot_id": "L-09",
+          "value": 1.29
+        },
+        {
+          "lot_id": "0418",
+          "value": 2.8
+        }
+      ],
+      "stability_points": [
+        {
+          "timepoint": "0M",
+          "month": 0,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.2,
+          "hmw_accel_pct": 1.2,
+          "potency_pct": "104.2%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "3M",
+          "month": 3,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.28,
+          "hmw_accel_pct": 1.56,
+          "potency_pct": "102.8%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "6M",
+          "month": 6,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.36,
+          "hmw_accel_pct": 1.88,
+          "potency_pct": "101.1%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "9M",
+          "month": 9,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.43,
+          "hmw_accel_pct": null,
+          "potency_pct": "99.7%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "12M",
+          "month": 12,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.51,
+          "hmw_accel_pct": null,
+          "potency_pct": "98.5%",
+          "status": "pass"
+        }
+      ],
+      "cds_audit": {
+        "system_name": "Waters Empower 3 Enterprise CDS",
+        "sequence_id": "EMP-LOT-2026-0418-SEC012",
+        "trial_injections": 0,
+        "deleted_injections": 0,
+        "manual_reintegrations": 0,
+        "manual_reason_approved": true,
+        "audit_status": "clean",
+        "detail": "全部色谱进样序列连续无删减，采用锁定自动积分方法（Method-SEC-v4），0 次未授权手动积分。"
+      },
+      "bioassay_4pl": {
+        "assay_name": "双靶点报告基因细胞活性 4PL 生物测定",
+        "ref_standard_lot": "RS-WX-409-2026-01",
+        "ref_expiry": "2027-09-30",
+        "r2_value": 0.9964,
+        "parallelism_ratio": 1.03,
+        "relative_potency_pct": 104.2,
+        "passed": true
+      },
+      "sterility_retention": {
+        "sterility_days_elapsed": 14,
+        "sterility_required_days": 14,
+        "sterility_result": "Negative_Final",
+        "endotoxin_eu_mg": 0.04,
+        "endotoxin_limit_eu_mg": 0.5,
+        "bioburden_cfu_100ml": 0,
+        "reserve_vials_stored": 24,
+        "reserve_vials_required": 20,
+        "reserve_chamber_id": "RET-CHAMBER-2-8C-B03"
+      }
+    },
+    "qa": {
+      "lot_status": "in_review",
+      "deviations": [
+        {
+          "deviation_id": "DEV-2026-019",
+          "capa_id": "CAPA-2026-019",
+          "severity": "Major",
+          "title": "PRO-DSP-02 亲和洗脱 pH 漂移至 3.55 并伴随 SEC-UPLC HMW% 2.8% 超标",
+          "source_stage": "manufacturing",
+          "root_cause_summary": "序列改造引起 pI 变化后，EBR 缓冲液联锁仍保留旧版 ±0.20 宽松阈值，未在进样前拦住 pH 3.55 洗脱液。",
+          "capa_action": "执行变更单 CC-2026-0418 收紧 PRO-DSP-02 联锁至 ±0.08，完成环境漂移对齐、沙箱回归及精纯返工复检。",
+          "q9_severity": 4,
+          "q9_occurrence": 3,
+          "q9_detectability": 4,
+          "rpn": 48,
+          "effectiveness_check_criteria": "连续验证注入 pH=3.52 均在 5s 内硬停机 + 复检 n=3 均值 HMW% ≤ 1.5% 且 3 批 PPQ Cpk ≥ 1.33。",
+          "effectiveness_verified": false,
+          "linked_cc_id": "CC-2026-0418",
+          "status": "open",
+          "closed_by": null
+        }
+      ],
+      "latest_release": null,
+      "historical_releases": [],
+      "post_release_events": [],
+      "lms_training": [
+        {
+          "actor_name": "op.zhao.mfg",
+          "role_label": "生产主操 (MSAT)",
+          "sop_code": "SOP-DSP-014 (Protein A 与低 pH 灭活)",
+          "sop_version": "v4.0",
+          "status": "Valid",
+          "expiry_date": "2027-08-15"
+        },
+        {
+          "actor_name": "qc.sun.lims",
+          "role_label": "QC 分析员",
+          "sop_code": "SOP-QC-OOS-002 (FDA OOS 与 Empower 数据完整性)",
+          "sop_version": "v3.2",
+          "status": "Valid",
+          "expiry_date": "2027-09-20"
+        },
+        {
+          "actor_name": "qp.lin.wei",
+          "role_label": "QA / QP 放行官",
+          "sop_code": "SOP-QA-REL-001 (EU Annex 16 / 21 CFR Part 11 QP 放行)",
+          "sop_version": "v5.1",
+          "status": "Valid",
+          "expiry_date": "2027-11-30"
+        },
+        {
+          "actor_name": "val.xu.csv",
+          "role_label": "验证工程师 (CSV/PV)",
+          "sop_code": "SOP-CSV-009 (GAMP 5 CSA 与 BIOVIA 接口验证)",
+          "sop_version": "v2.4",
+          "status": "Valid",
+          "expiry_date": "2027-07-01"
+        }
+      ],
+      "change_controls": [
+        {
+          "cc_id": "CC-WX-409-S88",
+          "title": "BIOVIA Master Recipe 升级至 v3.3-draft（收紧洗脱 pH 联锁与填料寿命监控）",
+          "classification": "Major",
+          "regulatory_filing": "CBE-30",
+          "qta_sponsor_approval_required": true,
+          "sponsor_notified_approved": false,
+          "status": "Open"
+        }
+      ],
+      "atr_review": {
+        "reviewed": false,
+        "reviewer_name": null,
+        "reviewed_at": null,
+        "high_risk_events_checked": 14,
+        "data_integrity_findings": 0
+      },
+      "issued_coa": null
+    },
+    "validation": {
+      "cc_id": "CC-2026-0418",
+      "cc_title": "升级 EBR 配方 PRO-DSP-02 洗脱联锁（±0.20 → ±0.08）并同步 LIMS 预警线",
+      "target_protocol_code": "PRO-DSP-02",
+      "target_mbr_version": "MBR-409-v2.2",
+      "sandbox_executed": false,
+      "validation_approved": false,
+      "approved_by": null,
+      "approved_at": null,
+      "ppq_assessment": "pending",
+      "ppq_metrics": [
+        {
+          "id": "ppq-hmw",
+          "metric_name": "高聚体含量 (HMW%)",
+          "unit": "%",
+          "lsl": null,
+          "usl": 2,
+          "batches": [
+            1.18,
+            1.24,
+            1.21
+          ]
+        },
+        {
+          "id": "ppq-pot",
+          "metric_name": "双靶点结合效价 (Potency)",
+          "unit": "%",
+          "lsl": 80,
+          "usl": 125,
+          "batches": [
+            101.4,
+            103.2,
+            99.8
+          ]
+        },
+        {
+          "id": "ppq-conc",
+          "metric_name": "制剂蛋白浓度 (A280)",
+          "unit": "mg/mL",
+          "lsl": 47.5,
+          "usl": 52.5,
+          "batches": [
+            50.1,
+            49.8,
+            50.4
+          ]
+        }
+      ],
+      "sim_logs": [],
+      "nodes": [
+        {
+          "node_id": "n-usp-1",
+          "code": "PRO-USP-02",
+          "name": "2000L 灌流收获",
+          "stage_col": "USP",
+          "lane_row": 0,
+          "recipe_version": "v2.1",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Indirect",
+          "test_rigor": "Ad-hoc CSA",
+          "is_source_change": false,
+          "is_mandatory_downstream": false,
+          "status": "unaffected",
+          "param_summary": "滴度 7.6 g/L · pH 7.00",
+          "hidden_assertions": [
+            "上游输入参数未变更"
+          ]
+        },
+        {
+          "node_id": "n-dsp-1",
+          "code": "PRO-DSP-01",
+          "name": "深层过滤澄清",
+          "stage_col": "DSP",
+          "lane_row": 0,
+          "recipe_version": "v2.1",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Indirect",
+          "test_rigor": "Ad-hoc CSA",
+          "is_source_change": false,
+          "is_mandatory_downstream": false,
+          "status": "unaffected",
+          "param_summary": "压差 ≤ 1.2 bar",
+          "hidden_assertions": [
+            "澄清过滤逻辑独立"
+          ]
+        },
+        {
+          "node_id": "n-dsp-2",
+          "code": "PRO-DSP-02",
+          "name": "Protein A 洗脱联锁",
+          "stage_col": "DSP",
+          "lane_row": 1,
+          "recipe_version": "v2.2 (拟上线)",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": true,
+          "is_mandatory_downstream": true,
+          "status": "modified_source",
+          "param_summary": "pH 联锁收紧至 3.40 ± 0.08",
+          "hidden_assertions": [
+            "超限 3.49 必须触发硬互锁停止进样",
+            "电子签名需记录双人复核"
+          ]
+        },
+        {
+          "node_id": "n-dsp-3",
+          "code": "PRO-DSP-03",
+          "name": "阳离子精纯与病毒灭活",
+          "stage_col": "DSP",
+          "lane_row": 2,
+          "recipe_version": "v2.1",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": false,
+          "is_mandatory_downstream": true,
+          "status": "drift_alert",
+          "param_summary": "接收洗脱池 pH 进样校验",
+          "hidden_assertions": [
+            "Staging 容差 ±0.08 vs GMP Prod ±0.15 环境漂移"
+          ]
+        },
+        {
+          "node_id": "n-dp-1",
+          "code": "PRO-DP-01",
+          "name": "UF/DF 与无菌灌装",
+          "stage_col": "DP",
+          "lane_row": 1,
+          "recipe_version": "v2.1",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": false,
+          "is_mandatory_downstream": true,
+          "status": "pending_test",
+          "param_summary": "50 mg/mL · 起泡点 ≥ 3450",
+          "hidden_assertions": [
+            "A280 浓度采用阶段 01 E0.1% 与滤芯完整性校验"
+          ]
+        },
+        {
+          "node_id": "n-qc-1",
+          "code": "LIMS-SEC-012",
+          "name": "SEC-UPLC HMW% 放行判定",
+          "stage_col": "QC_QA",
+          "lane_row": 0,
+          "recipe_version": "v3.0",
+          "gamp_category": "Cat 5 (Custom)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": false,
+          "is_mandatory_downstream": true,
+          "status": "pending_test",
+          "param_summary": "HMW ≤ 2.0% · OOT 1.6%",
+          "hidden_assertions": [
+            "SST 未过判 Invalid Run；SST 通过且超标强制 OOS"
+          ]
+        },
+        {
+          "node_id": "n-qa-1",
+          "code": "QMS-BRBE-01",
+          "name": "8 门禁 BRBE 与 QP 放行锁",
+          "stage_col": "QC_QA",
+          "lane_row": 1,
+          "recipe_version": "v2.1",
+          "gamp_category": "Cat 5 (Custom)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": false,
+          "is_mandatory_downstream": true,
+          "status": "pending_test",
+          "param_summary": "21 CFR Part 11 四眼放行",
+          "hidden_assertions": [
+            "校验 8 门禁与成品物料平衡 98%-102%"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "e1",
+          "source_id": "n-usp-1",
+          "target_id": "n-dsp-1",
+          "relation": "FEEDS_INTO",
+          "in_blast_radius": false
+        },
+        {
+          "edge_id": "e2",
+          "source_id": "n-dsp-1",
+          "target_id": "n-dsp-2",
+          "relation": "FEEDS_INTO",
+          "in_blast_radius": false
+        },
+        {
+          "edge_id": "e3",
+          "source_id": "n-dsp-2",
+          "target_id": "n-dsp-3",
+          "relation": "INTERLOCKS",
+          "in_blast_radius": true
+        },
+        {
+          "edge_id": "e4",
+          "source_id": "n-dsp-3",
+          "target_id": "n-dp-1",
+          "relation": "FEEDS_INTO",
+          "in_blast_radius": true
+        },
+        {
+          "edge_id": "e5",
+          "source_id": "n-dsp-2",
+          "target_id": "n-qc-1",
+          "relation": "TRIGGERS_ASSAY",
+          "in_blast_radius": true
+        },
+        {
+          "edge_id": "e6",
+          "source_id": "n-dp-1",
+          "target_id": "n-qc-1",
+          "relation": "TRIGGERS_ASSAY",
+          "in_blast_radius": true
+        },
+        {
+          "edge_id": "e7",
+          "source_id": "n-qc-1",
+          "target_id": "n-qa-1",
+          "relation": "RELEASES",
+          "in_blast_radius": true
+        }
+      ],
+      "env_drifts": [
+        {
+          "id": "drift-1",
+          "protocol_code": "PRO-DSP-03",
+          "param_key": "ELUTION_POOL_PH_TOLERANCE",
+          "staging_val": "±0.08 pH",
+          "gmp_prod_val": "±0.15 pH",
+          "target_val": "±0.08 pH",
+          "severity": "env_drift",
+          "resolved": false,
+          "note": "GMP 生产环境仍保留宽松容差 ±0.15，若直接上线将使新联锁在下游失效。"
+        },
+        {
+          "id": "drift-2",
+          "protocol_code": "LIMS-SEC-012",
+          "param_key": "OOT_AUTO_ALERT_THRESHOLD",
+          "staging_val": "1.60%",
+          "gmp_prod_val": "未启用 (NULL)",
+          "target_val": "1.60%",
+          "severity": "env_drift",
+          "resolved": false,
+          "note": "生产 LIMS 未同步启用 OOT 早期预警线，需对齐后再跑沙箱回归。"
+        },
+        {
+          "id": "drift-3",
+          "protocol_code": "PRO-DSP-02",
+          "param_key": "BUFFER_INTERLOCK_LOCKOUT_SEC",
+          "staging_val": "5s",
+          "gmp_prod_val": "5s",
+          "target_val": "5s",
+          "severity": "aligned",
+          "resolved": true,
+          "note": "测试与生产硬件联锁响应时延已对齐。"
+        }
+      ],
+      "tests": [
+        {
+          "test_id": "OQ-DSP-02-01",
+          "protocol_code": "PRO-DSP-02",
+          "suite_name": "洗脱液 pH 越限硬联锁阻断测试",
+          "category": "Interlock_Sim",
+          "mandatory": true,
+          "status": "pending",
+          "assertion_detail": "注入 pH=3.52 模拟读数，断言进样泵 5 秒内硬停机并强制生成偏差单。"
+        },
+        {
+          "test_id": "OQ-DSP-03-02",
+          "protocol_code": "PRO-DSP-03",
+          "suite_name": "下游阳离子进样容差一致性校验",
+          "category": "IQ/OQ",
+          "mandatory": true,
+          "status": "failed_drift",
+          "assertion_detail": "须先消除 GMP Prod ±0.15 环境漂移，断言上下游容差严格一致。"
+        },
+        {
+          "test_id": "PQ-DP-01-03",
+          "protocol_code": "PRO-DP-01",
+          "suite_name": "A280 浓度算式与 PUPSIT 起泡点回归",
+          "category": "PQ",
+          "mandatory": true,
+          "status": "pending",
+          "assertion_detail": "验证 E0.1% 联动浓度折算及 < 3450 mbar 滤芯起泡点硬拦截。"
+        },
+        {
+          "test_id": "OQ-LIMS-04",
+          "protocol_code": "LIMS-SEC-012",
+          "suite_name": "SST 门禁与 OOS Phase I 锁批接口测试",
+          "category": "LIMS_Assay",
+          "mandatory": true,
+          "status": "pending",
+          "assertion_detail": "断言 SST 失败判 Invalid Run、SST 通过且 HMW%>2.0% 自动锁 CoA。"
+        },
+        {
+          "test_id": "OQ-QA-05",
+          "protocol_code": "QMS-BRBE-01",
+          "suite_name": "21 CFR Part 11 四眼独立性与 8 门禁校验",
+          "category": "IQ/OQ",
+          "mandatory": true,
+          "status": "pending",
+          "assertion_detail": "断言同账号自审自批与物料平衡超 98%-102% 均返回 HTTP 409。"
+        }
+      ],
+      "rtm_rows": [
+        {
+          "req_id": "URS-CSV-01",
+          "urs_summary": "关键 CPP 超出 PAR 范围时 EBR 必须硬阻断并生成偏差",
+          "risk_class": "High",
+          "linked_test_id": "OQ-DSP-02-01",
+          "status": "pending"
+        },
+        {
+          "req_id": "URS-CSV-02",
+          "urs_summary": "Staging 与 GMP Prod 参数必须一致方可晋升配方",
+          "risk_class": "High",
+          "linked_test_id": "OQ-DSP-03-02",
+          "status": "pending"
+        },
+        {
+          "req_id": "URS-CSV-03",
+          "urs_summary": "LIMS 须区分 SST 无效运行与正式 OOS，禁止跳过 Phase I",
+          "risk_class": "High",
+          "linked_test_id": "OQ-LIMS-04",
+          "status": "pending"
+        },
+        {
+          "req_id": "URS-CSV-04",
+          "urs_summary": "批次放行必须校验 8 门禁、物料平衡与四眼电子签名",
+          "risk_class": "High",
+          "linked_test_id": "OQ-QA-05",
+          "status": "pending"
+        },
+        {
+          "req_id": "URS-PV-05",
+          "urs_summary": "UF/DF 浓度算式联动序列消光系数且滤芯起泡点 ≥ 3450 mbar",
+          "risk_class": "Medium",
+          "linked_test_id": "PQ-DP-01-03",
+          "status": "pending"
+        }
+      ],
+      "cleaning_maco": {
+        "previous_product": "WX-409 (Anti-PD-L1×TIGIT 双抗)",
+        "pde_ug_day": 120,
+        "next_batch_size_g": 8500,
+        "next_max_daily_dose_mg": 300,
+        "safety_factor": 10,
+        "total_surface_area_cm2": 42000,
+        "swab_area_cm2": 25,
+        "recovery_pct": 82,
+        "rinse_volume_l": 450,
+        "observed_swab_ug": 6.8
+      },
+      "interface_iqoq": [
+        {
+          "id": "if-bio-mes",
+          "link_name": "BIOVIA Recipe → Werum PAS-X MES",
+          "source_system": "BIOVIA Process v2026",
+          "target_system": "PAS-X EBR v3.3",
+          "payload_checksum": "sha256:4d7c1e90..81f5",
+          "precision_check": "pH 小数位 ±0.001 与单位 (pH / bar / min) 100% 匹配",
+          "status": "verified"
+        },
+        {
+          "id": "if-mes-dcs",
+          "link_name": "PAS-X Control Recipe → Emerson DeltaV / UNICORN",
+          "source_system": "PAS-X Control Recipe",
+          "target_system": "DeltaV v15 / UNICORN 7",
+          "payload_checksum": "sha256:9b1a3f22..0e44",
+          "precision_check": "SP / NOR / PAR / Interlock 四级限值回读 0 偏差",
+          "status": "verified"
+        },
+        {
+          "id": "if-emp-lims",
+          "link_name": "Waters Empower 3 CDS → LabWare LIMS",
+          "source_system": "Empower 3 Enterprise",
+          "target_system": "LabWare LIMS v8",
+          "payload_checksum": "sha256:7c04e18b..d912",
+          "precision_check": "原始色谱峰面积 + 审计追踪标志位只读单向同步",
+          "status": "verified"
+        }
+      ]
+    },
+    "sponsor_deliverables": [
+      {
+        "deliverable_id": "DEL-409-01",
+        "title": "WX-409-v2 成药性与序列锁定总结报告",
+        "category": "Milestone Certificate",
+        "version": "v2.0",
+        "available": true,
+        "requires_sponsor_signoff": false,
+        "signed_by": "dr.m.elena (Aurelia)",
+        "signed_at": "2026-10-14 09:30",
+        "summary": "确认候选序列 WX-409-v2 通过序列风险扫描、理论 pI 与热稳评估，已锁定推进 CMC。"
+      },
+      {
+        "deliverable_id": "DEL-409-02",
+        "title": "CTD Module 3 (3.2.S 工艺开发、物料衡算与 ICH Q2 方法学摘要)",
+        "category": "CTD Module 3",
+        "version": "v1.4",
+        "available": true,
+        "requires_sponsor_signoff": true,
+        "signed_by": null,
+        "signed_at": null,
+        "summary": "含 CHO-K1 细胞株、2000L 物料衡算与纯化设计空间脱敏摘要，待申办方在线确认。"
+      },
+      {
+        "deliverable_id": "DEL-409-03",
+        "title": "LOT-2026-0418 临床批检验报告书（CoA）与放行证书",
+        "category": "CoA Summary",
+        "version": "Pending QP",
+        "available": false,
+        "requires_sponsor_signoff": false,
+        "signed_by": null,
+        "signed_at": null,
+        "summary": "待全部 8 项 QA 放行门禁清零、QP 签署最终放行后自动发布。"
+      }
+    ],
+    "audit_trail": [
+      {
+        "event_id": "AUD-409-01",
+        "version": 1,
+        "timestamp": "2026-10-12 10:20",
+        "actor": "dr.chen.rd",
+        "role": "scientist",
+        "stage": "discovery",
+        "action": "LOCK_SEQUENCE_HASH",
+        "reason": "锁定 WX-409-v2，清除 CDR-H2 NG/DG 热点并同步消光系数 E0.1% 与 pI 至下游。",
+        "state_fingerprint": "31fa902e74a1c8b0"
+      },
+      {
+        "event_id": "AUD-409-02",
+        "version": 2,
+        "timestamp": "2026-10-28 16:40",
+        "actor": "dr.chen.rd",
+        "role": "scientist",
+        "stage": "cmc",
+        "action": "FREEZE_TECH_TRANSFER",
+        "reason": "冻结 2000L 物料衡算、QbD NOR/PAR 矩阵与 ICH Q2(R2) 方法学，下发 MBR-409-v2.1。",
+        "state_fingerprint": "5c82d110e9a4f302"
+      },
+      {
+        "event_id": "AUD-409-03",
+        "version": 4,
+        "timestamp": "2026-11-24 19:05",
+        "actor": "op.zhao.mfg",
+        "role": "production",
+        "stage": "manufacturing",
+        "action": "EBR_EXCEPTION_HOLD",
+        "reason": "PRO-DSP-02 在线洗脱液 pH 3.55 超出 PAR 上限 3.50，自动立案 DEV-2026-019。",
+        "state_fingerprint": "89bd034a2f77e1c4"
+      },
+      {
+        "event_id": "AUD-409-04",
+        "version": 6,
+        "timestamp": "2026-11-26 14:15",
+        "actor": "qc.sun.lims",
+        "role": "qc",
+        "stage": "qc",
+        "action": "LIMS_OOS_TRIGGERED",
+        "reason": "SEC-UPLC SST 合格且 HMW% = 2.8%（标准 ≤ 2.0%），自动锁 CoA 并开启 OOS-2026-041 Phase I。",
+        "state_fingerprint": "a94c7e18f2b0d4c3"
+      }
+    ]
+  },
+  {
+    "program_id": "WX-712",
+    "program_code": "CRDMO-WX-712",
+    "molecule_name": "WX-712 (抗 HER2-Top1i 定点偶联 ADC)",
+    "modality": "ADC Conjugation",
+    "sponsor_name": "Helios Oncology Inc.",
+    "target_indication": "HER2 低表达乳腺癌（Pre-IND CMC 技术转移）",
+    "priority": "P2",
+    "version": 3,
+    "state_fingerprint": "c4209e7b11f8a3d5",
+    "updated_at": "2026-11-26 11:30",
+    "gates": [],
+    "discovery": {
+      "selected_variant_id": "WX-712-DAR4",
+      "baseline_pi": 8.45,
+      "locked_e01_percent": 1.495,
+      "sequence_lock_hash": "seq-sha256-9d82ab41f013e67c",
+      "locked_by": "dr.chen.rd",
+      "locked_at": "2026-11-05 15:10",
+      "pi_shift_note": "半胱氨酸定点偶联 DAR 4.0（Top1i 载荷），已锁定序列哈希进入偶联工艺开发。",
+      "variants": [
+        {
+          "variant_id": "WX-712-DAR4",
+          "label": "推荐锁定 · 定点偶联 DAR 4.0",
+          "sequence_edit": "链间二硫键部分还原定点偶联 Top1i-mc-GGFG",
+          "vh_sequence": "EVQLVESGGGLVQPGGSLRLSCAASGFNIKDTYIHWVRQAPGKGLEWVARIYPTQGYTRYADSVKGRFTISADTSKNTAYLQMNSLRAEDTAVYYCSRWGGDGFYAMDYWGQGTLVTVSS",
+          "vl_sequence": "DIQMTQSPSSLSASVGDRVTITCRASQDVNTAVAWYQQKPGKAPKLLIYSASFLYSGVPSRFSGSRSGTDFTLTISSLQPEDFATYYCQQHYTTPPTFGQGTKVEIK",
+          "vh_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 25
+            },
+            {
+              "name": "CDR1",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 58
+            },
+            {
+              "name": "FR3",
+              "start": 59,
+              "end": 96
+            },
+            {
+              "name": "CDR3",
+              "start": 97,
+              "end": 109
+            },
+            {
+              "name": "FR4",
+              "start": 110,
+              "end": 120
+            }
+          ],
+          "vl_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 26
+            },
+            {
+              "name": "CDR1",
+              "start": 27,
+              "end": 32
+            },
+            {
+              "name": "FR2",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "name": "CDR2",
+              "start": 50,
+              "end": 52
+            },
+            {
+              "name": "FR3",
+              "start": 53,
+              "end": 88
+            },
+            {
+              "name": "CDR3",
+              "start": 89,
+              "end": 97
+            },
+            {
+              "name": "FR4",
+              "start": 98,
+              "end": 107
+            }
+          ],
+          "kd_nm": 0.45,
+          "tm_celsius": 68.5,
+          "hmw_agg_pct": 1.6,
+          "titer_g_per_l": 6.2,
+          "immunogenicity_risk": "Low",
+          "developability_score": 91,
+          "predicted_cmc_impact": "需重点控制 TCEP 当量与偶联反应温度（20±1°C）以稳定 DAR 分布。",
+          "ai_rationale": "DAR 分布窄（3.8–4.2），游离毒素残留极低。",
+          "passes_redlines": true,
+          "biophysics": {
+            "mw_kda": 145.39,
+            "pi_value": 9.19,
+            "extinction_coeff_m": 215380,
+            "e01_percent": 1.481,
+            "gravy": -0.334,
+            "max_cdr_hydrophobic_patch": 1.96,
+            "charge_curve": [
+              {
+                "ph": 3,
+                "net_charge": 148.29
+              },
+              {
+                "ph": 4,
+                "net_charge": 98.17
+              },
+              {
+                "ph": 5,
+                "net_charge": 48.33
+              },
+              {
+                "ph": 5.5,
+                "net_charge": 39.4
+              },
+              {
+                "ph": 6,
+                "net_charge": 32.96
+              },
+              {
+                "ph": 7,
+                "net_charge": 18.21
+              },
+              {
+                "ph": 7.4,
+                "net_charge": 14.56
+              },
+              {
+                "ph": 8,
+                "net_charge": 11.37
+              },
+              {
+                "ph": 9,
+                "net_charge": 3.24
+              },
+              {
+                "ph": 10,
+                "net_charge": -31.72
+              }
+            ],
+            "liabilities": [
+              {
+                "motif": "DT",
+                "category": "isomerization",
+                "chain": "VH",
+                "position": 31,
+                "in_cdr": true,
+                "severity": "medium",
+                "downstream_impact": "天冬氨酸异构化热点：影响 CDR 构象稳定性与 icIEF 主峰比例。"
+              },
+              {
+                "motif": "DG",
+                "category": "isomerization",
+                "chain": "VH",
+                "position": 102,
+                "in_cdr": true,
+                "severity": "high",
+                "downstream_impact": "天冬氨酸异构化热点：影响 CDR 构象稳定性与 icIEF 主峰比例。"
+              },
+              {
+                "motif": "M",
+                "category": "oxidation",
+                "chain": "VH",
+                "position": 107,
+                "in_cdr": true,
+                "severity": "medium",
+                "downstream_impact": "CDR 蛋氨酸氧化位点：光照或过氧化物残留易引发氧化降解。"
+              },
+              {
+                "motif": "NT",
+                "category": "deamidation",
+                "chain": "VL",
+                "position": 30,
+                "in_cdr": true,
+                "severity": "medium",
+                "downstream_impact": "脱酰胺热点：加速稳定性与长期储存下产生酸性电荷峰漂移，降低结合效价。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cmc": {
+      "mbr_version": "MBR-712-v1.0-draft",
+      "tech_transfer_frozen": false,
+      "frozen_by": null,
+      "frozen_at": null,
+      "ctd_module3_readiness_pct": 84,
+      "upstream_delta_alert": "待研发/CMC 科学家核对 500L 偶联衡算、NOR/PAR 与 ICH Q2(R2) 方法学后冻结技术转移包。",
+      "mass_balance": {
+        "scale_l": 500,
+        "titer_g_per_l": 6.2,
+        "yield_harvest": 0.94,
+        "yield_proa": 0.91,
+        "yield_vi": 0.98,
+        "yield_ciex": 0.88,
+        "yield_nf": 0.96,
+        "yield_ufdf": 0.92,
+        "resin_dbc_g_per_l": 42,
+        "column_vol_l": 25,
+        "fill_conc_mg_per_ml": 20,
+        "fill_vol_ml": 5,
+        "overfill_pct": 5
+      },
+      "qbd_rows": [
+        {
+          "id": "q712-1",
+          "cqa_name": "平均药物抗体偶联比 (DAR)",
+          "criticality": "Critical",
+          "target_spec": "3.8 – 4.2",
+          "linked_cpp": "偶联反应釜温度",
+          "unit": "°C",
+          "nor_min": 19,
+          "nor_max": 21,
+          "par_min": 18,
+          "par_max": 22,
+          "analytical_method_id": "MTH-HIC",
+          "analytical_method_label": "SOP-QC-HIC-003 (HIC-HPLC)",
+          "impacted_by_upstream": true,
+          "impact_note": "需在 MBR-712-v1.0 中配置 OEB-5 负压与温控双签。"
+        },
+        {
+          "id": "q712-2",
+          "cqa_name": "游离小分子毒素残留",
+          "criticality": "Critical",
+          "target_spec": "≤ 0.5%",
+          "linked_cpp": "TFF 透析体积倍数",
+          "unit": "DV",
+          "nor_min": 11,
+          "nor_max": 13,
+          "par_min": 10,
+          "par_max": 15,
+          "analytical_method_id": "MTH-RP",
+          "analytical_method_label": "SOP-QC-RP-011 (RP-HPLC)",
+          "impacted_by_upstream": false
+        }
+      ],
+      "method_qualifications": [
+        {
+          "method_id": "MTH-HIC",
+          "method_name": "HIC-HPLC DAR 分布法",
+          "sop_code": "SOP-QC-HIC-003",
+          "specificity_pass": true,
+          "linearity_r2": 0.997,
+          "recovery_pct": 98.5,
+          "repeatability_rsd_pct": 0.9,
+          "max_rsd_limit": 2,
+          "loq_note": "DAR 精密度 ±0.05",
+          "qualified": true
+        },
+        {
+          "method_id": "MTH-RP",
+          "method_name": "RP-HPLC 游离载荷法",
+          "sop_code": "SOP-QC-RP-011",
+          "specificity_pass": true,
+          "linearity_r2": 0.998,
+          "recovery_pct": 99.1,
+          "repeatability_rsd_pct": 1.4,
+          "max_rsd_limit": 2,
+          "loq_note": "LOQ 0.02%",
+          "qualified": true
+        }
+      ],
+      "process_blocks": [
+        {
+          "code": "CLD",
+          "title": "裸抗细胞株",
+          "summary": "成熟平台株 6.2 g/L。",
+          "key_params": "MCB 已建库",
+          "status": "locked"
+        },
+        {
+          "code": "USP",
+          "title": "500L 裸抗培养",
+          "summary": "补料分批培养。",
+          "key_params": "500L SUB",
+          "status": "locked"
+        },
+        {
+          "code": "DSP",
+          "title": "OEB-5 密闭偶联与 TFF",
+          "summary": "隔离器还原偶联与 12 DV 透析。",
+          "key_params": "DAR 4.0 · 20°C",
+          "status": "needs_update"
+        },
+        {
+          "code": "DP",
+          "title": "冻干粉针制剂",
+          "summary": "100 mg/瓶 冻干保护剂处方。",
+          "key_params": "水分 ≤ 2.0%",
+          "status": "in_dev"
+        }
+      ],
+      "biovia_recipe": {
+        "general_recipe_id": "GR-WX-712-PLATFORM",
+        "site_id": "WuXi-SuiteA-200L",
+        "site_scale_l": 500,
+        "site_column_cm": 45,
+        "required_column_cm": 45,
+        "master_recipe_id": "MR-WX-712-S88",
+        "active_version": "v3.2",
+        "draft_version": "v3.3-draft",
+        "lifecycle_status": "Draft_Pending_QA",
+        "recipe_sha256": "bio-s88-sha256-4d7c1e90b3a281f5",
+        "approved_by": "qp.lin.wei (v3.2)",
+        "approved_at": "2026-10-15 11:20",
+        "control_recipe_lot": "LOT-2026-0422",
+        "download_verified": true,
+        "phases": [
+          {
+            "phase_id": "ph-usp-01",
+            "unit_procedure": "UP-01 上游细胞培养 (USP)",
+            "operation": "OP-01.2 2000L 补料灌流降温期",
+            "phase_code": "PH-USP-TEMP",
+            "phase_name": "反应器温度与 DO 串级控制",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "2000L Single-Use Bioreactor",
+            "param_name": "生产期温度设定值",
+            "unit": "°C",
+            "setpoint": 34,
+            "nor_min": 33.7,
+            "nor_max": 34.3,
+            "par_min": 33.5,
+            "par_max": 34.5,
+            "dcs_interlock_limit": "Hi-Hi 35.0°C / Lo-Lo 33.0°C 自动切备用温控回路",
+            "formula_note": "按 BIOVIA General Recipe 恒温模板下发",
+            "dcs_readback_value": 34,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-02",
+            "unit_procedure": "UP-02 Protein A 亲和捕获 (DSP)",
+            "operation": "OP-02.3 酸性洗脱与 UV 切峰",
+            "phase_code": "PH-ELUTE-01",
+            "phase_name": "柠檬酸缓冲液线性洗脱 pH 控制",
+            "control_system": "Cytiva UNICORN",
+            "equipment_class": "ÄKTAprocess 80cm Column Skid",
+            "param_name": "洗脱液目标 pH",
+            "unit": "pH",
+            "setpoint": 3.4,
+            "nor_min": 3.35,
+            "nor_max": 3.45,
+            "par_min": 3.3,
+            "par_max": 3.5,
+            "dcs_interlock_limit": "> 3.50 或 < 3.30 触发 5s 停泵 + 切废液阀",
+            "formula_note": "Buffer Vol = 5.0 × CV；受 Stage 01 pI 下移影响拟升版至 v3.3",
+            "prev_version_sp": 3.55,
+            "changed_in_draft": true,
+            "dcs_readback_value": 3.4,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-vi",
+            "unit_procedure": "UP-03 病毒安全控制 (DSP)",
+            "operation": "OP-03.1 低 pH 病毒灭活孵育",
+            "phase_code": "PH-VI-HOLD",
+            "phase_name": "静态低 pH 计时联锁（双冗余探头）",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "500L Jacketed VI Tank",
+            "param_name": "有效灭活保持时间",
+            "unit": "min",
+            "setpoint": 65,
+            "nor_min": 62,
+            "nor_max": 75,
+            "par_min": 60,
+            "par_max": 90,
+            "dcs_interlock_limit": "pH > 3.60 自动重置计时器，不足 60 min 锁死中和阀",
+            "formula_note": "ICH Q5A 强制红线：pH ≤ 3.60 且连续 ≥ 60 min",
+            "dcs_readback_value": 65,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dp-ufdf",
+            "unit_procedure": "UP-04 超滤浓缩与无菌灌装 (DP)",
+            "operation": "OP-04.2 UF/DF 换液与 PUPSIT 除菌过滤",
+            "phase_code": "PH-UFDF-CONC",
+            "phase_name": "跨膜压 TMP 与终浓度自动折算",
+            "control_system": "Mobius UF/DF",
+            "equipment_class": "TFF 30kDa Cassette Skid",
+            "param_name": "超滤跨膜压 (TMP)",
+            "unit": "bar",
+            "setpoint": 1,
+            "nor_min": 0.85,
+            "nor_max": 1.15,
+            "par_min": 0.7,
+            "par_max": 1.35,
+            "dcs_interlock_limit": "> 1.50 bar 自动降泵速保护膜包防剪切聚集",
+            "formula_note": "关联 Stage 01 锁定 E0.1% 与 BIOVIA Formulation 处方缓冲液",
+            "dcs_readback_value": 1,
+            "manual_override_detected": false
+          }
+        ]
+      },
+      "cell_bank": {
+        "mcb_lot": "MCB-WX-712-2025-01",
+        "wcb_lot": "WCB-WX-712-2026-02",
+        "host_cell_line": "CHO-K1 GS-/- (WuXiUP 无血清驯化)",
+        "current_pdl": 44,
+        "livca_limit_pdl": 60,
+        "mycoplasma_sterility_pass": true
+      },
+      "viral_clearance": [
+        {
+          "step_name": "Protein A 亲和层析洗脱",
+          "mechanism": "特异性色谱分离去除",
+          "xmulv_lrv": 4.2,
+          "mvm_lrv": 2.1
+        },
+        {
+          "step_name": "低 pH 病毒灭活 (pH ≤ 3.60, ≥ 60 min)",
+          "mechanism": "包膜病毒化学灭活",
+          "xmulv_lrv": 5.4,
+          "mvm_lrv": 0
+        },
+        {
+          "step_name": "阴离子交换层析 (AEX Flow-through)",
+          "mechanism": "静电吸附正交去除",
+          "xmulv_lrv": 4.6,
+          "mvm_lrv": 4.1
+        },
+        {
+          "step_name": "20 nm 除病毒纳米过滤 (Planova 20N)",
+          "mechanism": "尺寸排阻物理截留",
+          "xmulv_lrv": 5.1,
+          "mvm_lrv": 4.8
+        }
+      ],
+      "formulation": {
+        "buffer_type": "Histidine",
+        "buffer_mm": 20,
+        "ph": 5.8,
+        "sucrose_mm": 220,
+        "nacl_mm": 0,
+        "arginine_mm": 35,
+        "ps80_pct": 0.04,
+        "protein_conc_mg_ml": 50
+      }
+    },
+    "manufacturing": {
+      "batch_lot_id": "LOT-2026-0422",
+      "mbr_version_in_use": "MBR-712-v1.0-draft",
+      "mbr_validated": false,
+      "facility_suite": "无锡 ADC 专用高活车间（OEB-5）",
+      "scale": "500L 裸抗 + 偶联临床批",
+      "line_clearance": {
+        "prior_labels_removed": true,
+        "clean_hold_verified": true,
+        "diff_pressure_pa": 22,
+        "area_status_tagged": true,
+        "em_grade_a_05um": 95,
+        "em_grade_a_50um": 0,
+        "em_settle_plate_cfu": 0,
+        "signed_by": "op.zhao.mfg",
+        "verified_by": "op.wang.chk"
+      },
+      "bom_materials": [
+        {
+          "item_id": "b712-1",
+          "material_code": "MAT-PAY-TOP1",
+          "name": "Top1i-mc-GGFG 载荷原液",
+          "lot_no": "PAY-2026-091",
+          "qa_status": "Released",
+          "expiry_date": "2027-12-31",
+          "target_kg": 1.2,
+          "actual_kg": 1.2,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        }
+      ],
+      "equipment": [
+        {
+          "equipment_id": "ISO-ADC-02",
+          "name": "OEB-5 密闭偶联隔离器",
+          "calibration_due": "2027-05-01",
+          "calibration_valid": true,
+          "clean_hold_status": "Valid",
+          "cip_sip_state": "Clean_Ready",
+          "dht_hours": 0,
+          "dht_limit_hours": 24,
+          "cht_hours": 14,
+          "cht_limit_hours": 72
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "e712-1",
+          "step_code": "ADC-CONJ-01",
+          "stage_group": "DSP",
+          "step_kind": "standard",
+          "title": "TCEP 还原与 Top1i 偶联反应",
+          "target_param": "20±1°C · 90 min",
+          "actual_value": "待技术转移冻结后执行",
+          "equipment_id": "ISO-ADC-02",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": null,
+          "dual_sign_required": true,
+          "status": "pending"
+        },
+        {
+          "step_id": "e712-2",
+          "step_code": "ADC-DP-02",
+          "stage_group": "DP",
+          "step_kind": "ufdf_fill",
+          "title": "12 DV TFF 与除菌冻干灌装",
+          "target_param": "浓度 20 mg/mL · 起泡点 ≥ 3450 mbar",
+          "actual_value": "待前置偶联完成",
+          "a280_reading": 0.598,
+          "dilution_factor": 50,
+          "computed_conc_mg_ml": 20,
+          "filter_bubble_point_mbar": 3720,
+          "equipment_id": "ISO-ADC-02",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": null,
+          "dual_sign_required": true,
+          "status": "pending"
+        }
+      ],
+      "yield_reconciliation": {
+        "good_vials": 18500,
+        "qc_sample_vials": 280,
+        "rejected_vials": 120
+      },
+      "resin_cycles": [
+        {
+          "id": "res-proa",
+          "name": "MabSelect PrismA 亲和填料 (80cm 柱)",
+          "lot_no": "CYT-2026-3304",
+          "current_cycles": 94,
+          "max_validated_cycles": 100,
+          "status": "warning"
+        },
+        {
+          "id": "res-ciex",
+          "name": "Capto S ImpAct 阳离子精纯填料",
+          "lot_no": "CYT-2026-4119",
+          "current_cycles": 38,
+          "max_validated_cycles": 80,
+          "status": "ok"
+        },
+        {
+          "id": "res-tff",
+          "name": "Pellicon 3 30kDa 超滤膜包组",
+          "lot_no": "MIL-2026-7712",
+          "current_cycles": 16,
+          "max_validated_cycles": 30,
+          "status": "ok"
+        }
+      ],
+      "hold_times": [
+        {
+          "id": "ht-harvest",
+          "intermediate_name": "深层过滤澄清收获液 (Clarified Harvest)",
+          "storage_condition": "2–8°C 密闭袋",
+          "elapsed_hours": 18,
+          "validated_limit_hours": 72,
+          "status": "within_limit"
+        },
+        {
+          "id": "ht-proa",
+          "intermediate_name": "Protein A 酸性洗脱中和液 (ProA Pool)",
+          "storage_condition": "18–25°C 缓冲罐",
+          "elapsed_hours": 21,
+          "validated_limit_hours": 24,
+          "status": "near_limit"
+        },
+        {
+          "id": "ht-prefill",
+          "intermediate_name": "除菌过滤前配制原液 (Pre-Filtration Bulk)",
+          "storage_condition": "2–8°C 不锈钢罐",
+          "elapsed_hours": 5.5,
+          "validated_limit_hours": 12,
+          "status": "within_limit"
+        }
+      ],
+      "genealogy": [
+        {
+          "node_id": "gen-wcb",
+          "tier": "WCB",
+          "code": "WCB-WX-712-2026-02",
+          "name": "工作细胞库冻存管 (#Vial-014)",
+          "lot_no": "WCB-WX-712-2026-02",
+          "supplier_or_suite": "WuXi Cell Bank Cryo-A2",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-med",
+          "tier": "Raw_Material",
+          "code": "MAT-MED-200",
+          "name": "CHO 化学限定基础培养基粉",
+          "lot_no": "RM-2026-0811",
+          "supplier_or_suite": "Cytiva HyClone (COA Verified)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-res",
+          "tier": "Raw_Material",
+          "code": "MAT-RES-PROA",
+          "name": "MabSelect PrismA 亲和填料",
+          "lot_no": "CYT-2026-3304",
+          "supplier_or_suite": "Cytiva Uppsala (Cycle #94)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-fil",
+          "tier": "Raw_Material",
+          "code": "MAT-FIL-022",
+          "name": "0.22 μm PES 双级冗余除菌滤芯",
+          "lot_no": "FLT-2026-9901",
+          "supplier_or_suite": "Sartorius Göttingen",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-ds",
+          "tier": "DS_Lot",
+          "code": "DS-LOT-2026-0422",
+          "name": "WX-712 原液批次 (Drug Substance)",
+          "lot_no": "DS-LOT-2026-0422",
+          "supplier_or_suite": "MFG-3 500L Suite",
+          "qa_status": "In_Review",
+          "parent_ids": [
+            "gen-wcb",
+            "gen-med",
+            "gen-res"
+          ]
+        },
+        {
+          "node_id": "gen-dp",
+          "tier": "DP_Lot",
+          "code": "LOT-2026-0422",
+          "name": "WX-712 成品西林瓶批次 (Drug Product)",
+          "lot_no": "LOT-2026-0422",
+          "supplier_or_suite": "DP-Line-02 Isolator Fill",
+          "qa_status": "In_Review",
+          "parent_ids": [
+            "gen-ds",
+            "gen-fil"
+          ]
+        }
+      ],
+      "cold_chain": {
+        "storage_zone": "DP 成品 2–8°C GMP 冷库 (Zone-C04)",
+        "normal_temp_c": 5,
+        "normal_hours": 716,
+        "excursion_temp_c": 10.2,
+        "excursion_hours": 4,
+        "upper_mkt_limit_c": 8
+      }
+    },
+    "qc": {
+      "coa_status": "draft_blocked",
+      "assays": [
+        {
+          "assay_id": "L712-01",
+          "test_name": "DAR 分布 (HIC-HPLC)",
+          "method_code": "SOP-QC-HIC-003",
+          "spec_limit": "3.8 – 4.2",
+          "observed_value": "4.01",
+          "instrument_id": "HPLC-12",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "resolution_rs": 2.2,
+            "tailing_factor": 1.1,
+            "injection_rsd_pct": 0.3,
+            "blank_pct": 0,
+            "summary": "Rs=2.2 · RSD=0.3%"
+          },
+          "status": "pass"
+        }
+      ],
+      "oos_records": [],
+      "historical_hmw_lots": [
+        {
+          "lot_id": "A-01",
+          "value": 1.45
+        },
+        {
+          "lot_id": "A-02",
+          "value": 1.52
+        },
+        {
+          "lot_id": "A-03",
+          "value": 1.49
+        },
+        {
+          "lot_id": "A-04",
+          "value": 1.55
+        },
+        {
+          "lot_id": "0422",
+          "value": 1.58
+        }
+      ],
+      "stability_points": [
+        {
+          "timepoint": "0M",
+          "month": 0,
+          "condition": "2–8°C 冻干",
+          "hmw_pct": 1.58,
+          "hmw_accel_pct": 1.58,
+          "potency_pct": "99.1%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "3M",
+          "month": 3,
+          "condition": "2–8°C 冻干",
+          "hmw_pct": 1.62,
+          "hmw_accel_pct": 1.75,
+          "potency_pct": "98.8%",
+          "status": "pass"
+        }
+      ],
+      "cds_audit": {
+        "system_name": "Waters Empower 3 Enterprise CDS",
+        "sequence_id": "EMP-LOT-2026-0422-SEC012",
+        "trial_injections": 0,
+        "deleted_injections": 0,
+        "manual_reintegrations": 0,
+        "manual_reason_approved": true,
+        "audit_status": "clean",
+        "detail": "全部色谱进样序列连续无删减，采用锁定自动积分方法（Method-SEC-v4），0 次未授权手动积分。"
+      },
+      "bioassay_4pl": {
+        "assay_name": "HER2+ SK-BR-3 细胞杀伤 4PL 效价",
+        "ref_standard_lot": "RS-WX-712-2026-01",
+        "ref_expiry": "2027-09-30",
+        "r2_value": 0.9964,
+        "parallelism_ratio": 1.03,
+        "relative_potency_pct": 104.2,
+        "passed": true
+      },
+      "sterility_retention": {
+        "sterility_days_elapsed": 14,
+        "sterility_required_days": 14,
+        "sterility_result": "Negative_Final",
+        "endotoxin_eu_mg": 0.04,
+        "endotoxin_limit_eu_mg": 0.5,
+        "bioburden_cfu_100ml": 0,
+        "reserve_vials_stored": 24,
+        "reserve_vials_required": 20,
+        "reserve_chamber_id": "RET-CHAMBER-2-8C-B03"
+      }
+    },
+    "qa": {
+      "lot_status": "in_review",
+      "deviations": [],
+      "latest_release": null,
+      "historical_releases": [],
+      "post_release_events": [],
+      "lms_training": [
+        {
+          "actor_name": "op.zhao.mfg",
+          "role_label": "生产主操 (MSAT)",
+          "sop_code": "SOP-DSP-014 (Protein A 与低 pH 灭活)",
+          "sop_version": "v4.0",
+          "status": "Valid",
+          "expiry_date": "2027-08-15"
+        },
+        {
+          "actor_name": "qc.sun.lims",
+          "role_label": "QC 分析员",
+          "sop_code": "SOP-QC-OOS-002 (FDA OOS 与 Empower 数据完整性)",
+          "sop_version": "v3.2",
+          "status": "Valid",
+          "expiry_date": "2027-09-20"
+        },
+        {
+          "actor_name": "qp.lin.wei",
+          "role_label": "QA / QP 放行官",
+          "sop_code": "SOP-QA-REL-001 (EU Annex 16 / 21 CFR Part 11 QP 放行)",
+          "sop_version": "v5.1",
+          "status": "Valid",
+          "expiry_date": "2027-11-30"
+        },
+        {
+          "actor_name": "val.xu.csv",
+          "role_label": "验证工程师 (CSV/PV)",
+          "sop_code": "SOP-CSV-009 (GAMP 5 CSA 与 BIOVIA 接口验证)",
+          "sop_version": "v2.4",
+          "status": "Valid",
+          "expiry_date": "2027-07-01"
+        }
+      ],
+      "change_controls": [
+        {
+          "cc_id": "CC-WX-712-S88",
+          "title": "BIOVIA Master Recipe 升级至 v3.3-draft（收紧洗脱 pH 联锁与填料寿命监控）",
+          "classification": "Major",
+          "regulatory_filing": "CBE-30",
+          "qta_sponsor_approval_required": true,
+          "sponsor_notified_approved": false,
+          "status": "Open"
+        }
+      ],
+      "atr_review": {
+        "reviewed": false,
+        "reviewer_name": null,
+        "reviewed_at": null,
+        "high_risk_events_checked": 14,
+        "data_integrity_findings": 0
+      },
+      "issued_coa": null
+    },
+    "validation": {
+      "cc_id": "CC-2026-0422",
+      "cc_title": "首次导入 MBR-712-v1.0 ADC 偶联电子批记录验证",
+      "target_protocol_code": "ADC-CONJ-01",
+      "target_mbr_version": "MBR-712-v1.0",
+      "sandbox_executed": true,
+      "validation_approved": true,
+      "approved_by": "val.xu.csv",
+      "approved_at": "2026-11-22 17:00",
+      "ppq_assessment": "not_required_minor_interlock",
+      "ppq_metrics": [
+        {
+          "id": "p712-1",
+          "metric_name": "平均 DAR",
+          "unit": "DAR",
+          "lsl": 3.8,
+          "usl": 4.2,
+          "batches": [
+            3.98,
+            4.02,
+            4
+          ]
+        }
+      ],
+      "sim_logs": [],
+      "nodes": [
+        {
+          "node_id": "n712-1",
+          "code": "ADC-CONJ-01",
+          "name": "OEB-5 偶联控制",
+          "stage_col": "DSP",
+          "lane_row": 0,
+          "recipe_version": "v1.0",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": true,
+          "is_mandatory_downstream": true,
+          "status": "verified_pass",
+          "param_summary": "20±1°C 温控联锁",
+          "hidden_assertions": [
+            "高活负压互锁已通过"
+          ]
+        }
+      ],
+      "edges": [],
+      "env_drifts": [
+        {
+          "id": "d712-1",
+          "protocol_code": "ADC-CONJ-01",
+          "param_key": "ISOLATOR_NEG_PRESSURE",
+          "staging_val": "-45 Pa",
+          "gmp_prod_val": "-45 Pa",
+          "target_val": "-45 Pa",
+          "severity": "aligned",
+          "resolved": true,
+          "note": "负压配置一致。"
+        }
+      ],
+      "tests": [
+        {
+          "test_id": "OQ-ADC-01",
+          "protocol_code": "ADC-CONJ-01",
+          "suite_name": "OEB-5 负压与温控联锁 OQ",
+          "category": "IQ/OQ",
+          "mandatory": true,
+          "status": "passed",
+          "assertion_detail": "通过全部高活联锁用例。"
+        }
+      ],
+      "rtm_rows": [
+        {
+          "req_id": "URS-ADC-01",
+          "urs_summary": "OEB-5 隔离器负压失效必须立即暂停投料",
+          "risk_class": "High",
+          "linked_test_id": "OQ-ADC-01",
+          "status": "verified"
+        }
+      ],
+      "cleaning_maco": {
+        "previous_product": "WX-712 (OEB-5 Top1i Payload)",
+        "pde_ug_day": 1.5,
+        "next_batch_size_g": 8500,
+        "next_max_daily_dose_mg": 300,
+        "safety_factor": 10,
+        "total_surface_area_cm2": 42000,
+        "swab_area_cm2": 25,
+        "recovery_pct": 82,
+        "rinse_volume_l": 450,
+        "observed_swab_ug": 0.14
+      },
+      "interface_iqoq": [
+        {
+          "id": "if-bio-mes",
+          "link_name": "BIOVIA Recipe → Werum PAS-X MES",
+          "source_system": "BIOVIA Process v2026",
+          "target_system": "PAS-X EBR v3.3",
+          "payload_checksum": "sha256:4d7c1e90..81f5",
+          "precision_check": "pH 小数位 ±0.001 与单位 (pH / bar / min) 100% 匹配",
+          "status": "verified"
+        },
+        {
+          "id": "if-mes-dcs",
+          "link_name": "PAS-X Control Recipe → Emerson DeltaV / UNICORN",
+          "source_system": "PAS-X Control Recipe",
+          "target_system": "DeltaV v15 / UNICORN 7",
+          "payload_checksum": "sha256:9b1a3f22..0e44",
+          "precision_check": "SP / NOR / PAR / Interlock 四级限值回读 0 偏差",
+          "status": "verified"
+        },
+        {
+          "id": "if-emp-lims",
+          "link_name": "Waters Empower 3 CDS → LabWare LIMS",
+          "source_system": "Empower 3 Enterprise",
+          "target_system": "LabWare LIMS v8",
+          "payload_checksum": "sha256:7c04e18b..d912",
+          "precision_check": "原始色谱峰面积 + 审计追踪标志位只读单向同步",
+          "status": "verified"
+        }
+      ]
+    },
+    "sponsor_deliverables": [
+      {
+        "deliverable_id": "DEL-712-01",
+        "title": "WX-712 DAR 4.0 偶联工艺技术转移摘要",
+        "category": "CTD Module 3",
+        "version": "v1.0",
+        "available": true,
+        "requires_sponsor_signoff": true,
+        "signed_by": null,
+        "signed_at": null,
+        "summary": "供 Helios Oncology 确认 DAR 目标与 500L 排期。"
+      }
+    ],
+    "audit_trail": [
+      {
+        "event_id": "AUD-712-01",
+        "version": 1,
+        "timestamp": "2026-11-05 15:10",
+        "actor": "dr.chen.rd",
+        "role": "scientist",
+        "stage": "discovery",
+        "action": "LOCK_SEQUENCE_HASH",
+        "reason": "锁定 WX-712-DAR4。",
+        "state_fingerprint": "c4209e7b11f8a3d5"
+      }
+    ]
+  },
+  {
+    "program_id": "WX-208",
+    "program_code": "CRDMO-WX-208",
+    "molecule_name": "WX-208 (高产 CHO-K1 灌流抗 IL-17A 单抗)",
+    "modality": "CHO-K1 Perfusion mAb",
+    "sponsor_name": "Nordic Biopharma AB",
+    "target_indication": "中重度斑块状银屑病（商业化 PPQ 批已放行）",
+    "priority": "P3",
+    "version": 9,
+    "state_fingerprint": "f19e60c38b27d44a",
+    "updated_at": "2026-11-10 18:00",
+    "gates": [],
+    "discovery": {
+      "selected_variant_id": "WX-208-OPT",
+      "baseline_pi": 8.32,
+      "locked_e01_percent": 1.52,
+      "sequence_lock_hash": "seq-sha256-1b7c4e92a003df88",
+      "locked_by": "dr.chen.rd",
+      "locked_at": "2026-06-02 11:00",
+      "pi_shift_note": "已完成商业化细胞株与序列定型。",
+      "variants": [
+        {
+          "variant_id": "WX-208-OPT",
+          "label": "商业化定型株 · 9.4 g/L 灌流",
+          "sequence_edit": "人源化 IgG1 商业化定型序列",
+          "vh_sequence": "EVQLVESGGGLVQPGGSLRLSCAASGFTFSNYWMNWVRQAPGKGLEWVAAINQDGSEKYYVGSVKGRFTISRDNAKNSLYLQMNSLRVEDTAVYYCVRDYYDILTDYYIWGQGTLVTVSS",
+          "vl_sequence": "EIVLTQSPGTLSLSPGERATLSCRASQSVSSSYLAWYQQKPGQAPRLLIYGASSRATGIPDRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGSSPLTFGQGTRLEIK",
+          "vh_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 25
+            },
+            {
+              "name": "CDR1",
+              "start": 26,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 58
+            },
+            {
+              "name": "FR3",
+              "start": 59,
+              "end": 96
+            },
+            {
+              "name": "CDR3",
+              "start": 97,
+              "end": 109
+            },
+            {
+              "name": "FR4",
+              "start": 110,
+              "end": 120
+            }
+          ],
+          "vl_regions": [
+            {
+              "name": "FR1",
+              "start": 1,
+              "end": 26
+            },
+            {
+              "name": "CDR1",
+              "start": 27,
+              "end": 33
+            },
+            {
+              "name": "FR2",
+              "start": 34,
+              "end": 50
+            },
+            {
+              "name": "CDR2",
+              "start": 51,
+              "end": 53
+            },
+            {
+              "name": "FR3",
+              "start": 54,
+              "end": 89
+            },
+            {
+              "name": "CDR3",
+              "start": 90,
+              "end": 98
+            },
+            {
+              "name": "FR4",
+              "start": 99,
+              "end": 108
+            }
+          ],
+          "kd_nm": 0.28,
+          "tm_celsius": 74.1,
+          "hmw_agg_pct": 0.9,
+          "titer_g_per_l": 9.4,
+          "immunogenicity_risk": "Low",
+          "developability_score": 97,
+          "predicted_cmc_impact": "连续灌流工艺稳定，三批 PPQ 全部通过。",
+          "ai_rationale": "商业化规模成本与质量均衡性标杆项目。",
+          "passes_redlines": true,
+          "biophysics": {
+            "mw_kda": 145.74,
+            "pi_value": 8.78,
+            "extinction_coeff_m": 218360,
+            "e01_percent": 1.498,
+            "gravy": -0.261,
+            "max_cdr_hydrophobic_patch": 1.11,
+            "charge_curve": [
+              {
+                "ph": 3,
+                "net_charge": 142.15
+              },
+              {
+                "ph": 4,
+                "net_charge": 90.87
+              },
+              {
+                "ph": 5,
+                "net_charge": 39.05
+              },
+              {
+                "ph": 5.5,
+                "net_charge": 29.97
+              },
+              {
+                "ph": 6,
+                "net_charge": 23.98
+              },
+              {
+                "ph": 7,
+                "net_charge": 11.25
+              },
+              {
+                "ph": 7.4,
+                "net_charge": 8.11
+              },
+              {
+                "ph": 8,
+                "net_charge": 5.25
+              },
+              {
+                "ph": 9,
+                "net_charge": -2.82
+              },
+              {
+                "ph": 10,
+                "net_charge": -37.8
+              }
+            ],
+            "liabilities": [
+              {
+                "motif": "DG",
+                "category": "isomerization",
+                "chain": "VH",
+                "position": 54,
+                "in_cdr": true,
+                "severity": "high",
+                "downstream_impact": "天冬氨酸异构化热点：影响 CDR 构象稳定性与 icIEF 主峰比例。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cmc": {
+      "mbr_version": "MBR-208-v4.0",
+      "tech_transfer_frozen": true,
+      "frozen_by": "dr.chen.rd",
+      "frozen_at": "2026-07-14 09:45",
+      "ctd_module3_readiness_pct": 100,
+      "upstream_delta_alert": null,
+      "mass_balance": {
+        "scale_l": 2000,
+        "titer_g_per_l": 9.4,
+        "yield_harvest": 0.96,
+        "yield_proa": 0.94,
+        "yield_vi": 0.99,
+        "yield_ciex": 0.92,
+        "yield_nf": 0.98,
+        "yield_ufdf": 0.96,
+        "resin_dbc_g_per_l": 50,
+        "column_vol_l": 100,
+        "fill_conc_mg_per_ml": 150,
+        "fill_vol_ml": 1,
+        "overfill_pct": 5
+      },
+      "qbd_rows": [
+        {
+          "id": "q208-1",
+          "cqa_name": "高聚体含量 (HMW%)",
+          "criticality": "Critical",
+          "target_spec": "≤ 1.5%",
+          "linked_cpp": "精纯洗脱 pH",
+          "unit": "pH",
+          "nor_min": 3.45,
+          "nor_max": 3.55,
+          "par_min": 3.4,
+          "par_max": 3.6,
+          "analytical_method_id": "M208-SEC",
+          "analytical_method_label": "SOP-QC-SEC-012",
+          "impacted_by_upstream": false
+        }
+      ],
+      "method_qualifications": [
+        {
+          "method_id": "M208-SEC",
+          "method_name": "SEC-UPLC 商业化放行法",
+          "sop_code": "SOP-QC-SEC-012",
+          "specificity_pass": true,
+          "linearity_r2": 0.9996,
+          "recovery_pct": 99.8,
+          "repeatability_rsd_pct": 0.35,
+          "max_rsd_limit": 2,
+          "loq_note": "LOQ 0.05%",
+          "qualified": true
+        }
+      ],
+      "process_blocks": [
+        {
+          "code": "CLD",
+          "title": "商业化细胞库",
+          "summary": "WCB 建库完成。",
+          "key_params": "9.4 g/L",
+          "status": "locked"
+        },
+        {
+          "code": "USP",
+          "title": "2000L 连续灌流",
+          "summary": "稳态运行 28 天。",
+          "key_params": "ATF 灌流",
+          "status": "locked"
+        },
+        {
+          "code": "DSP",
+          "title": "连续层析纯化",
+          "summary": "收率 83%。",
+          "key_params": "HMW 0.9%",
+          "status": "locked"
+        },
+        {
+          "code": "DP",
+          "title": "预充针无菌灌装",
+          "summary": "150 mg/mL 预充针。",
+          "key_params": "无菌放行",
+          "status": "locked"
+        }
+      ],
+      "biovia_recipe": {
+        "general_recipe_id": "GR-WX-208-PLATFORM",
+        "site_id": "WuXi-SuiteB-2000L",
+        "site_scale_l": 2000,
+        "site_column_cm": 80,
+        "required_column_cm": 80,
+        "master_recipe_id": "MR-WX-208-S88",
+        "active_version": "v4.0",
+        "draft_version": null,
+        "lifecycle_status": "Effective",
+        "recipe_sha256": "bio-s88-sha256-9a81f04e7c22b18d",
+        "approved_by": "qp.lin.wei",
+        "approved_at": "2026-09-12 16:00",
+        "control_recipe_lot": "LOT-2026-0105",
+        "download_verified": true,
+        "phases": [
+          {
+            "phase_id": "ph-usp-01",
+            "unit_procedure": "UP-01 上游细胞培养 (USP)",
+            "operation": "OP-01.2 2000L 补料灌流降温期",
+            "phase_code": "PH-USP-TEMP",
+            "phase_name": "反应器温度与 DO 串级控制",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "2000L Single-Use Bioreactor",
+            "param_name": "生产期温度设定值",
+            "unit": "°C",
+            "setpoint": 34,
+            "nor_min": 33.7,
+            "nor_max": 34.3,
+            "par_min": 33.5,
+            "par_max": 34.5,
+            "dcs_interlock_limit": "Hi-Hi 35.0°C / Lo-Lo 33.0°C 自动切备用温控回路",
+            "formula_note": "按 BIOVIA General Recipe 恒温模板下发",
+            "dcs_readback_value": 34,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-02",
+            "unit_procedure": "UP-02 Protein A 亲和捕获 (DSP)",
+            "operation": "OP-02.3 酸性洗脱与 UV 切峰",
+            "phase_code": "PH-ELUTE-01",
+            "phase_name": "柠檬酸缓冲液线性洗脱 pH 控制",
+            "control_system": "Cytiva UNICORN",
+            "equipment_class": "ÄKTAprocess 80cm Column Skid",
+            "param_name": "洗脱液目标 pH",
+            "unit": "pH",
+            "setpoint": 3.4,
+            "nor_min": 3.35,
+            "nor_max": 3.45,
+            "par_min": 3.3,
+            "par_max": 3.5,
+            "dcs_interlock_limit": "> 3.50 或 < 3.30 触发 5s 停泵 + 切废液阀",
+            "formula_note": "Buffer Vol = 5.0 × CV；受 Stage 01 pI 下移影响拟升版至 v3.3",
+            "prev_version_sp": 3.55,
+            "changed_in_draft": false,
+            "dcs_readback_value": 3.4,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dsp-vi",
+            "unit_procedure": "UP-03 病毒安全控制 (DSP)",
+            "operation": "OP-03.1 低 pH 病毒灭活孵育",
+            "phase_code": "PH-VI-HOLD",
+            "phase_name": "静态低 pH 计时联锁（双冗余探头）",
+            "control_system": "Emerson DeltaV",
+            "equipment_class": "500L Jacketed VI Tank",
+            "param_name": "有效灭活保持时间",
+            "unit": "min",
+            "setpoint": 65,
+            "nor_min": 62,
+            "nor_max": 75,
+            "par_min": 60,
+            "par_max": 90,
+            "dcs_interlock_limit": "pH > 3.60 自动重置计时器，不足 60 min 锁死中和阀",
+            "formula_note": "ICH Q5A 强制红线：pH ≤ 3.60 且连续 ≥ 60 min",
+            "dcs_readback_value": 65,
+            "manual_override_detected": false
+          },
+          {
+            "phase_id": "ph-dp-ufdf",
+            "unit_procedure": "UP-04 超滤浓缩与无菌灌装 (DP)",
+            "operation": "OP-04.2 UF/DF 换液与 PUPSIT 除菌过滤",
+            "phase_code": "PH-UFDF-CONC",
+            "phase_name": "跨膜压 TMP 与终浓度自动折算",
+            "control_system": "Mobius UF/DF",
+            "equipment_class": "TFF 30kDa Cassette Skid",
+            "param_name": "超滤跨膜压 (TMP)",
+            "unit": "bar",
+            "setpoint": 1,
+            "nor_min": 0.85,
+            "nor_max": 1.15,
+            "par_min": 0.7,
+            "par_max": 1.35,
+            "dcs_interlock_limit": "> 1.50 bar 自动降泵速保护膜包防剪切聚集",
+            "formula_note": "关联 Stage 01 锁定 E0.1% 与 BIOVIA Formulation 处方缓冲液",
+            "dcs_readback_value": 1,
+            "manual_override_detected": false
+          }
+        ]
+      },
+      "cell_bank": {
+        "mcb_lot": "MCB-WX-208-2025-01",
+        "wcb_lot": "WCB-WX-208-2026-02",
+        "host_cell_line": "CHO-K1 GS-/- (WuXiUP 无血清驯化)",
+        "current_pdl": 44,
+        "livca_limit_pdl": 60,
+        "mycoplasma_sterility_pass": true
+      },
+      "viral_clearance": [
+        {
+          "step_name": "Protein A 亲和层析洗脱",
+          "mechanism": "特异性色谱分离去除",
+          "xmulv_lrv": 4.2,
+          "mvm_lrv": 2.1
+        },
+        {
+          "step_name": "低 pH 病毒灭活 (pH ≤ 3.60, ≥ 60 min)",
+          "mechanism": "包膜病毒化学灭活",
+          "xmulv_lrv": 5.4,
+          "mvm_lrv": 0
+        },
+        {
+          "step_name": "阴离子交换层析 (AEX Flow-through)",
+          "mechanism": "静电吸附正交去除",
+          "xmulv_lrv": 4.6,
+          "mvm_lrv": 4.1
+        },
+        {
+          "step_name": "20 nm 除病毒纳米过滤 (Planova 20N)",
+          "mechanism": "尺寸排阻物理截留",
+          "xmulv_lrv": 5.1,
+          "mvm_lrv": 4.8
+        }
+      ],
+      "formulation": {
+        "buffer_type": "Histidine",
+        "buffer_mm": 20,
+        "ph": 5.8,
+        "sucrose_mm": 220,
+        "nacl_mm": 0,
+        "arginine_mm": 35,
+        "ps80_pct": 0.04,
+        "protein_conc_mg_ml": 150
+      }
+    },
+    "manufacturing": {
+      "batch_lot_id": "LOT-2026-0105",
+      "mbr_version_in_use": "MBR-208-v4.0",
+      "mbr_validated": true,
+      "facility_suite": "爱尔兰 / 无锡双基地商业化车间",
+      "scale": "2000L 商业化 PPQ #3 批",
+      "line_clearance": {
+        "prior_labels_removed": true,
+        "clean_hold_verified": true,
+        "diff_pressure_pa": 20,
+        "area_status_tagged": true,
+        "em_grade_a_05um": 80,
+        "em_grade_a_50um": 0,
+        "em_settle_plate_cfu": 0,
+        "signed_by": "op.zhao.mfg",
+        "verified_by": "op.wang.chk"
+      },
+      "bom_materials": [
+        {
+          "item_id": "b208-1",
+          "material_code": "MAT-SYR-1ML",
+          "name": "1 mL 预充式无菌注射器组件",
+          "lot_no": "SYR-2026-440",
+          "qa_status": "Released",
+          "expiry_date": "2028-12-31",
+          "target_kg": 120,
+          "actual_kg": 120.4,
+          "dispensed_verified": true,
+          "verifier_name": "op.wang.chk"
+        }
+      ],
+      "equipment": [
+        {
+          "equipment_id": "BIO-PERF-09",
+          "name": "2000L 连续灌流系统",
+          "calibration_due": "2027-08-01",
+          "calibration_valid": true,
+          "clean_hold_status": "Valid",
+          "cip_sip_state": "Clean_Ready",
+          "dht_hours": 0,
+          "dht_limit_hours": 24,
+          "cht_hours": 14,
+          "cht_limit_hours": 72
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "e208-1",
+          "step_code": "PRO-208-VI",
+          "stage_group": "DSP",
+          "step_kind": "low_ph_vi",
+          "title": "低 pH 病毒灭活与精纯",
+          "target_param": "pH ≤ 3.60 · ≥ 60 min",
+          "actual_value": "pH 3.48 · 68 min",
+          "vi_ph": 3.48,
+          "vi_hold_minutes": 68,
+          "equipment_id": "BIO-PERF-09",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": "op.wang.chk",
+          "dual_sign_required": true,
+          "status": "completed",
+          "zone_flag": "normal"
+        },
+        {
+          "step_id": "e208-2",
+          "step_code": "PRO-208-DP",
+          "stage_group": "DP",
+          "step_kind": "ufdf_fill",
+          "title": "150 mg/mL 浓缩与预充针灌装",
+          "target_param": "起泡点 ≥ 3450 mbar",
+          "actual_value": "150.2 mg/mL · 3740 mbar",
+          "a280_reading": 0.761,
+          "dilution_factor": 300,
+          "computed_conc_mg_ml": 150.2,
+          "filter_bubble_point_mbar": 3740,
+          "equipment_id": "BIO-PERF-09",
+          "operator_name": "op.zhao.mfg",
+          "verifier_name": "op.wang.chk",
+          "dual_sign_required": true,
+          "status": "completed",
+          "zone_flag": "normal"
+        }
+      ],
+      "yield_reconciliation": {
+        "good_vials": 91200,
+        "qc_sample_vials": 600,
+        "rejected_vials": 480
+      },
+      "resin_cycles": [
+        {
+          "id": "res-proa",
+          "name": "MabSelect PrismA 亲和填料 (80cm 柱)",
+          "lot_no": "CYT-2026-3304",
+          "current_cycles": 42,
+          "max_validated_cycles": 100,
+          "status": "ok"
+        },
+        {
+          "id": "res-ciex",
+          "name": "Capto S ImpAct 阳离子精纯填料",
+          "lot_no": "CYT-2026-4119",
+          "current_cycles": 38,
+          "max_validated_cycles": 80,
+          "status": "ok"
+        },
+        {
+          "id": "res-tff",
+          "name": "Pellicon 3 30kDa 超滤膜包组",
+          "lot_no": "MIL-2026-7712",
+          "current_cycles": 16,
+          "max_validated_cycles": 30,
+          "status": "ok"
+        }
+      ],
+      "hold_times": [
+        {
+          "id": "ht-harvest",
+          "intermediate_name": "深层过滤澄清收获液 (Clarified Harvest)",
+          "storage_condition": "2–8°C 密闭袋",
+          "elapsed_hours": 18,
+          "validated_limit_hours": 72,
+          "status": "within_limit"
+        },
+        {
+          "id": "ht-proa",
+          "intermediate_name": "Protein A 酸性洗脱中和液 (ProA Pool)",
+          "storage_condition": "18–25°C 缓冲罐",
+          "elapsed_hours": 10,
+          "validated_limit_hours": 24,
+          "status": "within_limit"
+        },
+        {
+          "id": "ht-prefill",
+          "intermediate_name": "除菌过滤前配制原液 (Pre-Filtration Bulk)",
+          "storage_condition": "2–8°C 不锈钢罐",
+          "elapsed_hours": 5.5,
+          "validated_limit_hours": 12,
+          "status": "within_limit"
+        }
+      ],
+      "genealogy": [
+        {
+          "node_id": "gen-wcb",
+          "tier": "WCB",
+          "code": "WCB-WX-208-2026-02",
+          "name": "工作细胞库冻存管 (#Vial-014)",
+          "lot_no": "WCB-WX-208-2026-02",
+          "supplier_or_suite": "WuXi Cell Bank Cryo-A2",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-med",
+          "tier": "Raw_Material",
+          "code": "MAT-MED-200",
+          "name": "CHO 化学限定基础培养基粉",
+          "lot_no": "RM-2026-0811",
+          "supplier_or_suite": "Cytiva HyClone (COA Verified)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-res",
+          "tier": "Raw_Material",
+          "code": "MAT-RES-PROA",
+          "name": "MabSelect PrismA 亲和填料",
+          "lot_no": "CYT-2026-3304",
+          "supplier_or_suite": "Cytiva Uppsala (Cycle #94)",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-fil",
+          "tier": "Raw_Material",
+          "code": "MAT-FIL-022",
+          "name": "0.22 μm PES 双级冗余除菌滤芯",
+          "lot_no": "FLT-2026-9901",
+          "supplier_or_suite": "Sartorius Göttingen",
+          "qa_status": "Released",
+          "parent_ids": []
+        },
+        {
+          "node_id": "gen-ds",
+          "tier": "DS_Lot",
+          "code": "DS-LOT-2026-0105",
+          "name": "WX-208 原液批次 (Drug Substance)",
+          "lot_no": "DS-LOT-2026-0105",
+          "supplier_or_suite": "MFG-5 2000L Suite",
+          "qa_status": "Released",
+          "parent_ids": [
+            "gen-wcb",
+            "gen-med",
+            "gen-res"
+          ]
+        },
+        {
+          "node_id": "gen-dp",
+          "tier": "DP_Lot",
+          "code": "LOT-2026-0105",
+          "name": "WX-208 成品西林瓶批次 (Drug Product)",
+          "lot_no": "LOT-2026-0105",
+          "supplier_or_suite": "DP-Line-02 Isolator Fill",
+          "qa_status": "Released",
+          "parent_ids": [
+            "gen-ds",
+            "gen-fil"
+          ]
+        }
+      ],
+      "cold_chain": {
+        "storage_zone": "DP 成品 2–8°C GMP 冷库 (Zone-C04)",
+        "normal_temp_c": 5,
+        "normal_hours": 716,
+        "excursion_temp_c": 10.2,
+        "excursion_hours": 4,
+        "upper_mkt_limit_c": 8
+      }
+    },
+    "qc": {
+      "coa_status": "issued",
+      "assays": [
+        {
+          "assay_id": "L208-01",
+          "test_name": "高聚体含量 (SEC-UPLC HMW%)",
+          "method_code": "SOP-QC-SEC-012",
+          "spec_limit": "≤ 1.5%",
+          "observed_value": "0.9%",
+          "instrument_id": "UPLC-02",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "resolution_rs": 2.6,
+            "tailing_factor": 1.08,
+            "injection_rsd_pct": 0.12,
+            "blank_pct": 0,
+            "summary": "Rs=2.6 · RSD=0.12%"
+          },
+          "status": "pass"
+        },
+        {
+          "assay_id": "L208-02",
+          "test_name": "IL-17A 中和效价",
+          "method_code": "SOP-QC-CELL-021",
+          "spec_limit": "80% – 125%",
+          "observed_value": "101.8%",
+          "instrument_id": "CELL-04",
+          "analyst_name": "qc.sun.lims",
+          "reviewer_name": "qc.zhou.rev",
+          "sst": {
+            "sst_passed": true,
+            "curve_r2": 0.997,
+            "summary": "4PL R²=0.997"
+          },
+          "status": "pass"
+        }
+      ],
+      "oos_records": [],
+      "historical_hmw_lots": [
+        {
+          "lot_id": "P-01",
+          "value": 0.88
+        },
+        {
+          "lot_id": "P-02",
+          "value": 0.91
+        },
+        {
+          "lot_id": "P-03",
+          "value": 0.89
+        },
+        {
+          "lot_id": "P-04",
+          "value": 0.92
+        },
+        {
+          "lot_id": "0105",
+          "value": 0.9
+        }
+      ],
+      "stability_points": [
+        {
+          "timepoint": "0M",
+          "month": 0,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 0.9,
+          "hmw_accel_pct": 0.9,
+          "potency_pct": "101.8%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "3M",
+          "month": 3,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 0.96,
+          "hmw_accel_pct": 1.18,
+          "potency_pct": "100.4%",
+          "status": "pass"
+        },
+        {
+          "timepoint": "6M",
+          "month": 6,
+          "condition": "2–8°C 长期",
+          "hmw_pct": 1.04,
+          "hmw_accel_pct": 1.41,
+          "potency_pct": "99.2%",
+          "status": "pass"
+        }
+      ],
+      "cds_audit": {
+        "system_name": "Waters Empower 3 Enterprise CDS",
+        "sequence_id": "EMP-LOT-2026-0105-SEC012",
+        "trial_injections": 0,
+        "deleted_injections": 0,
+        "manual_reintegrations": 0,
+        "manual_reason_approved": true,
+        "audit_status": "clean",
+        "detail": "全部色谱进样序列连续无删减，采用锁定自动积分方法（Method-SEC-v4），0 次未授权手动积分。"
+      },
+      "bioassay_4pl": {
+        "assay_name": "双靶点报告基因细胞活性 4PL 生物测定",
+        "ref_standard_lot": "RS-WX-208-2026-01",
+        "ref_expiry": "2027-09-30",
+        "r2_value": 0.9964,
+        "parallelism_ratio": 1.03,
+        "relative_potency_pct": 104.2,
+        "passed": true
+      },
+      "sterility_retention": {
+        "sterility_days_elapsed": 14,
+        "sterility_required_days": 14,
+        "sterility_result": "Negative_Final",
+        "endotoxin_eu_mg": 0.04,
+        "endotoxin_limit_eu_mg": 0.5,
+        "bioburden_cfu_100ml": 0,
+        "reserve_vials_stored": 24,
+        "reserve_vials_required": 20,
+        "reserve_chamber_id": "RET-CHAMBER-2-8C-B03"
+      }
+    },
+    "qa": {
+      "lot_status": "released",
+      "deviations": [],
+      "latest_release": {
+        "decision": "release_lot",
+        "version": 9,
+        "fingerprint": "f19e60c38b27d44a",
+        "signer_name": "qp.lin.wei",
+        "signing_meaning": "I certify as Qualified Person that LOT-2026-0105 complies with GMP & Marketing Authorization.",
+        "rationale": "全部 8 项放行门禁与 3 批 PPQ Cpk ≥ 1.67 达标，批准商业化放行。",
+        "signed_at": "2026-11-10 18:00"
+      },
+      "historical_releases": [
+        {
+          "decision": "release_lot",
+          "version": 9,
+          "fingerprint": "f19e60c38b27d44a",
+          "signer_name": "qp.lin.wei",
+          "signing_meaning": "I certify as Qualified Person that LOT-2026-0105 complies with GMP & Marketing Authorization.",
+          "rationale": "全部 8 项放行门禁与 3 批 PPQ Cpk ≥ 1.67 达标，批准商业化放行。",
+          "signed_at": "2026-11-10 18:00"
+        }
+      ],
+      "post_release_events": [],
+      "lms_training": [
+        {
+          "actor_name": "op.zhao.mfg",
+          "role_label": "生产主操 (MSAT)",
+          "sop_code": "SOP-DSP-014 (Protein A 与低 pH 灭活)",
+          "sop_version": "v4.0",
+          "status": "Valid",
+          "expiry_date": "2027-08-15"
+        },
+        {
+          "actor_name": "qc.sun.lims",
+          "role_label": "QC 分析员",
+          "sop_code": "SOP-QC-OOS-002 (FDA OOS 与 Empower 数据完整性)",
+          "sop_version": "v3.2",
+          "status": "Valid",
+          "expiry_date": "2027-09-20"
+        },
+        {
+          "actor_name": "qp.lin.wei",
+          "role_label": "QA / QP 放行官",
+          "sop_code": "SOP-QA-REL-001 (EU Annex 16 / 21 CFR Part 11 QP 放行)",
+          "sop_version": "v5.1",
+          "status": "Valid",
+          "expiry_date": "2027-11-30"
+        },
+        {
+          "actor_name": "val.xu.csv",
+          "role_label": "验证工程师 (CSV/PV)",
+          "sop_code": "SOP-CSV-009 (GAMP 5 CSA 与 BIOVIA 接口验证)",
+          "sop_version": "v2.4",
+          "status": "Valid",
+          "expiry_date": "2027-07-01"
+        }
+      ],
+      "change_controls": [
+        {
+          "cc_id": "CC-WX-208-S88",
+          "title": "BIOVIA Master Recipe 升级至 v4.0（收紧洗脱 pH 联锁与填料寿命监控）",
+          "classification": "Major",
+          "regulatory_filing": "CBE-30",
+          "qta_sponsor_approval_required": true,
+          "sponsor_notified_approved": true,
+          "status": "Approved_Effective"
+        }
+      ],
+      "atr_review": {
+        "reviewed": true,
+        "reviewer_name": "qp.lin.wei",
+        "reviewed_at": "2026-11-10 17:40",
+        "high_risk_events_checked": 18,
+        "data_integrity_findings": 0
+      },
+      "issued_coa": {
+        "coa_no": "COA-WX-208-LOT-2026-0105",
+        "issued_at": "2026-11-10 18:00",
+        "qp_signer": "qp.lin.wei",
+        "lot_id": "LOT-2026-0105",
+        "recipe_version": "MR-WX-208-S88 v4.0",
+        "sha256_hash": "coa-sha256-8e42f9a1c03b7d55e1a904f2c8b67130",
+        "specs": [
+          {
+            "test_name": "SEC-UPLC 高聚体 (HMW%)",
+            "method": "SOP-QC-SEC-012",
+            "spec": "≤ 2.0%",
+            "result": "0.9%"
+          },
+          {
+            "test_name": "细胞活性相对效价 (4PL)",
+            "method": "SOP-QC-BIO-009",
+            "spec": "80% – 125%",
+            "result": "104.2%"
+          },
+          {
+            "test_name": "细菌内毒素 (LAL)",
+            "method": "USP <85>",
+            "spec": "≤ 0.50 EU/mg",
+            "result": "0.04 EU/mg"
+          },
+          {
+            "test_name": "无菌检查 (14天满期)",
+            "method": "USP <71>",
+            "spec": "无菌生长",
+            "result": "14天阴性 (Pass)"
+          }
+        ]
+      }
+    },
+    "validation": {
+      "cc_id": "PPQ-2026-208",
+      "cc_title": "商业化 2000L 灌流工艺连续三批 PPQ 与 CSV 终验",
+      "target_protocol_code": "PRO-208-DP",
+      "target_mbr_version": "MBR-208-v4.0",
+      "sandbox_executed": true,
+      "validation_approved": true,
+      "approved_by": "val.xu.csv",
+      "approved_at": "2026-11-08 16:20",
+      "ppq_assessment": "required_3_batches",
+      "ppq_metrics": [
+        {
+          "id": "p208-hmw",
+          "metric_name": "高聚体含量 (HMW%)",
+          "unit": "%",
+          "lsl": null,
+          "usl": 1.5,
+          "batches": [
+            0.89,
+            0.91,
+            0.9
+          ]
+        },
+        {
+          "id": "p208-pot",
+          "metric_name": "IL-17A 效价",
+          "unit": "%",
+          "lsl": 80,
+          "usl": 125,
+          "batches": [
+            101.2,
+            102,
+            101.8
+          ]
+        }
+      ],
+      "sim_logs": [],
+      "nodes": [
+        {
+          "node_id": "n208-1",
+          "code": "PRO-208-DP",
+          "name": "商业化预充针 EBR",
+          "stage_col": "DP",
+          "lane_row": 0,
+          "recipe_version": "v4.0",
+          "gamp_category": "Cat 4 (Configured)",
+          "patient_impact": "Direct",
+          "test_rigor": "Scripted OQ/PQ",
+          "is_source_change": false,
+          "is_mandatory_downstream": true,
+          "status": "verified_pass",
+          "param_summary": "3/3 PPQ Cpk ≥ 1.67",
+          "hidden_assertions": [
+            "RTM 100% 覆盖"
+          ]
+        }
+      ],
+      "edges": [],
+      "env_drifts": [
+        {
+          "id": "d208-1",
+          "protocol_code": "PRO-208-DP",
+          "param_key": "PPQ_LOCK_CONFIG",
+          "staging_val": "LOCKED",
+          "gmp_prod_val": "LOCKED",
+          "target_val": "LOCKED",
+          "severity": "aligned",
+          "resolved": true,
+          "note": "双环境一致。"
+        }
+      ],
+      "tests": [
+        {
+          "test_id": "PPQ-208-03",
+          "protocol_code": "PRO-208-DP",
+          "suite_name": "商业化 PPQ #3 全项回归",
+          "category": "PQ",
+          "mandatory": true,
+          "status": "passed",
+          "assertion_detail": "连续三批 CQA/CPP 全部落于设计空间。"
+        }
+      ],
+      "rtm_rows": [
+        {
+          "req_id": "URS-208-01",
+          "urs_summary": "商业化 EBR 全审计追踪与四眼签名合规",
+          "risk_class": "High",
+          "linked_test_id": "PPQ-208-03",
+          "status": "verified"
+        }
+      ],
+      "cleaning_maco": {
+        "previous_product": "WX-409 (Anti-PD-L1×TIGIT 双抗)",
+        "pde_ug_day": 120,
+        "next_batch_size_g": 8500,
+        "next_max_daily_dose_mg": 300,
+        "safety_factor": 10,
+        "total_surface_area_cm2": 42000,
+        "swab_area_cm2": 25,
+        "recovery_pct": 82,
+        "rinse_volume_l": 450,
+        "observed_swab_ug": 6.8
+      },
+      "interface_iqoq": [
+        {
+          "id": "if-bio-mes",
+          "link_name": "BIOVIA Recipe → Werum PAS-X MES",
+          "source_system": "BIOVIA Process v2026",
+          "target_system": "PAS-X EBR v3.3",
+          "payload_checksum": "sha256:4d7c1e90..81f5",
+          "precision_check": "pH 小数位 ±0.001 与单位 (pH / bar / min) 100% 匹配",
+          "status": "verified"
+        },
+        {
+          "id": "if-mes-dcs",
+          "link_name": "PAS-X Control Recipe → Emerson DeltaV / UNICORN",
+          "source_system": "PAS-X Control Recipe",
+          "target_system": "DeltaV v15 / UNICORN 7",
+          "payload_checksum": "sha256:9b1a3f22..0e44",
+          "precision_check": "SP / NOR / PAR / Interlock 四级限值回读 0 偏差",
+          "status": "verified"
+        },
+        {
+          "id": "if-emp-lims",
+          "link_name": "Waters Empower 3 CDS → LabWare LIMS",
+          "source_system": "Empower 3 Enterprise",
+          "target_system": "LabWare LIMS v8",
+          "payload_checksum": "sha256:7c04e18b..d912",
+          "precision_check": "原始色谱峰面积 + 审计追踪标志位只读单向同步",
+          "status": "verified"
+        }
+      ]
+    },
+    "sponsor_deliverables": [
+      {
+        "deliverable_id": "DEL-208-01",
+        "title": "LOT-2026-0105 正式检验报告书（CoA）与 QP 放行证书",
+        "category": "CoA Summary",
+        "version": "Final v9",
+        "available": true,
+        "requires_sponsor_signoff": false,
+        "signed_by": "Nordic QA",
+        "signed_at": "2026-11-11 10:00",
+        "summary": "批次已由独立 QP 签发商业化放行，HMW% 0.9%、效价 101.8%，全部符合质量标准。"
+      }
+    ],
+    "audit_trail": [
+      {
+        "event_id": "AUD-208-09",
+        "version": 9,
+        "timestamp": "2026-11-10 18:00",
+        "actor": "qp.lin.wei",
+        "role": "qa",
+        "stage": "qa",
+        "action": "QP_LOT_RELEASED",
+        "reason": "全部 10 门禁与 3 批 PPQ Cpk 达标，批准商业化放行。",
+        "state_fingerprint": "f19e60c38b27d44a"
+      }
+    ]
+  }
+]

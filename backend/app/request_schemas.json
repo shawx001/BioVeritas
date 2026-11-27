@@ -1,0 +1,189 @@
+{
+  "schemas": {
+    "MassBalanceUpdateRequest": {
+      "type": "object",
+      "properties": {
+        "scale_l": {
+          "type": "number"
+        },
+        "titer_g_per_l": {
+          "type": "number"
+        },
+        "yield_harvest": {
+          "type": "number"
+        },
+        "yield_proa": {
+          "type": "number"
+        },
+        "yield_vi": {
+          "type": "number"
+        },
+        "yield_ciex": {
+          "type": "number"
+        },
+        "yield_nf": {
+          "type": "number"
+        },
+        "yield_ufdf": {
+          "type": "number"
+        },
+        "resin_dbc_g_per_l": {
+          "type": "number"
+        },
+        "column_vol_l": {
+          "type": "number"
+        },
+        "fill_conc_mg_per_ml": {
+          "type": "number"
+        },
+        "fill_vol_ml": {
+          "type": "number"
+        },
+        "overfill_pct": {
+          "type": "number"
+        }
+      }
+    },
+    "QbDBoundsRequest": {
+      "type": "object",
+      "required": [
+        "nor_min",
+        "nor_max",
+        "par_min",
+        "par_max"
+      ],
+      "properties": {
+        "nor_min": {
+          "type": "number"
+        },
+        "nor_max": {
+          "type": "number"
+        },
+        "par_min": {
+          "type": "number"
+        },
+        "par_max": {
+          "type": "number"
+        }
+      }
+    },
+    "BomCheckRequest": {
+      "type": "object",
+      "properties": {
+        "qa_status": {
+          "type": "string",
+          "enum": [
+            "Released",
+            "Quarantined",
+            "Expired"
+          ]
+        },
+        "actual_kg": {
+          "type": "number"
+        },
+        "verify": {
+          "type": "boolean"
+        },
+        "verifier_name": {
+          "type": "string"
+        }
+      }
+    },
+    "EbrReadingRequest": {
+      "type": "object",
+      "required": [
+        "verifier_name",
+        "rationale"
+      ],
+      "properties": {
+        "numeric_reading": {
+          "type": "number"
+        },
+        "vi_ph": {
+          "type": "number"
+        },
+        "vi_hold_minutes": {
+          "type": "number"
+        },
+        "a280_reading": {
+          "type": "number"
+        },
+        "dilution_factor": {
+          "type": "number"
+        },
+        "filter_bubble_point_mbar": {
+          "type": "number"
+        },
+        "verifier_name": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "InterlockProbeRequest": {
+      "type": "object",
+      "required": [
+        "probe_type"
+      ],
+      "properties": {
+        "probe_type": {
+          "type": "string",
+          "enum": [
+            "four_eyes",
+            "release_gate",
+            "elution_ph",
+            "vi_timer"
+          ]
+        },
+        "expected": {
+          "type": "string",
+          "enum": [
+            "blocked",
+            "permitted"
+          ]
+        },
+        "test_ph": {
+          "type": "number"
+        },
+        "test_vi_ph": {
+          "type": "number"
+        },
+        "test_vi_min": {
+          "type": "number"
+        },
+        "gate_code": {
+          "type": "string"
+        },
+        "test_signer": {
+          "type": "string"
+        }
+      }
+    },
+    "PpqBatchesRequest": {
+      "type": "object",
+      "required": [
+        "batches"
+      ],
+      "properties": {
+        "batches": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "bodies": {
+    "/programs/{program_id}/cmc/mass-balance": "MassBalanceUpdateRequest",
+    "/programs/{program_id}/cmc/qbd/{row_id}": "QbDBoundsRequest",
+    "/programs/{program_id}/manufacturing/bom/{item_id}": "BomCheckRequest",
+    "/programs/{program_id}/manufacturing/steps/{step_id}": "EbrReadingRequest",
+    "/programs/{program_id}/validation/probes": "InterlockProbeRequest",
+    "/programs/{program_id}/validation/ppq/{metric_id}": "PpqBatchesRequest"
+  }
+}

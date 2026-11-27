@@ -1,0 +1,226 @@
+{
+  "scope": "Retrospective DSF Tm of the fixed published Jain 2017 clinical cohort",
+  "status": "partial_track_a",
+  "observations": 137,
+  "assay": "Fab Tm by DSF (°C)",
+  "fold_sizes": [
+    28,
+    28,
+    27,
+    27,
+    27
+  ],
+  "source_commit": "e05e3f0135783ffb7de412df6a1467e7a0031911",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "split_sha256": "f5601424146778f7b8de1b90090312a1db26fcfe5d842316b989302b6cca4eca",
+  "esm_weights_sha256": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "peak_reserved_bytes": 1541406720,
+  "peak_allocated_bytes": 1375680000,
+  "elapsed_seconds": 8.926,
+  "completed_at": "2026-11-26T18:37:21.594180+00:00",
+  "evaluation": "Pooled out-of-fold regression on the same five cluster folds. No external validation cohort.",
+  "results": {
+    "bulk_physchem_ridge": {
+      "runs": [
+        {
+          "seed": 17,
+          "folds": [
+            {
+              "fold": 1,
+              "n": 28,
+              "spearman_rho": -0.04084996205301845,
+              "pearson_r": -0.09201947165680481,
+              "mae_celsius": 4.8893890380859375
+            },
+            {
+              "fold": 2,
+              "n": 28,
+              "spearman_rho": 0.14893069312336488,
+              "pearson_r": 0.0831486324726218,
+              "mae_celsius": 5.489588260650635
+            },
+            {
+              "fold": 3,
+              "n": 27,
+              "spearman_rho": 0.13506501231338422,
+              "pearson_r": 0.11561713435628937,
+              "mae_celsius": 4.168787956237793
+            },
+            {
+              "fold": 4,
+              "n": 27,
+              "spearman_rho": 0.07123212235125644,
+              "pearson_r": 0.14474406514899632,
+              "mae_celsius": 5.563814640045166
+            },
+            {
+              "fold": 5,
+              "n": 27,
+              "spearman_rho": -0.2569599038929025,
+              "pearson_r": -0.37061063896858776,
+              "mae_celsius": 5.867480754852295
+            }
+          ],
+          "pooled_out_of_fold": {
+            "spearman_rho": -0.17589634289206077,
+            "pearson_r": -0.1746750491246167,
+            "mae_celsius": 5.19571986511676
+          }
+        }
+      ],
+      "mean_pooled_by_seed": {
+        "spearman_rho": -0.17589634289206077,
+        "pearson_r": -0.1746750491246167,
+        "mae_celsius": 5.19571986511676
+      },
+      "elapsed_seconds": 1.133
+    },
+    "frozen_esm2_mlp": {
+      "runs": [
+        {
+          "seed": 17,
+          "folds": [
+            {
+              "fold": 1,
+              "n": 28,
+              "spearman_rho": 0.13927369612706958,
+              "pearson_r": 0.17862527020727142,
+              "mae_celsius": 4.904284954071045
+            },
+            {
+              "fold": 2,
+              "n": 28,
+              "spearman_rho": 0.4056510039216512,
+              "pearson_r": 0.3902293944376081,
+              "mae_celsius": 5.008938312530518
+            },
+            {
+              "fold": 3,
+              "n": 27,
+              "spearman_rho": 0.21115367309626354,
+              "pearson_r": -0.007085046591599017,
+              "mae_celsius": 4.515629291534424
+            },
+            {
+              "fold": 4,
+              "n": 27,
+              "spearman_rho": 0.40354678756934975,
+              "pearson_r": 0.3968902872093933,
+              "mae_celsius": 4.729184627532959
+            },
+            {
+              "fold": 5,
+              "n": 27,
+              "spearman_rho": -0.007035806892305665,
+              "pearson_r": 0.014983309490998381,
+              "mae_celsius": 5.224081993103027
+            }
+          ],
+          "pooled_out_of_fold": {
+            "spearman_rho": 0.21910698152022984,
+            "pearson_r": 0.18877495339692385,
+            "mae_celsius": 4.877594244741175
+          }
+        },
+        {
+          "seed": 37,
+          "folds": [
+            {
+              "fold": 1,
+              "n": 28,
+              "spearman_rho": 0.10143950308467667,
+              "pearson_r": 0.23716300434411663,
+              "mae_celsius": 4.8636345863342285
+            },
+            {
+              "fold": 2,
+              "n": 28,
+              "spearman_rho": 0.3795949894709705,
+              "pearson_r": 0.38344457848935876,
+              "mae_celsius": 5.18430233001709
+            },
+            {
+              "fold": 3,
+              "n": 27,
+              "spearman_rho": 0.21543175040935716,
+              "pearson_r": -0.06286440088091737,
+              "mae_celsius": 4.58411979675293
+            },
+            {
+              "fold": 4,
+              "n": 27,
+              "spearman_rho": 0.36258067428579455,
+              "pearson_r": 0.3151485413991195,
+              "mae_celsius": 4.849389553070068
+            },
+            {
+              "fold": 5,
+              "n": 27,
+              "spearman_rho": -0.04496798318125794,
+              "pearson_r": -0.012853744316059651,
+              "mae_celsius": 5.750363349914551
+            }
+          ],
+          "pooled_out_of_fold": {
+            "spearman_rho": 0.13884931383696095,
+            "pearson_r": 0.14750987248052938,
+            "mae_celsius": 5.046034903421889
+          }
+        },
+        {
+          "seed": 73,
+          "folds": [
+            {
+              "fold": 1,
+              "n": 28,
+              "spearman_rho": 0.1894451260311124,
+              "pearson_r": 0.18917345561516422,
+              "mae_celsius": 4.881583213806152
+            },
+            {
+              "fold": 2,
+              "n": 28,
+              "spearman_rho": 0.31898047164359733,
+              "pearson_r": 0.33346793127879726,
+              "mae_celsius": 5.465239524841309
+            },
+            {
+              "fold": 3,
+              "n": 27,
+              "spearman_rho": 0.13934308962647782,
+              "pearson_r": -0.08092617279859218,
+              "mae_celsius": 4.754742622375488
+            },
+            {
+              "fold": 4,
+              "n": 27,
+              "spearman_rho": 0.39284668335349576,
+              "pearson_r": 0.3682758949217119,
+              "mae_celsius": 4.727298736572266
+            },
+            {
+              "fold": 5,
+              "n": 27,
+              "spearman_rho": 0.05078017148359741,
+              "pearson_r": 0.04964959623542059,
+              "mae_celsius": 5.088566303253174
+            }
+          ],
+          "pooled_out_of_fold": {
+            "spearman_rho": 0.1932618459240643,
+            "pearson_r": 0.15588065270549478,
+            "mae_celsius": 4.986258987092624
+          }
+        }
+      ],
+      "mean_pooled_by_seed": {
+        "spearman_rho": 0.18373938042708504,
+        "pearson_r": 0.16405515952764935,
+        "mae_celsius": 4.969962711751896
+      },
+      "elapsed_seconds": 7.639
+    }
+  }
+}

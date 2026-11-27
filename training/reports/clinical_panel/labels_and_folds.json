@@ -1,0 +1,5482 @@
+[
+  {
+    "record_index": 0,
+    "record_sha256": "0146e111979ff01b575c85461be4d24f6abc99a2a7b15b73994a14c1e8e4f1e4",
+    "fold": 2,
+    "cluster": "0146e111979ff01b575c85461be4d24f6abc99a2a7b15b73994a14c1e8e4f1e4",
+    "assays": {
+      "ACSINS": 1.3,
+      "BVPELISA": 1.31,
+      "CICRT": 8.8,
+      "CSIBLI": -0.02,
+      "ELISA": 1.05,
+      "HEK": 198.6,
+      "HICRT": 10.8,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 600.0,
+      "SMACRT": 9.9,
+      "Tm": 76.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 1,
+    "record_sha256": "0272b3a413228daa48cca09e9fff233e265d2b16caec1119746771f9a6ef2b50",
+    "fold": 1,
+    "cluster": "0272b3a413228daa48cca09e9fff233e265d2b16caec1119746771f9a6ef2b50",
+    "assays": {
+      "ACSINS": 0.5,
+      "BVPELISA": 1.34,
+      "CICRT": 8.5,
+      "CSIBLI": -0.03,
+      "ELISA": 1.11,
+      "HEK": 187.1,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.09,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 67.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 2,
+    "record_sha256": "02f05f94e867ee55ce647eef67df8cc57dc7cf62ea476cec7b01fd5515550195",
+    "fold": 2,
+    "cluster": "02f05f94e867ee55ce647eef67df8cc57dc7cf62ea476cec7b01fd5515550195",
+    "assays": {
+      "ACSINS": 4.8,
+      "BVPELISA": 4.91,
+      "CICRT": 9.5,
+      "CSIBLI": -0.01,
+      "ELISA": 1.3,
+      "HEK": 229.4,
+      "HICRT": 9.3,
+      "PSR": 0.55,
+      "SAS": 0.01,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 78.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 3,
+    "record_sha256": "043da194427e98277465d54a948b4261f58f655562df1c055369f1958f56ce25",
+    "fold": 3,
+    "cluster": "043da194427e98277465d54a948b4261f58f655562df1c055369f1958f56ce25",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 9.63,
+      "CICRT": 9.5,
+      "CSIBLI": 0.6,
+      "ELISA": 8.54,
+      "HEK": 192.6,
+      "HICRT": 10.2,
+      "PSR": 0.33,
+      "SAS": 0.06,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.9,
+      "Tm": 67.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 4,
+    "record_sha256": "07ba8e2403880238ec831da8eceaa4d784eddea2621e17d6a314df8ae84da152",
+    "fold": 4,
+    "cluster": "07ba8e2403880238ec831da8eceaa4d784eddea2621e17d6a314df8ae84da152",
+    "assays": {
+      "ACSINS": 21.0,
+      "BVPELISA": 3.55,
+      "CICRT": 10.6,
+      "CSIBLI": 0.04,
+      "ELISA": 1.27,
+      "HEK": 270.5,
+      "HICRT": 25.0,
+      "PSR": 0.18,
+      "SAS": 0.0,
+      "SGACSINS": 300.0,
+      "SMACRT": 25.0,
+      "Tm": 70.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 5,
+    "record_sha256": "0b187d36f8820727c4de4a2ea6eca7d6d36c004090203b76e7b02a967c296be6",
+    "fold": 3,
+    "cluster": "0b187d36f8820727c4de4a2ea6eca7d6d36c004090203b76e7b02a967c296be6",
+    "assays": {
+      "ACSINS": 2.1,
+      "BVPELISA": 2.93,
+      "CICRT": 10.1,
+      "CSIBLI": -0.01,
+      "ELISA": 1.19,
+      "HEK": 164.1,
+      "HICRT": 10.8,
+      "PSR": 0.38,
+      "SAS": 0.03,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.1,
+      "Tm": 69.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 6,
+    "record_sha256": "12022e94b9cd1ae0337a2356f4d660b703486a2f6048226a39d202d9ac54b0b5",
+    "fold": 2,
+    "cluster": "12022e94b9cd1ae0337a2356f4d660b703486a2f6048226a39d202d9ac54b0b5",
+    "assays": {
+      "ACSINS": -0.1,
+      "BVPELISA": 1.41,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.18,
+      "HEK": 245.1,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 74.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 7,
+    "record_sha256": "152ed8720f1745f7490c42c7fb9bd4dcf32a1e7ddff2814890a4e9ca8e7791b8",
+    "fold": 4,
+    "cluster": "152ed8720f1745f7490c42c7fb9bd4dcf32a1e7ddff2814890a4e9ca8e7791b8",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 1.23,
+      "CICRT": 8.7,
+      "CSIBLI": -0.03,
+      "ELISA": 1.11,
+      "HEK": 115.3,
+      "HICRT": 9.9,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.0,
+      "Tm": 69.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 8,
+    "record_sha256": "165ddc745076e2fabe87e3856d4610311cc42ef4a60f7e93ad05e61125a455b1",
+    "fold": 5,
+    "cluster": "165ddc745076e2fabe87e3856d4610311cc42ef4a60f7e93ad05e61125a455b1",
+    "assays": {
+      "ACSINS": 2.4,
+      "BVPELISA": 1.32,
+      "CICRT": 8.9,
+      "CSIBLI": -0.01,
+      "ELISA": 1.15,
+      "HEK": 178.8,
+      "HICRT": 9.0,
+      "PSR": 0.14,
+      "SAS": 0.03,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 9,
+    "record_sha256": "17bf595b0cad0d54229a3967826de02fedb947a341bc859bfc88f30c76c6e67b",
+    "fold": 1,
+    "cluster": "17bf595b0cad0d54229a3967826de02fedb947a341bc859bfc88f30c76c6e67b",
+    "assays": {
+      "ACSINS": -0.9,
+      "BVPELISA": 1.82,
+      "CICRT": 8.4,
+      "CSIBLI": -0.02,
+      "ELISA": 1.12,
+      "HEK": 100.2,
+      "HICRT": 9.4,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 71.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 10,
+    "record_sha256": "1904adedc8394de4c0550a74142b0d30bf9ccf5fb275ebfcac408221efdc5251",
+    "fold": 2,
+    "cluster": "1904adedc8394de4c0550a74142b0d30bf9ccf5fb275ebfcac408221efdc5251",
+    "assays": {
+      "ACSINS": 1.3,
+      "BVPELISA": 2.81,
+      "CICRT": 8.9,
+      "CSIBLI": 0.0,
+      "ELISA": 1.14,
+      "HEK": 139.6,
+      "HICRT": 9.1,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 91.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 11,
+    "record_sha256": "19bac0d709531acd30093a411f4899ef96240ea3fc2c50b87b0f1294866d7e98",
+    "fold": 3,
+    "cluster": "19bac0d709531acd30093a411f4899ef96240ea3fc2c50b87b0f1294866d7e98",
+    "assays": {
+      "ACSINS": -0.2,
+      "BVPELISA": 6.62,
+      "CICRT": 8.7,
+      "CSIBLI": -0.03,
+      "ELISA": 3.13,
+      "HEK": 17.0,
+      "HICRT": 10.5,
+      "PSR": 0.07,
+      "SAS": 0.16,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.0,
+      "Tm": 61.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 12,
+    "record_sha256": "1cd4b373a2f880f367a238f8b5bcec336e3eddaeae01c65101270eaa98d198ed",
+    "fold": 4,
+    "cluster": "1cd4b373a2f880f367a238f8b5bcec336e3eddaeae01c65101270eaa98d198ed",
+    "assays": {
+      "ACSINS": -0.7,
+      "BVPELISA": 2.53,
+      "CICRT": 8.4,
+      "CSIBLI": -0.02,
+      "ELISA": 1.16,
+      "HEK": 110.4,
+      "HICRT": 10.0,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 71.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 13,
+    "record_sha256": "1dc502e48f8d5127ade351e1195da60557c1078ce189d0c3be88d68e49df5b5a",
+    "fold": 5,
+    "cluster": "1dc502e48f8d5127ade351e1195da60557c1078ce189d0c3be88d68e49df5b5a",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 2.17,
+      "CICRT": 8.6,
+      "CSIBLI": -0.02,
+      "ELISA": 1.12,
+      "HEK": 89.8,
+      "HICRT": 9.6,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 68.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 14,
+    "record_sha256": "1e2dbc02cf65c5c0df8a882d8cc261297ec10df83d5a3a335e488d7279242b27",
+    "fold": 1,
+    "cluster": "1e2dbc02cf65c5c0df8a882d8cc261297ec10df83d5a3a335e488d7279242b27",
+    "assays": {
+      "ACSINS": -0.3,
+      "BVPELISA": 14.87,
+      "CICRT": 8.5,
+      "CSIBLI": -0.01,
+      "ELISA": 9.42,
+      "HEK": 66.3,
+      "HICRT": 8.8,
+      "PSR": 0.15,
+      "SAS": 0.26,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 73.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 15,
+    "record_sha256": "1f67405b025b3dc1f4741bf4f9dfe282e6c77648f20f86cc19e8236de1be2ed2",
+    "fold": 2,
+    "cluster": "1f67405b025b3dc1f4741bf4f9dfe282e6c77648f20f86cc19e8236de1be2ed2",
+    "assays": {
+      "ACSINS": -0.2,
+      "BVPELISA": 1.69,
+      "CICRT": 8.6,
+      "CSIBLI": -0.04,
+      "ELISA": 1.21,
+      "HEK": 31.4,
+      "HICRT": 10.1,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.9,
+      "Tm": 78.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 16,
+    "record_sha256": "1fb70a074e6e95061b065ebdfe030223f1efa415192a65c6945fc1620b754131",
+    "fold": 3,
+    "cluster": "1fb70a074e6e95061b065ebdfe030223f1efa415192a65c6945fc1620b754131",
+    "assays": {
+      "ACSINS": 21.2,
+      "BVPELISA": 2.97,
+      "CICRT": 9.8,
+      "CSIBLI": 0.01,
+      "ELISA": 1.24,
+      "HEK": 190.0,
+      "HICRT": 10.4,
+      "PSR": 0.0,
+      "SAS": 0.15,
+      "SGACSINS": 300.0,
+      "SMACRT": 9.0,
+      "Tm": 77.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 17,
+    "record_sha256": "21b11f68694ede23a08fbc4b89380be116dcf26c356afe7eea1343de2f14b5ce",
+    "fold": 4,
+    "cluster": "21b11f68694ede23a08fbc4b89380be116dcf26c356afe7eea1343de2f14b5ce",
+    "assays": {
+      "ACSINS": 1.5,
+      "BVPELISA": 2.72,
+      "CICRT": 8.6,
+      "CSIBLI": 0.0,
+      "ELISA": 1.14,
+      "HEK": 89.6,
+      "HICRT": 9.2,
+      "PSR": 0.17,
+      "SAS": 0.06,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 18,
+    "record_sha256": "2223b08cbd32d72313b64a64c0a7721ec2edeb36cc6813b7a3858ed2513d1f2d",
+    "fold": 4,
+    "cluster": "152ed8720f1745f7490c42c7fb9bd4dcf32a1e7ddff2814890a4e9ca8e7791b8",
+    "assays": {
+      "ACSINS": 1.7,
+      "BVPELISA": 2.02,
+      "CICRT": 8.9,
+      "CSIBLI": 0.0,
+      "ELISA": 1.25,
+      "HEK": 191.6,
+      "HICRT": 9.8,
+      "PSR": 0.23,
+      "SAS": 0.06,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.9,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 19,
+    "record_sha256": "25059cc902a0bf0cfa9efeb2fd1e710a078617ac85a7c8d7fb5bc106402f4004",
+    "fold": 2,
+    "cluster": "12022e94b9cd1ae0337a2356f4d660b703486a2f6048226a39d202d9ac54b0b5",
+    "assays": {
+      "ACSINS": 0.8,
+      "BVPELISA": 1.77,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.19,
+      "HEK": 181.9,
+      "HICRT": 11.1,
+      "PSR": 0.0,
+      "SAS": -0.01,
+      "SGACSINS": 600.0,
+      "SMACRT": 9.9,
+      "Tm": 77.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 20,
+    "record_sha256": "278eab5e121e92a0c80a69ebb9f56d3b3f2af57e55d6b2627d1fbdfe2f6f9882",
+    "fold": 5,
+    "cluster": "278eab5e121e92a0c80a69ebb9f56d3b3f2af57e55d6b2627d1fbdfe2f6f9882",
+    "assays": {
+      "ACSINS": -0.6,
+      "BVPELISA": 3.42,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.32,
+      "HEK": 15.1,
+      "HICRT": 25.0,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.9,
+      "Tm": 65.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 21,
+    "record_sha256": "27ebede68f7319b4b956b48cef0efe1ed781cd1695318da3de82d4eed03a5888",
+    "fold": 1,
+    "cluster": "27ebede68f7319b4b956b48cef0efe1ed781cd1695318da3de82d4eed03a5888",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 1.48,
+      "CICRT": 8.8,
+      "CSIBLI": 0.04,
+      "ELISA": 1.1,
+      "HEK": 22.1,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.7,
+      "Tm": 63.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 22,
+    "record_sha256": "28636f40d295a64455dcaf3c6a1d714e847bfa84b9ed5f03d665e52ef525d9af",
+    "fold": 2,
+    "cluster": "28636f40d295a64455dcaf3c6a1d714e847bfa84b9ed5f03d665e52ef525d9af",
+    "assays": {
+      "ACSINS": 3.4,
+      "BVPELISA": 3.29,
+      "CICRT": 8.9,
+      "CSIBLI": 0.0,
+      "ELISA": 1.26,
+      "HEK": 151.2,
+      "HICRT": 9.5,
+      "PSR": 0.13,
+      "SAS": 0.0,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 77.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 23,
+    "record_sha256": "2aee18279c453d5cb243cf3b378738bec032e0989ed4ab085a51d9570aad37c4",
+    "fold": 5,
+    "cluster": "2aee18279c453d5cb243cf3b378738bec032e0989ed4ab085a51d9570aad37c4",
+    "assays": {
+      "ACSINS": 0.9,
+      "BVPELISA": 10.41,
+      "CICRT": 9.1,
+      "CSIBLI": 0.0,
+      "ELISA": 6.01,
+      "HEK": 191.4,
+      "HICRT": 10.4,
+      "PSR": 0.34,
+      "SAS": 0.14,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.6,
+      "Tm": 66.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 24,
+    "record_sha256": "2f989c2484013b94e858fc453fe456daa06979450a629955f71441887d4f5008",
+    "fold": 3,
+    "cluster": "2f989c2484013b94e858fc453fe456daa06979450a629955f71441887d4f5008",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 8.33,
+      "CICRT": 9.5,
+      "CSIBLI": 0.06,
+      "ELISA": 3.3,
+      "HEK": 98.7,
+      "HICRT": 9.6,
+      "PSR": 0.64,
+      "SAS": 0.04,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.7,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 25,
+    "record_sha256": "3242f7b7fe671d437222d520321cf57b6174c999499e3ee0824b978751a2ec58",
+    "fold": 4,
+    "cluster": "3242f7b7fe671d437222d520321cf57b6174c999499e3ee0824b978751a2ec58",
+    "assays": {
+      "ACSINS": 4.8,
+      "BVPELISA": 2.32,
+      "CICRT": 8.8,
+      "CSIBLI": 0.09,
+      "ELISA": 1.29,
+      "HEK": 121.4,
+      "HICRT": 10.3,
+      "PSR": 0.16,
+      "SAS": 0.01,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.0,
+      "Tm": 63.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 26,
+    "record_sha256": "3261bc5f48aaca9c756750402ac13997bfd739edd68953a7ad46ac45a78d3d5c",
+    "fold": 3,
+    "cluster": "3261bc5f48aaca9c756750402ac13997bfd739edd68953a7ad46ac45a78d3d5c",
+    "assays": {
+      "ACSINS": 0.7,
+      "BVPELISA": 2.55,
+      "CICRT": 8.6,
+      "CSIBLI": 0.0,
+      "ELISA": 1.2,
+      "HEK": 45.7,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.7,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 27,
+    "record_sha256": "33dc4c4017ffcc90578ea9f8d146dc0e916abc22da540a4925df47680f97205c",
+    "fold": 5,
+    "cluster": "33dc4c4017ffcc90578ea9f8d146dc0e916abc22da540a4925df47680f97205c",
+    "assays": {
+      "ACSINS": 5.6,
+      "BVPELISA": 2.23,
+      "CICRT": 10.9,
+      "CSIBLI": 0.01,
+      "ELISA": 1.28,
+      "HEK": 64.9,
+      "HICRT": 11.1,
+      "PSR": 0.3,
+      "SAS": 0.03,
+      "SGACSINS": 500.0,
+      "SMACRT": 13.5,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 28,
+    "record_sha256": "35747f9347983bb4afd6c9e0a253493b3b5ea51b641c60dc8199fd11dfa6a7c3",
+    "fold": 1,
+    "cluster": "35747f9347983bb4afd6c9e0a253493b3b5ea51b641c60dc8199fd11dfa6a7c3",
+    "assays": {
+      "ACSINS": 3.4,
+      "BVPELISA": 5.87,
+      "CICRT": 10.1,
+      "CSIBLI": 0.02,
+      "ELISA": 1.54,
+      "HEK": 167.3,
+      "HICRT": 11.4,
+      "PSR": 0.47,
+      "SAS": 0.19,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.2,
+      "Tm": 69.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 29,
+    "record_sha256": "38319e7169ae1fd33346924401bb8df8542c904773a60ceb89971935f17fc5ee",
+    "fold": 2,
+    "cluster": "38319e7169ae1fd33346924401bb8df8542c904773a60ceb89971935f17fc5ee",
+    "assays": {
+      "ACSINS": 7.4,
+      "BVPELISA": 17.4,
+      "CICRT": 8.7,
+      "CSIBLI": 0.12,
+      "ELISA": 10.05,
+      "HEK": 40.0,
+      "HICRT": 9.1,
+      "PSR": 0.13,
+      "SAS": 0.09,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 30,
+    "record_sha256": "3923a8b793fd1ebf19f2de5a7f056635bc29ff710ca287d0333d4fa933c92351",
+    "fold": 3,
+    "cluster": "3923a8b793fd1ebf19f2de5a7f056635bc29ff710ca287d0333d4fa933c92351",
+    "assays": {
+      "ACSINS": 0.9,
+      "BVPELISA": 11.77,
+      "CICRT": 9.0,
+      "CSIBLI": -0.01,
+      "ELISA": 5.01,
+      "HEK": 187.7,
+      "HICRT": 10.1,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.9,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 31,
+    "record_sha256": "3d4a8e8fb4447335297a44379417c5d3aaab72843559467ea073b0377cc30f43",
+    "fold": 4,
+    "cluster": "3d4a8e8fb4447335297a44379417c5d3aaab72843559467ea073b0377cc30f43",
+    "assays": {
+      "ACSINS": -0.4,
+      "BVPELISA": 1.17,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.12,
+      "HEK": 150.4,
+      "HICRT": 9.5,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.7,
+      "Tm": 77.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 32,
+    "record_sha256": "423b41a931cf27149a254834e274464c881576e2b6ac9ccdd62b5f37a161318a",
+    "fold": 5,
+    "cluster": "423b41a931cf27149a254834e274464c881576e2b6ac9ccdd62b5f37a161318a",
+    "assays": {
+      "ACSINS": 1.8,
+      "BVPELISA": 1.63,
+      "CICRT": 8.8,
+      "CSIBLI": -0.01,
+      "ELISA": 0.95,
+      "HEK": 176.4,
+      "HICRT": 10.6,
+      "PSR": 0.11,
+      "SAS": 0.01,
+      "SGACSINS": 600.0,
+      "SMACRT": 9.0,
+      "Tm": 73.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 33,
+    "record_sha256": "42e9c37e07ab691608053b0b1a68379f576c3f23f39f991747cbf794c36afdd7",
+    "fold": 1,
+    "cluster": "42e9c37e07ab691608053b0b1a68379f576c3f23f39f991747cbf794c36afdd7",
+    "assays": {
+      "ACSINS": 5.9,
+      "BVPELISA": 17.75,
+      "CICRT": 8.8,
+      "CSIBLI": 0.11,
+      "ELISA": 5.92,
+      "HEK": 134.2,
+      "HICRT": 8.5,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 69.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 34,
+    "record_sha256": "440c7ca1d8faf81c169ef0e3af3ab2dcf0846ba8c7e514bd0d40dd860728380c",
+    "fold": 2,
+    "cluster": "440c7ca1d8faf81c169ef0e3af3ab2dcf0846ba8c7e514bd0d40dd860728380c",
+    "assays": {
+      "ACSINS": -1.0,
+      "BVPELISA": 1.05,
+      "CICRT": 8.4,
+      "CSIBLI": -0.04,
+      "ELISA": 1.13,
+      "HEK": 221.5,
+      "HICRT": 9.2,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 78.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 35,
+    "record_sha256": "45c6401a0437075bf3d689155ee302ca60c430d62dd7884c69ddcbe5ee0cf4da",
+    "fold": 3,
+    "cluster": "45c6401a0437075bf3d689155ee302ca60c430d62dd7884c69ddcbe5ee0cf4da",
+    "assays": {
+      "ACSINS": 29.9,
+      "BVPELISA": 1.69,
+      "CICRT": 11.4,
+      "CSIBLI": -0.01,
+      "ELISA": 1.32,
+      "HEK": 45.1,
+      "HICRT": 11.5,
+      "PSR": 0.56,
+      "SAS": 0.04,
+      "SGACSINS": 0.0,
+      "SMACRT": 12.7,
+      "Tm": 59.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 36,
+    "record_sha256": "496d363363b745f821153065d12ccacf68737f5b5b82d55718ba8a391bcf2732",
+    "fold": 4,
+    "cluster": "496d363363b745f821153065d12ccacf68737f5b5b82d55718ba8a391bcf2732",
+    "assays": {
+      "ACSINS": 1.2,
+      "BVPELISA": 1.75,
+      "CICRT": 10.2,
+      "CSIBLI": -0.02,
+      "ELISA": 1.11,
+      "HEK": 89.3,
+      "HICRT": 12.4,
+      "PSR": 0.0,
+      "SAS": 0.1,
+      "SGACSINS": 500.0,
+      "SMACRT": 25.0,
+      "Tm": 59.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 37,
+    "record_sha256": "4cfcbc0875eb4edba58c63d5dffe9c993125745cc89dbbba8403f7df4a36c0b4",
+    "fold": 4,
+    "cluster": "4cfcbc0875eb4edba58c63d5dffe9c993125745cc89dbbba8403f7df4a36c0b4",
+    "assays": {
+      "ACSINS": 2.6,
+      "BVPELISA": 1.55,
+      "CICRT": 9.4,
+      "CSIBLI": -0.01,
+      "ELISA": 1.18,
+      "HEK": 95.7,
+      "HICRT": 11.0,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 600.0,
+      "SMACRT": 12.1,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 38,
+    "record_sha256": "4feac8ea414f6b73862f915d7403c34ed28ed5249d5c51745934b17b2eaab4cf",
+    "fold": 5,
+    "cluster": "4feac8ea414f6b73862f915d7403c34ed28ed5249d5c51745934b17b2eaab4cf",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 11.9,
+      "CICRT": 9.7,
+      "CSIBLI": 0.38,
+      "ELISA": 3.77,
+      "HEK": 154.3,
+      "HICRT": 11.8,
+      "PSR": 0.66,
+      "SAS": 0.16,
+      "SGACSINS": 0.0,
+      "SMACRT": 10.7,
+      "Tm": 73.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 4,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 39,
+    "record_sha256": "52f95bd80d8f1b90a0e55b9cb671b612009f5498ef645284be863953e9094d50",
+    "fold": 1,
+    "cluster": "52f95bd80d8f1b90a0e55b9cb671b612009f5498ef645284be863953e9094d50",
+    "assays": {
+      "ACSINS": 0.7,
+      "BVPELISA": 1.24,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 0.98,
+      "HEK": 167.0,
+      "HICRT": 8.7,
+      "PSR": 0.0,
+      "SAS": 0.0,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.6,
+      "Tm": 72.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 40,
+    "record_sha256": "56310fc8e672180e4529552c5096bc3c1102ca155abd9d168c4aeeb6eab84f93",
+    "fold": 1,
+    "cluster": "56310fc8e672180e4529552c5096bc3c1102ca155abd9d168c4aeeb6eab84f93",
+    "assays": {
+      "ACSINS": -0.3,
+      "BVPELISA": 1.13,
+      "CICRT": 8.7,
+      "CSIBLI": -0.03,
+      "ELISA": 0.99,
+      "HEK": 133.3,
+      "HICRT": 10.2,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.8,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 41,
+    "record_sha256": "588f8915cbff8fff72ac67dc8e3effb5a24ce0722e8d3ed94512ab7f137ffbca",
+    "fold": 2,
+    "cluster": "588f8915cbff8fff72ac67dc8e3effb5a24ce0722e8d3ed94512ab7f137ffbca",
+    "assays": {
+      "ACSINS": 1.8,
+      "BVPELISA": 3.15,
+      "CICRT": 8.9,
+      "CSIBLI": 0.0,
+      "ELISA": 1.21,
+      "HEK": 233.3,
+      "HICRT": 9.5,
+      "PSR": 0.0,
+      "SAS": 0.06,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.9,
+      "Tm": 71.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 42,
+    "record_sha256": "5a5357de4c71ae78306c9f30878a6b62a33586fb9f4dc1730761aa349caade37",
+    "fold": 5,
+    "cluster": "2aee18279c453d5cb243cf3b378738bec032e0989ed4ab085a51d9570aad37c4",
+    "assays": {
+      "ACSINS": 28.9,
+      "BVPELISA": 2.22,
+      "CICRT": 13.5,
+      "CSIBLI": 0.01,
+      "ELISA": 1.06,
+      "HEK": 152.7,
+      "HICRT": 13.7,
+      "PSR": 0.17,
+      "SAS": 0.3,
+      "SGACSINS": 0.0,
+      "SMACRT": 25.0,
+      "Tm": 70.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 43,
+    "record_sha256": "5b06090b909c95c3734a406908f7d8a9b4b6c25a171a0560cb6a11ec4a48e361",
+    "fold": 3,
+    "cluster": "5b06090b909c95c3734a406908f7d8a9b4b6c25a171a0560cb6a11ec4a48e361",
+    "assays": {
+      "ACSINS": 11.2,
+      "BVPELISA": 2.93,
+      "CICRT": 9.0,
+      "CSIBLI": -0.01,
+      "ELISA": 1.48,
+      "HEK": 150.9,
+      "HICRT": 9.1,
+      "PSR": 0.27,
+      "SAS": 0.02,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 74.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 44,
+    "record_sha256": "5c2cd4b6654b8b0ed683aaae8b673a0132bbccfc01dd0e0f513c678315c93ad4",
+    "fold": 4,
+    "cluster": "5c2cd4b6654b8b0ed683aaae8b673a0132bbccfc01dd0e0f513c678315c93ad4",
+    "assays": {
+      "ACSINS": 28.8,
+      "BVPELISA": 2.14,
+      "CICRT": 9.4,
+      "CSIBLI": 0.0,
+      "ELISA": 1.2,
+      "HEK": 107.5,
+      "HICRT": 9.6,
+      "PSR": 0.4,
+      "SAS": 0.05,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.6,
+      "Tm": 60.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 45,
+    "record_sha256": "5d8236de2b59f2919d681a42932b357d976a918237557c21a9e8cd402c65e2a1",
+    "fold": 5,
+    "cluster": "5d8236de2b59f2919d681a42932b357d976a918237557c21a9e8cd402c65e2a1",
+    "assays": {
+      "ACSINS": 28.1,
+      "BVPELISA": 4.71,
+      "CICRT": 9.3,
+      "CSIBLI": 0.0,
+      "ELISA": 4.77,
+      "HEK": 174.4,
+      "HICRT": 9.8,
+      "PSR": 0.37,
+      "SAS": 0.04,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.6,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 46,
+    "record_sha256": "61175ed8c00e624d3bb3889918c2749b415fe3043e5015c90d9bf03cf75e01e1",
+    "fold": 1,
+    "cluster": "61175ed8c00e624d3bb3889918c2749b415fe3043e5015c90d9bf03cf75e01e1",
+    "assays": {
+      "ACSINS": 0.9,
+      "BVPELISA": 4.12,
+      "CICRT": 8.7,
+      "CSIBLI": -0.03,
+      "ELISA": 1.28,
+      "HEK": 113.5,
+      "HICRT": 9.6,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.9,
+      "Tm": 69.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 47,
+    "record_sha256": "6140119b9f830de3bca8dde487d1a8e3f41d0b15da36711a0b67b3e605ec748b",
+    "fold": 2,
+    "cluster": "6140119b9f830de3bca8dde487d1a8e3f41d0b15da36711a0b67b3e605ec748b",
+    "assays": {
+      "ACSINS": 1.1,
+      "BVPELISA": 1.49,
+      "CICRT": 8.9,
+      "CSIBLI": -0.01,
+      "ELISA": 1.08,
+      "HEK": 134.9,
+      "HICRT": 8.8,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 71.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 48,
+    "record_sha256": "652bdba1c33a21d712927101e88a01a82cf7116bc69f2d031c445fc68f63393c",
+    "fold": 3,
+    "cluster": "652bdba1c33a21d712927101e88a01a82cf7116bc69f2d031c445fc68f63393c",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 5.65,
+      "CICRT": 10.5,
+      "CSIBLI": 0.02,
+      "ELISA": 2.89,
+      "HEK": 119.9,
+      "HICRT": 10.7,
+      "PSR": 0.38,
+      "SAS": 0.06,
+      "SGACSINS": 0.0,
+      "SMACRT": 9.9,
+      "Tm": 66.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 49,
+    "record_sha256": "65e8de8b1874c348266535cf3b7e41bb1a34b026b59ef76fc5698dd60d54b984",
+    "fold": 4,
+    "cluster": "65e8de8b1874c348266535cf3b7e41bb1a34b026b59ef76fc5698dd60d54b984",
+    "assays": {
+      "ACSINS": 2.0,
+      "BVPELISA": 4.23,
+      "CICRT": 8.8,
+      "CSIBLI": -0.03,
+      "ELISA": 2.18,
+      "HEK": 173.8,
+      "HICRT": 9.3,
+      "PSR": 0.42,
+      "SAS": 0.2,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 76.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 50,
+    "record_sha256": "669169455dee694b8accf02e59b3c99987bdde89778c9b79dcfaa62043cb8aaa",
+    "fold": 5,
+    "cluster": "669169455dee694b8accf02e59b3c99987bdde89778c9b79dcfaa62043cb8aaa",
+    "assays": {
+      "ACSINS": 23.0,
+      "BVPELISA": 2.71,
+      "CICRT": 11.2,
+      "CSIBLI": -0.01,
+      "ELISA": 1.31,
+      "HEK": 163.2,
+      "HICRT": 11.4,
+      "PSR": 0.23,
+      "SAS": 0.06,
+      "SGACSINS": 0.0,
+      "SMACRT": 12.7,
+      "Tm": 70.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 51,
+    "record_sha256": "67c99dff62d01a3fada42ccd5606da4129aa193dcc006a43e65883b66ac2eeba",
+    "fold": 5,
+    "cluster": "67c99dff62d01a3fada42ccd5606da4129aa193dcc006a43e65883b66ac2eeba",
+    "assays": {
+      "ACSINS": -0.1,
+      "BVPELISA": 1.41,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.02,
+      "HEK": 220.4,
+      "HICRT": 11.0,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.1,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 52,
+    "record_sha256": "68007250ce8670c9e9a0bdd10f7b78cb028cae4207fb185ac5bb465e588f090c",
+    "fold": 1,
+    "cluster": "68007250ce8670c9e9a0bdd10f7b78cb028cae4207fb185ac5bb465e588f090c",
+    "assays": {
+      "ACSINS": 0.0,
+      "BVPELISA": 3.0,
+      "CICRT": 8.5,
+      "CSIBLI": -0.04,
+      "ELISA": 0.96,
+      "HEK": 226.5,
+      "HICRT": 10.4,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.3,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 53,
+    "record_sha256": "68af09c7c010f6f278a1905ceac64246b4139c112600161fd9ff70a94aa57092",
+    "fold": 2,
+    "cluster": "68af09c7c010f6f278a1905ceac64246b4139c112600161fd9ff70a94aa57092",
+    "assays": {
+      "ACSINS": -0.6,
+      "BVPELISA": 1.69,
+      "CICRT": 8.4,
+      "CSIBLI": -0.04,
+      "ELISA": 1.09,
+      "HEK": 149.0,
+      "HICRT": 11.4,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.9,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 54,
+    "record_sha256": "6c0d0425806b687d32d80c93c3d7e8e0505d56e90f615b3161d5575f1923185f",
+    "fold": 3,
+    "cluster": "6c0d0425806b687d32d80c93c3d7e8e0505d56e90f615b3161d5575f1923185f",
+    "assays": {
+      "ACSINS": 1.2,
+      "BVPELISA": 2.18,
+      "CICRT": 8.8,
+      "CSIBLI": -0.01,
+      "ELISA": 1.2,
+      "HEK": 69.2,
+      "HICRT": 9.0,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 55,
+    "record_sha256": "6eacaeafd39995eb05cd5066b48e944597ca6be014d025ca9422d895868923c0",
+    "fold": 2,
+    "cluster": "6eacaeafd39995eb05cd5066b48e944597ca6be014d025ca9422d895868923c0",
+    "assays": {
+      "ACSINS": 1.3,
+      "BVPELISA": 1.09,
+      "CICRT": 8.9,
+      "CSIBLI": -0.04,
+      "ELISA": 1.09,
+      "HEK": 109.2,
+      "HICRT": 10.1,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 400.0,
+      "SMACRT": 8.9,
+      "Tm": 68.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 56,
+    "record_sha256": "711ab338afc364b528cc6715c0f4aa09671897234b881b1f5bb008ad9f9aff9f",
+    "fold": 4,
+    "cluster": "711ab338afc364b528cc6715c0f4aa09671897234b881b1f5bb008ad9f9aff9f",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 1.53,
+      "CICRT": 9.4,
+      "CSIBLI": 0.07,
+      "ELISA": 1.15,
+      "HEK": 143.9,
+      "HICRT": 11.2,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 0.0,
+      "SMACRT": 13.0,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 57,
+    "record_sha256": "71439adfd2d0efb140f4ae03db14b72b7dab290212babdee42c101244163955b",
+    "fold": 5,
+    "cluster": "71439adfd2d0efb140f4ae03db14b72b7dab290212babdee42c101244163955b",
+    "assays": {
+      "ACSINS": 0.4,
+      "BVPELISA": 5.07,
+      "CICRT": 8.6,
+      "CSIBLI": -0.01,
+      "ELISA": 2.18,
+      "HEK": 152.7,
+      "HICRT": 8.8,
+      "PSR": 0.15,
+      "SAS": 0.02,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 69.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 58,
+    "record_sha256": "72f461cd06aa2ff962e7131d11fea02fed68e3c028fefe22da828a6f89cd6a75",
+    "fold": 1,
+    "cluster": "72f461cd06aa2ff962e7131d11fea02fed68e3c028fefe22da828a6f89cd6a75",
+    "assays": {
+      "ACSINS": -0.7,
+      "BVPELISA": 3.55,
+      "CICRT": 8.6,
+      "CSIBLI": 0.06,
+      "ELISA": 1.21,
+      "HEK": 151.1,
+      "HICRT": 8.9,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.7,
+      "Tm": 73.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 59,
+    "record_sha256": "73762a694b6b2400e8cced84282125813c3087dc8a7d6b8b631bba2d2195966f",
+    "fold": 2,
+    "cluster": "73762a694b6b2400e8cced84282125813c3087dc8a7d6b8b631bba2d2195966f",
+    "assays": {
+      "ACSINS": 7.0,
+      "BVPELISA": 22.75,
+      "CICRT": 8.7,
+      "CSIBLI": 0.1,
+      "ELISA": 13.82,
+      "HEK": 162.7,
+      "HICRT": 9.0,
+      "PSR": 0.55,
+      "SAS": 0.07,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.5,
+      "Tm": 77.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 60,
+    "record_sha256": "74e7ce8ca22a64f689071601a53ca113b01ed7375fda881bdf0bb444bdf3c703",
+    "fold": 3,
+    "cluster": "74e7ce8ca22a64f689071601a53ca113b01ed7375fda881bdf0bb444bdf3c703",
+    "assays": {
+      "ACSINS": -1.0,
+      "BVPELISA": 3.62,
+      "CICRT": 8.3,
+      "CSIBLI": -0.05,
+      "ELISA": 1.36,
+      "HEK": 225.1,
+      "HICRT": 8.8,
+      "PSR": 0.0,
+      "SAS": 0.06,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.7,
+      "Tm": 74.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 61,
+    "record_sha256": "75f780944f5f811df574613eda4b21421f8d0b37419791d676f64952004be08a",
+    "fold": 4,
+    "cluster": "75f780944f5f811df574613eda4b21421f8d0b37419791d676f64952004be08a",
+    "assays": {
+      "ACSINS": 1.4,
+      "BVPELISA": 2.22,
+      "CICRT": 8.8,
+      "CSIBLI": -0.02,
+      "ELISA": 1.14,
+      "HEK": 86.3,
+      "HICRT": 9.5,
+      "PSR": 0.14,
+      "SAS": 0.07,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 62,
+    "record_sha256": "768bf543ce05c51d18ec27bf1fe759e448933032219b3c7160f56b74cfd2802f",
+    "fold": 5,
+    "cluster": "768bf543ce05c51d18ec27bf1fe759e448933032219b3c7160f56b74cfd2802f",
+    "assays": {
+      "ACSINS": 0.0,
+      "BVPELISA": 1.34,
+      "CICRT": 8.5,
+      "CSIBLI": -0.04,
+      "ELISA": 1.08,
+      "HEK": 128.5,
+      "HICRT": 8.5,
+      "PSR": 0.0,
+      "SAS": 0.0,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 68.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 63,
+    "record_sha256": "7ba7c7c4c2bf4316b95063a0105fb5dc6b830bd8a0057a43391a683fb8c946cd",
+    "fold": 1,
+    "cluster": "7ba7c7c4c2bf4316b95063a0105fb5dc6b830bd8a0057a43391a683fb8c946cd",
+    "assays": {
+      "ACSINS": 0.8,
+      "BVPELISA": 2.78,
+      "CICRT": 9.8,
+      "CSIBLI": -0.02,
+      "ELISA": 1.29,
+      "HEK": 50.0,
+      "HICRT": 11.8,
+      "PSR": 0.0,
+      "SAS": 0.22,
+      "SGACSINS": 700.0,
+      "SMACRT": 11.1,
+      "Tm": 63.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 64,
+    "record_sha256": "7c24fb1faa32ab8ded23a2a029599e51d1ceac3732759744582507bc62e7252a",
+    "fold": 3,
+    "cluster": "0b187d36f8820727c4de4a2ea6eca7d6d36c004090203b76e7b02a967c296be6",
+    "assays": {
+      "ACSINS": 4.8,
+      "BVPELISA": 1.21,
+      "CICRT": 8.8,
+      "CSIBLI": -0.02,
+      "ELISA": 0.89,
+      "HEK": 225.0,
+      "HICRT": 11.1,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.7,
+      "Tm": 70.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 65,
+    "record_sha256": "7d195a5551371ffe7f1970be83b6885adae83117c667f091b6596b0156071bc4",
+    "fold": 1,
+    "cluster": "7d195a5551371ffe7f1970be83b6885adae83117c667f091b6596b0156071bc4",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 1.32,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.07,
+      "HEK": 220.8,
+      "HICRT": 9.5,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.1,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 66,
+    "record_sha256": "7facebd8c4007d985985841bf775560ca961e546b3bd007223f0b157a939bbad",
+    "fold": 3,
+    "cluster": "3261bc5f48aaca9c756750402ac13997bfd739edd68953a7ad46ac45a78d3d5c",
+    "assays": {
+      "ACSINS": 10.4,
+      "BVPELISA": 1.69,
+      "CICRT": 10.9,
+      "CSIBLI": 0.01,
+      "ELISA": 1.05,
+      "HEK": 169.6,
+      "HICRT": 11.6,
+      "PSR": 0.23,
+      "SAS": 0.04,
+      "SGACSINS": 400.0,
+      "SMACRT": 13.0,
+      "Tm": 73.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 67,
+    "record_sha256": "80f397bbc7abae204ce1e0e8a06fc28a02b2c7bc277214f0ae64ae970b842cba",
+    "fold": 2,
+    "cluster": "80f397bbc7abae204ce1e0e8a06fc28a02b2c7bc277214f0ae64ae970b842cba",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 10.22,
+      "CICRT": 10.4,
+      "CSIBLI": 0.02,
+      "ELISA": 4.83,
+      "HEK": 122.0,
+      "HICRT": 9.4,
+      "PSR": 0.56,
+      "SAS": 0.11,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.7,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 4,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 68,
+    "record_sha256": "8197309101cfd7bfea50d79d8d5e48e82c744b8de783d50ff896db29c97a5290",
+    "fold": 3,
+    "cluster": "8197309101cfd7bfea50d79d8d5e48e82c744b8de783d50ff896db29c97a5290",
+    "assays": {
+      "ACSINS": 1.1,
+      "BVPELISA": 3.81,
+      "CICRT": 8.9,
+      "CSIBLI": -0.02,
+      "ELISA": 1.21,
+      "HEK": 174.1,
+      "HICRT": 12.2,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 600.0,
+      "SMACRT": 14.8,
+      "Tm": 67.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 69,
+    "record_sha256": "82290bbc135b22107626774b027957ac1ff0258ac92427c37c7504e5b1352706",
+    "fold": 2,
+    "cluster": "12022e94b9cd1ae0337a2356f4d660b703486a2f6048226a39d202d9ac54b0b5",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 5.33,
+      "CICRT": 12.3,
+      "CSIBLI": 0.1,
+      "ELISA": 1.55,
+      "HEK": 150.2,
+      "HICRT": 10.1,
+      "PSR": 0.7,
+      "SAS": 0.09,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.8,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 4,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 70,
+    "record_sha256": "8232a95d4d4ebc14ea1170fe85836bfb1b53d41a55331c1839a3f7ca43e8afb4",
+    "fold": 4,
+    "cluster": "8232a95d4d4ebc14ea1170fe85836bfb1b53d41a55331c1839a3f7ca43e8afb4",
+    "assays": {
+      "ACSINS": -0.4,
+      "BVPELISA": 1.9,
+      "CICRT": 9.0,
+      "CSIBLI": -0.01,
+      "ELISA": 1.21,
+      "HEK": 107.6,
+      "HICRT": 9.8,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.9,
+      "Tm": 69.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 71,
+    "record_sha256": "82ec320e18f91de24277f688e257d4a96425eb67e65e33d8816eb16389c98fd3",
+    "fold": 1,
+    "cluster": "7ba7c7c4c2bf4316b95063a0105fb5dc6b830bd8a0057a43391a683fb8c946cd",
+    "assays": {
+      "ACSINS": 7.9,
+      "BVPELISA": 3.14,
+      "CICRT": 10.1,
+      "CSIBLI": 0.02,
+      "ELISA": 1.61,
+      "HEK": 41.4,
+      "HICRT": 12.1,
+      "PSR": 0.0,
+      "SAS": 0.09,
+      "SGACSINS": 300.0,
+      "SMACRT": 18.1,
+      "Tm": 65.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 72,
+    "record_sha256": "840ae8102f3167fe75df176be0f536306b56f560f58bb612b0ef33d6699b935b",
+    "fold": 5,
+    "cluster": "840ae8102f3167fe75df176be0f536306b56f560f58bb612b0ef33d6699b935b",
+    "assays": {
+      "ACSINS": 2.2,
+      "BVPELISA": 2.95,
+      "CICRT": 8.8,
+      "CSIBLI": -0.01,
+      "ELISA": 1.35,
+      "HEK": 277.2,
+      "HICRT": 8.7,
+      "PSR": 0.0,
+      "SAS": 0.01,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.6,
+      "Tm": 63.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 73,
+    "record_sha256": "855086bb9965ee668588361b96db1d0cb674fe87bb1a3593f549a8dc4349b429",
+    "fold": 3,
+    "cluster": "855086bb9965ee668588361b96db1d0cb674fe87bb1a3593f549a8dc4349b429",
+    "assays": {
+      "ACSINS": 0.2,
+      "BVPELISA": 1.65,
+      "CICRT": 9.3,
+      "CSIBLI": -0.01,
+      "ELISA": 1.14,
+      "HEK": 186.7,
+      "HICRT": 11.5,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 500.0,
+      "SMACRT": 10.8,
+      "Tm": 81.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 74,
+    "record_sha256": "8672765c55e5d0a115cfce0a81c914dc6a1df76ab32e43425321944d9f656d1a",
+    "fold": 1,
+    "cluster": "8672765c55e5d0a115cfce0a81c914dc6a1df76ab32e43425321944d9f656d1a",
+    "assays": {
+      "ACSINS": -0.9,
+      "BVPELISA": 1.23,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.13,
+      "HEK": 249.0,
+      "HICRT": 9.4,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.9,
+      "Tm": 75.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 75,
+    "record_sha256": "894faa02c8b920eb5271ef7be55183078c00f8c4ad7161488065b44b9a81b5f6",
+    "fold": 4,
+    "cluster": "894faa02c8b920eb5271ef7be55183078c00f8c4ad7161488065b44b9a81b5f6",
+    "assays": {
+      "ACSINS": 2.5,
+      "BVPELISA": 5.36,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.23,
+      "HEK": 133.6,
+      "HICRT": 9.7,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 86.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 76,
+    "record_sha256": "8951c28778e8cb38eb570eb4c8af69ee88cb371a33d93f6b10e1b9b262703a80",
+    "fold": 2,
+    "cluster": "8951c28778e8cb38eb570eb4c8af69ee88cb371a33d93f6b10e1b9b262703a80",
+    "assays": {
+      "ACSINS": 1.2,
+      "BVPELISA": 1.18,
+      "CICRT": 9.2,
+      "CSIBLI": -0.02,
+      "ELISA": 1.12,
+      "HEK": 249.8,
+      "HICRT": 9.7,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.5,
+      "Tm": 68.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 77,
+    "record_sha256": "8a8504ec46d95fee8ada29a6573fe1dda8135d599ce26fde6e9c16baf01f0954",
+    "fold": 3,
+    "cluster": "8a8504ec46d95fee8ada29a6573fe1dda8135d599ce26fde6e9c16baf01f0954",
+    "assays": {
+      "ACSINS": 1.5,
+      "BVPELISA": 3.24,
+      "CICRT": 9.0,
+      "CSIBLI": -0.02,
+      "ELISA": 1.17,
+      "HEK": 239.8,
+      "HICRT": 12.9,
+      "PSR": 0.13,
+      "SAS": 0.09,
+      "SGACSINS": 600.0,
+      "SMACRT": 10.9,
+      "Tm": 68.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 78,
+    "record_sha256": "8c277a37e6adcf2815b7fb52fd8e751d8fea846dbf7bfbc98a13c7fb9f033966",
+    "fold": 4,
+    "cluster": "8c277a37e6adcf2815b7fb52fd8e751d8fea846dbf7bfbc98a13c7fb9f033966",
+    "assays": {
+      "ACSINS": -1.0,
+      "BVPELISA": 1.47,
+      "CICRT": 8.4,
+      "CSIBLI": -0.03,
+      "ELISA": 1.01,
+      "HEK": 227.7,
+      "HICRT": 9.2,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 76.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 79,
+    "record_sha256": "8c3c410b8cfa40327b103e31004be3694fa8a30f1de498ea10c33320551fda61",
+    "fold": 5,
+    "cluster": "8c3c410b8cfa40327b103e31004be3694fa8a30f1de498ea10c33320551fda61",
+    "assays": {
+      "ACSINS": 3.6,
+      "BVPELISA": 1.69,
+      "CICRT": 9.4,
+      "CSIBLI": -0.02,
+      "ELISA": 1.03,
+      "HEK": 76.4,
+      "HICRT": 9.8,
+      "PSR": 0.3,
+      "SAS": 0.01,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.0,
+      "Tm": 69.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 80,
+    "record_sha256": "8d87a7bd9014eba4f7b8ebd5ed9d97c5c12fd493d483b97132242978a6fd5fa9",
+    "fold": 1,
+    "cluster": "8d87a7bd9014eba4f7b8ebd5ed9d97c5c12fd493d483b97132242978a6fd5fa9",
+    "assays": {
+      "ACSINS": 4.0,
+      "BVPELISA": 5.4,
+      "CICRT": 9.3,
+      "CSIBLI": 0.01,
+      "ELISA": 3.18,
+      "HEK": 169.8,
+      "HICRT": 9.7,
+      "PSR": 0.25,
+      "SAS": 0.03,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.1,
+      "Tm": 83.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 81,
+    "record_sha256": "8f6d0f243ae17a3e9b6f3a9529852f958e8d6684da2ca0077f1bfe2793471394",
+    "fold": 2,
+    "cluster": "8f6d0f243ae17a3e9b6f3a9529852f958e8d6684da2ca0077f1bfe2793471394",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 2.24,
+      "CICRT": 8.6,
+      "CSIBLI": -0.03,
+      "ELISA": 4.21,
+      "HEK": 268.1,
+      "HICRT": 10.5,
+      "PSR": 0.25,
+      "SAS": 0.0,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.7,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 82,
+    "record_sha256": "8fdb79c1f49487cec1a36304cd5dcb3ad18ab654c98d37ad8c9af2e61cfe1326",
+    "fold": 3,
+    "cluster": "8fdb79c1f49487cec1a36304cd5dcb3ad18ab654c98d37ad8c9af2e61cfe1326",
+    "assays": {
+      "ACSINS": 0.3,
+      "BVPELISA": 1.46,
+      "CICRT": 9.1,
+      "CSIBLI": -0.04,
+      "ELISA": 0.96,
+      "HEK": 61.6,
+      "HICRT": 12.4,
+      "PSR": 0.0,
+      "SAS": 0.0,
+      "SGACSINS": 500.0,
+      "SMACRT": 15.7,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 83,
+    "record_sha256": "900b4b4a1447bf69bba03098ea1ef34760eca202fc3069260c606b1e8987e061",
+    "fold": 4,
+    "cluster": "900b4b4a1447bf69bba03098ea1ef34760eca202fc3069260c606b1e8987e061",
+    "assays": {
+      "ACSINS": 0.0,
+      "BVPELISA": 1.19,
+      "CICRT": 8.9,
+      "CSIBLI": -0.02,
+      "ELISA": 1.12,
+      "HEK": 147.9,
+      "HICRT": 9.9,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.9,
+      "Tm": 80.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 84,
+    "record_sha256": "913234cd25e44ee37686168b0160af0e64021c991f2a14dc047fa1d81c784f4c",
+    "fold": 5,
+    "cluster": "913234cd25e44ee37686168b0160af0e64021c991f2a14dc047fa1d81c784f4c",
+    "assays": {
+      "ACSINS": 2.1,
+      "BVPELISA": 2.5,
+      "CICRT": 9.0,
+      "CSIBLI": -0.02,
+      "ELISA": 2.6,
+      "HEK": 158.6,
+      "HICRT": 9.7,
+      "PSR": 0.06,
+      "SAS": 0.01,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 67.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 85,
+    "record_sha256": "920cbb07a703eb7f0f18e5e4f2f8cd6d15201897093f156ca4f3fd59d731bc27",
+    "fold": 1,
+    "cluster": "920cbb07a703eb7f0f18e5e4f2f8cd6d15201897093f156ca4f3fd59d731bc27",
+    "assays": {
+      "ACSINS": 6.4,
+      "BVPELISA": 2.78,
+      "CICRT": 8.9,
+      "CSIBLI": 0.0,
+      "ELISA": 1.13,
+      "HEK": 149.3,
+      "HICRT": 10.0,
+      "PSR": 0.1,
+      "SAS": 0.05,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.7,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 86,
+    "record_sha256": "935b5189828025aba91cfcbeb2bf945772163c675ff349efee4c3c2cea0f1310",
+    "fold": 2,
+    "cluster": "935b5189828025aba91cfcbeb2bf945772163c675ff349efee4c3c2cea0f1310",
+    "assays": {
+      "ACSINS": 20.0,
+      "BVPELISA": 10.4,
+      "CICRT": 9.6,
+      "CSIBLI": 0.11,
+      "ELISA": 8.8,
+      "HEK": 97.3,
+      "HICRT": 10.9,
+      "PSR": 0.81,
+      "SAS": 0.16,
+      "SGACSINS": 500.0,
+      "SMACRT": 9.1,
+      "Tm": 83.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 87,
+    "record_sha256": "95efe75b8ea98c7ba06b2575584a0c7bed166ffce1f59060115cc87d560194c8",
+    "fold": 3,
+    "cluster": "95efe75b8ea98c7ba06b2575584a0c7bed166ffce1f59060115cc87d560194c8",
+    "assays": {
+      "ACSINS": -0.6,
+      "BVPELISA": 1.62,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.16,
+      "HEK": 82.0,
+      "HICRT": 8.8,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.6,
+      "Tm": 62.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 88,
+    "record_sha256": "9672e9f73ef1962cbe40f1daa6d2c821d8972e674f7b7919e9af91645f66e304",
+    "fold": 4,
+    "cluster": "9672e9f73ef1962cbe40f1daa6d2c821d8972e674f7b7919e9af91645f66e304",
+    "assays": {
+      "ACSINS": 15.0,
+      "BVPELISA": 6.2,
+      "CICRT": 10.8,
+      "CSIBLI": 0.06,
+      "ELISA": 1.29,
+      "HEK": 164.1,
+      "HICRT": 13.4,
+      "PSR": 0.07,
+      "SAS": 0.06,
+      "SGACSINS": 300.0,
+      "SMACRT": 19.3,
+      "Tm": 73.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 89,
+    "record_sha256": "98543bce8e20ad219ddcfa61030e50280eb0d8343944fd8076155816080f618a",
+    "fold": 5,
+    "cluster": "98543bce8e20ad219ddcfa61030e50280eb0d8343944fd8076155816080f618a",
+    "assays": {
+      "ACSINS": -0.4,
+      "BVPELISA": 8.88,
+      "CICRT": 8.6,
+      "CSIBLI": -0.02,
+      "ELISA": 2.76,
+      "HEK": 243.3,
+      "HICRT": 11.2,
+      "PSR": 0.21,
+      "SAS": 0.07,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.3,
+      "Tm": 69.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 90,
+    "record_sha256": "98a8f5b52a284e7f009b035e2c4d705feafd4e61477f0ae98f8f3aa5fea43303",
+    "fold": 1,
+    "cluster": "98a8f5b52a284e7f009b035e2c4d705feafd4e61477f0ae98f8f3aa5fea43303",
+    "assays": {
+      "ACSINS": 10.8,
+      "BVPELISA": 19.27,
+      "CICRT": 9.8,
+      "CSIBLI": -0.01,
+      "ELISA": 8.69,
+      "HEK": 163.5,
+      "HICRT": 10.2,
+      "PSR": 0.15,
+      "SAS": 0.03,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.0,
+      "Tm": 76.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 91,
+    "record_sha256": "98aab70d3676833d38b54344d9fa3758b8e06082b227872024aae56b733b3ac4",
+    "fold": 2,
+    "cluster": "98aab70d3676833d38b54344d9fa3758b8e06082b227872024aae56b733b3ac4",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 8.25,
+      "CICRT": 9.8,
+      "CSIBLI": 0.14,
+      "ELISA": 5.22,
+      "HEK": 117.1,
+      "HICRT": 9.5,
+      "PSR": 0.27,
+      "SAS": 0.05,
+      "SGACSINS": 0.0,
+      "SMACRT": 9.0,
+      "Tm": 80.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 92,
+    "record_sha256": "9c09d80d2cfe825f0d963348dc6057f3fd88efc8151d489e6efef146b0c8702e",
+    "fold": 3,
+    "cluster": "9c09d80d2cfe825f0d963348dc6057f3fd88efc8151d489e6efef146b0c8702e",
+    "assays": {
+      "ACSINS": -0.8,
+      "BVPELISA": 2.9,
+      "CICRT": 8.4,
+      "CSIBLI": -0.03,
+      "ELISA": 1.28,
+      "HEK": 200.5,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 72.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 93,
+    "record_sha256": "9d367b59db565c70ac692b2fb62e5e9213d281ec8a8bf847e05889a855f7d7bc",
+    "fold": 4,
+    "cluster": "9d367b59db565c70ac692b2fb62e5e9213d281ec8a8bf847e05889a855f7d7bc",
+    "assays": {
+      "ACSINS": 4.4,
+      "BVPELISA": 1.4,
+      "CICRT": 8.7,
+      "CSIBLI": -0.02,
+      "ELISA": 1.13,
+      "HEK": 152.1,
+      "HICRT": 9.1,
+      "PSR": 0.0,
+      "SAS": 0.09,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.7,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 94,
+    "record_sha256": "9d93a2351148ece2a0d76524b0cb8e2af5721b95c4a0b9022cde589da5c501fb",
+    "fold": 5,
+    "cluster": "9d93a2351148ece2a0d76524b0cb8e2af5721b95c4a0b9022cde589da5c501fb",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 18.88,
+      "CICRT": 10.6,
+      "CSIBLI": 0.5,
+      "ELISA": 13.5,
+      "HEK": 95.8,
+      "HICRT": 10.2,
+      "PSR": 0.76,
+      "SAS": 0.07,
+      "SGACSINS": 0.0,
+      "SMACRT": 9.1,
+      "Tm": 67.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 95,
+    "record_sha256": "9fd370d98bec0055bf32d7a8c24287ab243c6253fc5f90a27da088060351732f",
+    "fold": 1,
+    "cluster": "9fd370d98bec0055bf32d7a8c24287ab243c6253fc5f90a27da088060351732f",
+    "assays": {
+      "ACSINS": -0.8,
+      "BVPELISA": 1.39,
+      "CICRT": 8.5,
+      "CSIBLI": -0.04,
+      "ELISA": 1.09,
+      "HEK": 30.7,
+      "HICRT": 9.1,
+      "PSR": 0.0,
+      "SAS": 0.03,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.7,
+      "Tm": 63.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 96,
+    "record_sha256": "a1f6127d9dcb317a5cce390648554154e7afd719d555299e29febbbbeec100d1",
+    "fold": 2,
+    "cluster": "a1f6127d9dcb317a5cce390648554154e7afd719d555299e29febbbbeec100d1",
+    "assays": {
+      "ACSINS": 6.0,
+      "BVPELISA": 1.42,
+      "CICRT": 9.6,
+      "CSIBLI": -0.01,
+      "ELISA": 1.23,
+      "HEK": 146.7,
+      "HICRT": 9.5,
+      "PSR": 0.35,
+      "SAS": 0.02,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.1,
+      "Tm": 76.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 97,
+    "record_sha256": "a2f1d7e1bfb984d8993a0077d58ec08f626c544748644262a881552822600f58",
+    "fold": 3,
+    "cluster": "a2f1d7e1bfb984d8993a0077d58ec08f626c544748644262a881552822600f58",
+    "assays": {
+      "ACSINS": 27.7,
+      "BVPELISA": 4.45,
+      "CICRT": 9.0,
+      "CSIBLI": 0.45,
+      "ELISA": 2.03,
+      "HEK": 97.1,
+      "HICRT": 10.0,
+      "PSR": 0.77,
+      "SAS": 0.06,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.6,
+      "Tm": 67.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 98,
+    "record_sha256": "a41ec690998629cfea319cec026fb06b18b8933d486668bd02b1680f41017d9d",
+    "fold": 4,
+    "cluster": "a41ec690998629cfea319cec026fb06b18b8933d486668bd02b1680f41017d9d",
+    "assays": {
+      "ACSINS": 5.5,
+      "BVPELISA": 1.7,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.17,
+      "HEK": 179.0,
+      "HICRT": 10.0,
+      "PSR": 0.13,
+      "SAS": 0.0,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.7,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 99,
+    "record_sha256": "a5fb50f7baf0444679c1ba81cb30e0888efc069a444b44837405a254bf6ab402",
+    "fold": 5,
+    "cluster": "669169455dee694b8accf02e59b3c99987bdde89778c9b79dcfaa62043cb8aaa",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 1.97,
+      "CICRT": 11.2,
+      "CSIBLI": 0.0,
+      "ELISA": 1.21,
+      "HEK": 229.6,
+      "HICRT": 11.6,
+      "PSR": 0.15,
+      "SAS": 0.02,
+      "SGACSINS": 0.0,
+      "SMACRT": 19.3,
+      "Tm": 75.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": true,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 100,
+    "record_sha256": "a86783a2bbaf4bf8066fb3956f72899c88d5b932aa13ba29b33b96b1417a8a94",
+    "fold": 5,
+    "cluster": "a86783a2bbaf4bf8066fb3956f72899c88d5b932aa13ba29b33b96b1417a8a94",
+    "assays": {
+      "ACSINS": 3.0,
+      "BVPELISA": 2.34,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.47,
+      "HEK": 78.2,
+      "HICRT": 9.2,
+      "PSR": 0.13,
+      "SAS": 0.03,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.6,
+      "Tm": 65.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 101,
+    "record_sha256": "a96be157eb6bd29182be782b8d3d7d7b397aa1435d998aa48d9fd18f2e5b7e57",
+    "fold": 1,
+    "cluster": "a96be157eb6bd29182be782b8d3d7d7b397aa1435d998aa48d9fd18f2e5b7e57",
+    "assays": {
+      "ACSINS": 1.0,
+      "BVPELISA": 1.7,
+      "CICRT": 9.1,
+      "CSIBLI": -0.01,
+      "ELISA": 1.08,
+      "HEK": 171.3,
+      "HICRT": 12.3,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 500.0,
+      "SMACRT": 13.9,
+      "Tm": 72.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 102,
+    "record_sha256": "aca28fe1657142bbea7bf8d0c18ac459a48238289b991f9ef014df78079e1c3f",
+    "fold": 2,
+    "cluster": "aca28fe1657142bbea7bf8d0c18ac459a48238289b991f9ef014df78079e1c3f",
+    "assays": {
+      "ACSINS": 11.5,
+      "BVPELISA": 12.85,
+      "CICRT": 8.9,
+      "CSIBLI": 0.46,
+      "ELISA": 13.18,
+      "HEK": 120.0,
+      "HICRT": 9.2,
+      "PSR": 0.21,
+      "SAS": 0.13,
+      "SGACSINS": 600.0,
+      "SMACRT": 8.6,
+      "Tm": 70.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 103,
+    "record_sha256": "b245f4608103aaa0fdbef7beb2b031bde345e2377b39ef8a9dedc0a8731424a1",
+    "fold": 3,
+    "cluster": "b245f4608103aaa0fdbef7beb2b031bde345e2377b39ef8a9dedc0a8731424a1",
+    "assays": {
+      "ACSINS": 2.5,
+      "BVPELISA": 2.15,
+      "CICRT": 11.3,
+      "CSIBLI": -0.02,
+      "ELISA": 1.15,
+      "HEK": 141.5,
+      "HICRT": 11.8,
+      "PSR": 0.26,
+      "SAS": 0.07,
+      "SGACSINS": 600.0,
+      "SMACRT": 13.7,
+      "Tm": 69.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 104,
+    "record_sha256": "b4cea1d20faf49a09de504e5f09d5e7cf1286cb9f7f30971bc0711bc32f950b4",
+    "fold": 4,
+    "cluster": "b4cea1d20faf49a09de504e5f09d5e7cf1286cb9f7f30971bc0711bc32f950b4",
+    "assays": {
+      "ACSINS": -0.8,
+      "BVPELISA": 2.16,
+      "CICRT": 8.5,
+      "CSIBLI": -0.01,
+      "ELISA": 1.21,
+      "HEK": 150.5,
+      "HICRT": 10.3,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.7,
+      "Tm": 68.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 105,
+    "record_sha256": "b66236520a105abc7053c8ef595383016fe1c19893de0ccb4d3cd8b2b89e32e6",
+    "fold": 5,
+    "cluster": "b66236520a105abc7053c8ef595383016fe1c19893de0ccb4d3cd8b2b89e32e6",
+    "assays": {
+      "ACSINS": 0.0,
+      "BVPELISA": 1.25,
+      "CICRT": 8.6,
+      "CSIBLI": -0.02,
+      "ELISA": 1.05,
+      "HEK": 90.7,
+      "HICRT": 9.4,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 66.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 106,
+    "record_sha256": "b7baa28b0bdbeafc9f2d89e4912900ef887a9d0d062caf0cf5c5910d48a2536d",
+    "fold": 1,
+    "cluster": "b7baa28b0bdbeafc9f2d89e4912900ef887a9d0d062caf0cf5c5910d48a2536d",
+    "assays": {
+      "ACSINS": 0.6,
+      "BVPELISA": 2.49,
+      "CICRT": 8.8,
+      "CSIBLI": -0.02,
+      "ELISA": 1.27,
+      "HEK": 130.6,
+      "HICRT": 9.2,
+      "PSR": 0.01,
+      "SAS": 0.07,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 79.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 107,
+    "record_sha256": "b9d69b2c332eb6454c5fd03a851b7f9c5b16d2e6b63f280ce92b56d694b5ec57",
+    "fold": 2,
+    "cluster": "b9d69b2c332eb6454c5fd03a851b7f9c5b16d2e6b63f280ce92b56d694b5ec57",
+    "assays": {
+      "ACSINS": -0.2,
+      "BVPELISA": 1.26,
+      "CICRT": 8.5,
+      "CSIBLI": -0.03,
+      "ELISA": 0.98,
+      "HEK": 213.2,
+      "HICRT": 10.3,
+      "PSR": 0.0,
+      "SAS": 0.0,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.3,
+      "Tm": 83.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 108,
+    "record_sha256": "ba35bede79cbac2d4307cf8cdecf55d79ec7a5ac2db3c2a6c00412d7e27f31ef",
+    "fold": 1,
+    "cluster": "52f95bd80d8f1b90a0e55b9cb671b612009f5498ef645284be863953e9094d50",
+    "assays": {
+      "ACSINS": 0.4,
+      "BVPELISA": 1.58,
+      "CICRT": 9.0,
+      "CSIBLI": -0.02,
+      "ELISA": 1.15,
+      "HEK": 221.8,
+      "HICRT": 10.9,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 600.0,
+      "SMACRT": 12.3,
+      "Tm": 80.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 109,
+    "record_sha256": "bab0d6f51aa7507e3fe8d53971fb1d0d9c1cf1153ee39cf8145e434efbb2590d",
+    "fold": 3,
+    "cluster": "bab0d6f51aa7507e3fe8d53971fb1d0d9c1cf1153ee39cf8145e434efbb2590d",
+    "assays": {
+      "ACSINS": 2.2,
+      "BVPELISA": 1.75,
+      "CICRT": 9.3,
+      "CSIBLI": -0.01,
+      "ELISA": 1.75,
+      "HEK": 260.7,
+      "HICRT": 10.4,
+      "PSR": 0.2,
+      "SAS": 0.03,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.1,
+      "Tm": 65.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 110,
+    "record_sha256": "bb121f6fdc350e3c9ddc3f36af889655e14c535ae97640900260c0af35138695",
+    "fold": 4,
+    "cluster": "bb121f6fdc350e3c9ddc3f36af889655e14c535ae97640900260c0af35138695",
+    "assays": {
+      "ACSINS": -1.1,
+      "BVPELISA": 1.18,
+      "CICRT": 8.4,
+      "CSIBLI": -0.03,
+      "ELISA": 1.06,
+      "HEK": 179.6,
+      "HICRT": 9.5,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 78.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 111,
+    "record_sha256": "bd4441c86e4ebb3038e54babbbba65a23eb20f0dc1f48bb54d7dfe9d87cc8f20",
+    "fold": 5,
+    "cluster": "bd4441c86e4ebb3038e54babbbba65a23eb20f0dc1f48bb54d7dfe9d87cc8f20",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 19.6,
+      "CICRT": 10.1,
+      "CSIBLI": 0.02,
+      "ELISA": 14.46,
+      "HEK": 184.7,
+      "HICRT": 8.7,
+      "PSR": 0.66,
+      "SAS": 0.03,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.6,
+      "Tm": 74.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 112,
+    "record_sha256": "bf35f27d38b215b7e9069b66b0230cfa6d9855da1d37a49b50f59e1a4916993d",
+    "fold": 1,
+    "cluster": "bf35f27d38b215b7e9069b66b0230cfa6d9855da1d37a49b50f59e1a4916993d",
+    "assays": {
+      "ACSINS": 0.8,
+      "BVPELISA": 1.52,
+      "CICRT": 8.8,
+      "CSIBLI": -0.01,
+      "ELISA": 1.06,
+      "HEK": 251.7,
+      "HICRT": 9.7,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 79.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 113,
+    "record_sha256": "c2e8a8115f7be690a6b6428e6a6334b82d24829aebd635581c2276563889662f",
+    "fold": 2,
+    "cluster": "c2e8a8115f7be690a6b6428e6a6334b82d24829aebd635581c2276563889662f",
+    "assays": {
+      "ACSINS": 1.5,
+      "BVPELISA": 1.46,
+      "CICRT": 8.6,
+      "CSIBLI": -0.01,
+      "ELISA": 1.1,
+      "HEK": 116.4,
+      "HICRT": 9.6,
+      "PSR": 0.13,
+      "SAS": 0.03,
+      "SGACSINS": 700.0,
+      "SMACRT": 8.8,
+      "Tm": 80.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 114,
+    "record_sha256": "c4672db7fafea8fb2373e8beee894bcc26af3df680864b12eac3026ebb5506a6",
+    "fold": 1,
+    "cluster": "52f95bd80d8f1b90a0e55b9cb671b612009f5498ef645284be863953e9094d50",
+    "assays": {
+      "ACSINS": 2.2,
+      "BVPELISA": 4.83,
+      "CICRT": 9.2,
+      "CSIBLI": -0.01,
+      "ELISA": 1.4,
+      "HEK": 48.9,
+      "HICRT": 12.4,
+      "PSR": 0.23,
+      "SAS": 0.02,
+      "SGACSINS": 700.0,
+      "SMACRT": 10.7,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 115,
+    "record_sha256": "c58f0a8beb3220cf6dc67d9e5f02d454a43068b35d0c0a7f19f241716123831b",
+    "fold": 5,
+    "cluster": "c58f0a8beb3220cf6dc67d9e5f02d454a43068b35d0c0a7f19f241716123831b",
+    "assays": {
+      "ACSINS": 2.3,
+      "BVPELISA": 3.94,
+      "CICRT": 9.0,
+      "CSIBLI": 0.01,
+      "ELISA": 1.41,
+      "HEK": 113.5,
+      "HICRT": 8.9,
+      "PSR": 0.18,
+      "SAS": 0.04,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 74.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 116,
+    "record_sha256": "c677caa596170fc62c0364f665ba1e18986c9f4e59bfb53fccdfc9c91616192f",
+    "fold": 3,
+    "cluster": "c677caa596170fc62c0364f665ba1e18986c9f4e59bfb53fccdfc9c91616192f",
+    "assays": {
+      "ACSINS": 2.0,
+      "BVPELISA": 1.34,
+      "CICRT": 8.8,
+      "CSIBLI": -0.02,
+      "ELISA": 1.06,
+      "HEK": 159.5,
+      "HICRT": 9.7,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.8,
+      "Tm": 78.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 117,
+    "record_sha256": "c7aa54148249900820360f685d493ca886748510e96401be5a69efc4381cb712",
+    "fold": 1,
+    "cluster": "52f95bd80d8f1b90a0e55b9cb671b612009f5498ef645284be863953e9094d50",
+    "assays": {
+      "ACSINS": 2.1,
+      "BVPELISA": 2.37,
+      "CICRT": 10.4,
+      "CSIBLI": 0.0,
+      "ELISA": 1.13,
+      "HEK": 173.1,
+      "HICRT": 12.6,
+      "PSR": 0.16,
+      "SAS": 1.27,
+      "SGACSINS": 500.0,
+      "SMACRT": 17.7,
+      "Tm": 79.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": true,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": true,
+      "HICRT": true
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 118,
+    "record_sha256": "ca1ccb147a55160c3194b173310fda49558d9f89efb471a889d1d4f0ea72c58a",
+    "fold": 2,
+    "cluster": "6eacaeafd39995eb05cd5066b48e944597ca6be014d025ca9422d895868923c0",
+    "assays": {
+      "ACSINS": 22.0,
+      "BVPELISA": 4.8,
+      "CICRT": 9.1,
+      "CSIBLI": 0.01,
+      "ELISA": 1.88,
+      "HEK": 242.0,
+      "HICRT": 9.0,
+      "PSR": 0.42,
+      "SAS": 0.06,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.7,
+      "Tm": 71.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 119,
+    "record_sha256": "cc0d605dba4b1a7b54be9efa60727c2570114806968aa07a1eb2ea1f7375b106",
+    "fold": 4,
+    "cluster": "cc0d605dba4b1a7b54be9efa60727c2570114806968aa07a1eb2ea1f7375b106",
+    "assays": {
+      "ACSINS": 0.3,
+      "BVPELISA": 2.58,
+      "CICRT": 9.4,
+      "CSIBLI": -0.02,
+      "ELISA": 1.32,
+      "HEK": 141.9,
+      "HICRT": 10.6,
+      "PSR": 0.48,
+      "SAS": 0.29,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.0,
+      "Tm": 62.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 120,
+    "record_sha256": "d0ebf26f7b7745980fc11d4279cc92090c03e16a978f3253659a522264c1cd1d",
+    "fold": 5,
+    "cluster": "d0ebf26f7b7745980fc11d4279cc92090c03e16a978f3253659a522264c1cd1d",
+    "assays": {
+      "ACSINS": 2.0,
+      "BVPELISA": 3.68,
+      "CICRT": 9.1,
+      "CSIBLI": -0.01,
+      "ELISA": 1.26,
+      "HEK": 121.6,
+      "HICRT": 10.8,
+      "PSR": 0.0,
+      "SAS": 0.06,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.9,
+      "Tm": 64.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 121,
+    "record_sha256": "d132de83ba4cc91546d96b9ce2c44e0892e7bc99ebf621c07b819a20df671942",
+    "fold": 1,
+    "cluster": "d132de83ba4cc91546d96b9ce2c44e0892e7bc99ebf621c07b819a20df671942",
+    "assays": {
+      "ACSINS": -0.9,
+      "BVPELISA": 1.03,
+      "CICRT": 8.6,
+      "CSIBLI": -0.03,
+      "ELISA": 1.06,
+      "HEK": 224.3,
+      "HICRT": 9.8,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.8,
+      "Tm": 72.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 122,
+    "record_sha256": "d2dbcab6feb12dd11fb92502bb179bc78218838c62cd4608afa500e81afd9bea",
+    "fold": 2,
+    "cluster": "d2dbcab6feb12dd11fb92502bb179bc78218838c62cd4608afa500e81afd9bea",
+    "assays": {
+      "ACSINS": 11.6,
+      "BVPELISA": 6.92,
+      "CICRT": 9.3,
+      "CSIBLI": 0.0,
+      "ELISA": 1.85,
+      "HEK": 142.0,
+      "HICRT": 9.3,
+      "PSR": 0.19,
+      "SAS": 0.07,
+      "SGACSINS": 900.0,
+      "SMACRT": 9.3,
+      "Tm": 68.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 123,
+    "record_sha256": "d427210896ba0903b8a3bd1a7d5438ffff11aec3b803b926bcee851921fa888f",
+    "fold": 3,
+    "cluster": "d427210896ba0903b8a3bd1a7d5438ffff11aec3b803b926bcee851921fa888f",
+    "assays": {
+      "ACSINS": -0.8,
+      "BVPELISA": 1.46,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.16,
+      "HEK": 144.7,
+      "HICRT": 8.8,
+      "PSR": 0.0,
+      "SAS": 0.06,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.7,
+      "Tm": 74.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 124,
+    "record_sha256": "dca67dafec284924d7d97c4a0f0903c520bc802ce715b9b230f1b4ab84c53951",
+    "fold": 5,
+    "cluster": "c58f0a8beb3220cf6dc67d9e5f02d454a43068b35d0c0a7f19f241716123831b",
+    "assays": {
+      "ACSINS": 11.2,
+      "BVPELISA": 3.84,
+      "CICRT": 9.4,
+      "CSIBLI": 0.02,
+      "ELISA": 1.67,
+      "HEK": 150.9,
+      "HICRT": 8.8,
+      "PSR": 0.31,
+      "SAS": 0.06,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 1,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 125,
+    "record_sha256": "e20037c30e0ba5a46837f19e4080da31e078c0d392c971e9b4722d8d13d31218",
+    "fold": 4,
+    "cluster": "e20037c30e0ba5a46837f19e4080da31e078c0d392c971e9b4722d8d13d31218",
+    "assays": {
+      "ACSINS": 13.1,
+      "BVPELISA": 4.35,
+      "CICRT": 9.4,
+      "CSIBLI": 0.04,
+      "ELISA": 2.35,
+      "HEK": 68.8,
+      "HICRT": 10.2,
+      "PSR": 0.52,
+      "SAS": 0.05,
+      "SGACSINS": 600.0,
+      "SMACRT": 9.3,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 126,
+    "record_sha256": "e3e60ba4a073ef79bfac6c97531397064f895871d113f5f67d0bd7a221d8b3a3",
+    "fold": 5,
+    "cluster": "e3e60ba4a073ef79bfac6c97531397064f895871d113f5f67d0bd7a221d8b3a3",
+    "assays": {
+      "ACSINS": 1.1,
+      "BVPELISA": 2.17,
+      "CICRT": 8.7,
+      "CSIBLI": -0.01,
+      "ELISA": 1.19,
+      "HEK": 181.8,
+      "HICRT": 9.0,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 64.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 127,
+    "record_sha256": "e66b7597df2902e73186905e1c13d50493b5176a0b044eed84f65912b3fa6809",
+    "fold": 1,
+    "cluster": "e66b7597df2902e73186905e1c13d50493b5176a0b044eed84f65912b3fa6809",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 1.93,
+      "CICRT": 8.6,
+      "CSIBLI": -0.03,
+      "ELISA": 1.18,
+      "HEK": 136.4,
+      "HICRT": 8.8,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 1000.0,
+      "SMACRT": 8.6,
+      "Tm": 71.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 128,
+    "record_sha256": "e6c32e910adbcfcc8216db7623b88f47fde11a5545aba536b21b02db20c46d2b",
+    "fold": 2,
+    "cluster": "e6c32e910adbcfcc8216db7623b88f47fde11a5545aba536b21b02db20c46d2b",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 1.37,
+      "CICRT": 9.0,
+      "CSIBLI": 0.05,
+      "ELISA": 1.04,
+      "HEK": 6.6,
+      "HICRT": 10.4,
+      "PSR": 0.0,
+      "SAS": 0.18,
+      "SGACSINS": 0.0,
+      "SMACRT": 8.9,
+      "Tm": 64.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 129,
+    "record_sha256": "eba14328c8b0f2b0859ae202a6f7f3b2e53cc8e4bae9b686c3f2731268ce0fc8",
+    "fold": 3,
+    "cluster": "eba14328c8b0f2b0859ae202a6f7f3b2e53cc8e4bae9b686c3f2731268ce0fc8",
+    "assays": {
+      "ACSINS": 2.3,
+      "BVPELISA": 1.78,
+      "CICRT": 9.5,
+      "CSIBLI": -0.03,
+      "ELISA": 1.17,
+      "HEK": 149.6,
+      "HICRT": 11.0,
+      "PSR": 0.0,
+      "SAS": 0.07,
+      "SGACSINS": 600.0,
+      "SMACRT": 10.3,
+      "Tm": 68.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 130,
+    "record_sha256": "ebfe13e594bb5eed526ede5e6f7b5abe6e76175761fb93a37aa1174f7b1594d2",
+    "fold": 4,
+    "cluster": "ebfe13e594bb5eed526ede5e6f7b5abe6e76175761fb93a37aa1174f7b1594d2",
+    "assays": {
+      "ACSINS": 13.7,
+      "BVPELISA": 8.25,
+      "CICRT": 9.1,
+      "CSIBLI": 0.14,
+      "ELISA": 2.9,
+      "HEK": 82.4,
+      "HICRT": 9.9,
+      "PSR": 0.4,
+      "SAS": 0.15,
+      "SGACSINS": 800.0,
+      "SMACRT": 8.7,
+      "Tm": 77.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 131,
+    "record_sha256": "ecd96373011cc536571d38c4626eced2e7c3e5424e010a5ba8ad1c74aed8d94e",
+    "fold": 5,
+    "cluster": "ecd96373011cc536571d38c4626eced2e7c3e5424e010a5ba8ad1c74aed8d94e",
+    "assays": {
+      "ACSINS": -0.5,
+      "BVPELISA": 3.51,
+      "CICRT": 8.5,
+      "CSIBLI": -0.02,
+      "ELISA": 1.3,
+      "HEK": 166.0,
+      "HICRT": 10.9,
+      "PSR": 0.0,
+      "SAS": 0.06,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.1,
+      "Tm": 74.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 132,
+    "record_sha256": "ed755f08fde6d07a65b1e12359c3eff24f9d17f84fbeff01e5972c172b37dcec",
+    "fold": 4,
+    "cluster": "4cfcbc0875eb4edba58c63d5dffe9c993125745cc89dbbba8403f7df4a36c0b4",
+    "assays": {
+      "ACSINS": 29.6,
+      "BVPELISA": 9.66,
+      "CICRT": 10.8,
+      "CSIBLI": 0.08,
+      "ELISA": 2.17,
+      "HEK": 109.8,
+      "HICRT": 11.3,
+      "PSR": 0.36,
+      "SAS": 0.04,
+      "SGACSINS": 0.0,
+      "SMACRT": 10.8,
+      "Tm": 68.0
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": true,
+      "CICRT": true,
+      "CSIBLI": true,
+      "ELISA": true,
+      "PSR": true,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": true,
+      "g4": false
+    },
+    "group_count": 3,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 133,
+    "record_sha256": "f04e89916715f9cd14c11dc768d971afba1dc6c4697c545039800f9a3fd13c73",
+    "fold": 4,
+    "cluster": "894faa02c8b920eb5271ef7be55183078c00f8c4ad7161488065b44b9a81b5f6",
+    "assays": {
+      "ACSINS": -0.9,
+      "BVPELISA": 2.88,
+      "CICRT": 8.5,
+      "CSIBLI": -0.03,
+      "ELISA": 1.12,
+      "HEK": 243.1,
+      "HICRT": 9.3,
+      "PSR": 0.0,
+      "SAS": 0.04,
+      "SGACSINS": 900.0,
+      "SMACRT": 8.7,
+      "Tm": 79.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 134,
+    "record_sha256": "f2f432e331552f6f1833ee117be9068c0c864b527c475c5ece6d807ac3e88f73",
+    "fold": 3,
+    "cluster": "855086bb9965ee668588361b96db1d0cb674fe87bb1a3593f549a8dc4349b429",
+    "assays": {
+      "ACSINS": 0.9,
+      "BVPELISA": 1.25,
+      "CICRT": 8.9,
+      "CSIBLI": -0.02,
+      "ELISA": 1.05,
+      "HEK": 230.0,
+      "HICRT": 10.9,
+      "PSR": 0.0,
+      "SAS": 0.05,
+      "SGACSINS": 700.0,
+      "SMACRT": 9.4,
+      "Tm": 75.5
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 0,
+    "group_count_ge2": false
+  },
+  {
+    "record_index": 135,
+    "record_sha256": "f36b5eb9ce8a4f998582a38d957599a22f158e4c5aed6b4671b42e135f67c732",
+    "fold": 1,
+    "cluster": "f36b5eb9ce8a4f998582a38d957599a22f158e4c5aed6b4671b42e135f67c732",
+    "assays": {
+      "ACSINS": 0.8,
+      "BVPELISA": 12.23,
+      "CICRT": 8.6,
+      "CSIBLI": -0.03,
+      "ELISA": 3.61,
+      "HEK": 10.5,
+      "HICRT": 10.5,
+      "PSR": 0.0,
+      "SAS": 0.13,
+      "SGACSINS": 800.0,
+      "SMACRT": 9.3,
+      "Tm": 60.0
+    },
+    "assay_flags": {
+      "ACSINS": false,
+      "BVPELISA": true,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": true,
+      "PSR": false,
+      "SAS": true,
+      "SGACSINS": false,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": false,
+      "g2": false,
+      "g3": true,
+      "g4": true
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  },
+  {
+    "record_index": 136,
+    "record_sha256": "f4fe6057ae1b071c1666887c9dfd5b039c44301781fcc6fcc2d246c7fbc33fad",
+    "fold": 2,
+    "cluster": "f4fe6057ae1b071c1666887c9dfd5b039c44301781fcc6fcc2d246c7fbc33fad",
+    "assays": {
+      "ACSINS": 17.9,
+      "BVPELISA": 1.67,
+      "CICRT": 9.5,
+      "CSIBLI": 0.01,
+      "ELISA": 1.13,
+      "HEK": 137.8,
+      "HICRT": 9.9,
+      "PSR": 0.0,
+      "SAS": 0.02,
+      "SGACSINS": 300.0,
+      "SMACRT": 8.8,
+      "Tm": 70.5
+    },
+    "assay_flags": {
+      "ACSINS": true,
+      "BVPELISA": false,
+      "CICRT": false,
+      "CSIBLI": false,
+      "ELISA": false,
+      "PSR": false,
+      "SAS": false,
+      "SGACSINS": true,
+      "SMACRT": false,
+      "HICRT": false
+    },
+    "group_flags": {
+      "g1": true,
+      "g2": true,
+      "g3": false,
+      "g4": false
+    },
+    "group_count": 2,
+    "group_count_ge2": true
+  }
+]

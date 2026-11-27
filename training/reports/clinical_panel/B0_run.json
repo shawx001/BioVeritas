@@ -1,0 +1,11 @@
+{
+  "split_sha256": "f5601424146778f7b8de1b90090312a1db26fcfe5d842316b989302b6cca4eca",
+  "feature_run": {
+    "extractor": "ANARCII IMGT 2.0.8 and Biopython 1.84"
+  },
+  "elapsed_seconds": 7.637390299998515,
+  "probe_device": "CPU",
+  "feature_dimensions": 22,
+  "seeds": [],
+  "predictions_sha256": "dcb3b0e1e399847df4d2823b7554a4895c7a843127b3563d1cf336082f146e4e"
+}

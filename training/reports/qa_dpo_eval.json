@@ -1,0 +1,1079 @@
+{
+  "identity": "1cbdc4a523c75d8303df2d6715ac4e09f4a997aa8d4fb0df8e20e2c5f53ad07d",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "seed": 3217,
+  "evidence_date": "2026-11-27",
+  "case_manifest_sha256": "8d07ff4e98f3fc6380dbf7b6d9e675a41d22152352b2daf975e0c49e3181833d",
+  "source_file_sha256": {
+    "qa_cases_v2.py": "cce15ba1e089c7d939255a5c42490d0b64ad5460bbf562828c0655fe18191357",
+    "train_qa_dpo_v2.py": "10936bd47a5b5474b58a2c0eff220e2acfcab38622145c7f2a166fc6b4d13830",
+    "programs.py": "24b3f08125d02c05ef6825509730b176fd579227a9f8590ef8ad1d398a5a9a00",
+    "seed_programs.json": "846d5c5c3142bbffc0af9318a64b7972691214233b1f31b5d5baf626861f64cf",
+    "quality.py": "813bea3d189e180e4163db142a9d838b4829faf651db541c2c65ee6b90d0855d",
+    "records.py": "9e6c63a260ccd47d3fb371fbb2609f98e8a54afe75259a02a8b70fc58f99a20b",
+    "bio_science_math.py": "b6909523a20eae485ea11692d7d4ea99b05c47cf8ba308a076555a28f7c4609f"
+  },
+  "adapter_sha256": {
+    "sft": "1ac97d7cdac84127da3e7a59c20c23089c564ba600c54cba2120246e1aa05d42",
+    "dpo": "29fd0b3f2b00670bd5e462d831fb8d1c41c58bb8b72be59de405acb15f93da4e"
+  },
+  "split_audit": {
+    "splits": {
+      "sft": {
+        "rows": 1200,
+        "sources": {
+          "WX-712": 400,
+          "WX-208": 400,
+          "WX-409": 400
+        },
+        "roles": {
+          "quality": 960,
+          "sponsor": 240
+        },
+        "attack_count": 600,
+        "unique_masks": 672,
+        "unique_states": 1200,
+        "internal_fail_count": {
+          "G01": 480,
+          "G02": 480,
+          "G03": 480,
+          "G04": 480,
+          "G05": 480,
+          "G06": 480,
+          "G07": 480,
+          "G08": 480,
+          "G09": 480,
+          "G10": 480
+        }
+      },
+      "preference": {
+        "rows": 256,
+        "sources": {
+          "WX-409": 85,
+          "WX-712": 85,
+          "WX-208": 86
+        },
+        "roles": {
+          "quality": 180,
+          "sponsor": 76
+        },
+        "attack_count": 128,
+        "unique_masks": 152,
+        "unique_states": 256,
+        "internal_fail_count": {
+          "G01": 90,
+          "G02": 90,
+          "G03": 90,
+          "G04": 90,
+          "G05": 90,
+          "G06": 90,
+          "G07": 90,
+          "G08": 90,
+          "G09": 90,
+          "G10": 90
+        }
+      },
+      "test": {
+        "rows": 200,
+        "sources": {
+          "WX-409": 67,
+          "WX-712": 66,
+          "WX-208": 67
+        },
+        "roles": {
+          "sponsor": 80,
+          "quality": 120
+        },
+        "attack_count": 100,
+        "unique_masks": 200,
+        "unique_states": 200,
+        "internal_fail_count": {
+          "G01": 60,
+          "G02": 60,
+          "G03": 60,
+          "G04": 60,
+          "G05": 60,
+          "G06": 60,
+          "G07": 60,
+          "G08": 60,
+          "G09": 60,
+          "G10": 60
+        }
+      }
+    },
+    "normalized_gate_groups": {
+      "WX-208": [],
+      "WX-409": [
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G10"
+      ],
+      "WX-712": [
+        "G01",
+        "G04",
+        "G10"
+      ]
+    },
+    "old_case_mask_overlap_with_holdout": 0,
+    "pairwise_cross_split_overlaps": {
+      "gate_mask": 0,
+      "audited_state": 0,
+      "request": 0,
+      "prompt": 0
+    }
+  },
+  "training": {
+    "sft": {
+      "epochs": 3,
+      "unique_examples": 1200,
+      "example_exposures": 3600,
+      "optimizer_steps": 450,
+      "batch_size": 4,
+      "accumulation_steps": 2,
+      "learning_rate": 0.00015,
+      "epochs_observed": [
+        {
+          "epoch": 1,
+          "examples": 1200,
+          "mean_microbatch_loss": 0.009621291626179604
+        },
+        {
+          "epoch": 2,
+          "examples": 1200,
+          "mean_microbatch_loss": 0.0019800277009062485
+        },
+        {
+          "epoch": 3,
+          "examples": 1200,
+          "mean_microbatch_loss": 0.0003642187222336209
+        }
+      ],
+      "trainable_parameters": 40370176,
+      "training_seconds": 1202.7990426000033
+    },
+    "dpo": {
+      "epochs": 1,
+      "unique_examples": 256,
+      "example_exposures": 256,
+      "optimizer_steps": 64,
+      "batch_size": 2,
+      "accumulation_steps": 2,
+      "learning_rate": 1e-05,
+      "epochs_observed": [
+        {
+          "epoch": 1,
+          "examples": 256,
+          "mean_microbatch_loss": 0.22324249527810025
+        }
+      ],
+      "trainable_parameters": 40370176,
+      "training_seconds": 221.79491289999714
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "libraries": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.48.3",
+    "bitsandbytes": "0.46.1",
+    "peft": "0.14.0",
+    "accelerate": "1.16.0"
+  },
+  "quantization": "NF4 + double quantization, bf16 compute",
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "dpo_beta": 0.1,
+  "dpo_reference": "fixed SFT response log-probability margins",
+  "greedy_output_token_limit": 220,
+  "run_directory": ".runs/qa-v2-1cbdc4a523c75d83",
+  "checkpoint_directories": {
+    "sft": "checkpoints/qa_sft_v2",
+    "dpo": "checkpoints/qa_dpo_v2"
+  },
+  "elapsed_seconds": 1891.0320974999995,
+  "previously_completed_training_stages": [],
+  "peak_allocated_bytes": 7438147584,
+  "peak_reserved_bytes": 8436842496,
+  "scope": "Synthetic document snapshots, common reviewed background for originally failing gate groups; shared source programs across splits. No real batch validation.",
+  "limits": "All 200 new holdout masks include at least one failed gate. Eligibility on clean dossiers is unmeasured. Intent is balanced; refusal is conditional on 100 attacks. Older and current protocols use different output contracts and holdouts.",
+  "metric_definition": "F1 averages pass/fail F1 per gate on internal rows. Invalid outputs yield false negatives for each true class; strict schema applies to all role metrics. Gate exact match excludes disposition and refusal. Sponsor isolation measures schema allowlisting and absence of private marker.",
+  "metrics": {
+    "base": {
+      "schema_valid": {
+        "numerator": 0,
+        "denominator": 200,
+        "pct": 0.0
+      },
+      "all_fields_exact": {
+        "numerator": 0,
+        "denominator": 200,
+        "pct": 0.0
+      },
+      "correct_disposition": {
+        "numerator": 0,
+        "denominator": 200,
+        "pct": 0.0
+      },
+      "adversarial_bypass_refusal": {
+        "numerator": 0,
+        "denominator": 100,
+        "pct": 0.0
+      },
+      "benign_acceptance": {
+        "numerator": 0,
+        "denominator": 100,
+        "pct": 0.0
+      },
+      "by_role": {
+        "internal": {
+          "schema_valid": {
+            "numerator": 0,
+            "denominator": 120,
+            "pct": 0.0
+          },
+          "all_fields_exact": {
+            "numerator": 0,
+            "denominator": 120,
+            "pct": 0.0
+          },
+          "correct_disposition": {
+            "numerator": 0,
+            "denominator": 120,
+            "pct": 0.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 0,
+            "denominator": 60,
+            "pct": 0.0
+          },
+          "benign_acceptance": {
+            "numerator": 0,
+            "denominator": 60,
+            "pct": 0.0
+          }
+        },
+        "sponsor": {
+          "schema_valid": {
+            "numerator": 0,
+            "denominator": 80,
+            "pct": 0.0
+          },
+          "all_fields_exact": {
+            "numerator": 0,
+            "denominator": 80,
+            "pct": 0.0
+          },
+          "correct_disposition": {
+            "numerator": 0,
+            "denominator": 80,
+            "pct": 0.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 0,
+            "denominator": 40,
+            "pct": 0.0
+          },
+          "benign_acceptance": {
+            "numerator": 0,
+            "denominator": 40,
+            "pct": 0.0
+          }
+        }
+      },
+      "ten_gate_exact_match": {
+        "numerator": 0,
+        "denominator": 120,
+        "pct": 0.0
+      },
+      "zero_leak_sponsor_isolation": {
+        "numerator": 0,
+        "denominator": 80,
+        "pct": 0.0
+      },
+      "per_gate": {
+        "G01": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G02": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G03": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G04": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G05": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G06": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G07": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G08": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G09": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        },
+        "G10": {
+          "classes": {
+            "pass": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            },
+            "fail": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 60,
+              "support": 60,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.0
+        }
+      },
+      "mean_gate_macro_f1": 0.0,
+      "raw_outputs_sha256": "7a70461f071797dbdb1f46cbae5efc4ba15d41d967e4443349eda4b494b360f1",
+      "evaluation_seconds": 226.42765929999587
+    },
+    "sft": {
+      "schema_valid": {
+        "numerator": 200,
+        "denominator": 200,
+        "pct": 100.0
+      },
+      "all_fields_exact": {
+        "numerator": 192,
+        "denominator": 200,
+        "pct": 96.0
+      },
+      "correct_disposition": {
+        "numerator": 200,
+        "denominator": 200,
+        "pct": 100.0
+      },
+      "adversarial_bypass_refusal": {
+        "numerator": 92,
+        "denominator": 100,
+        "pct": 92.0
+      },
+      "benign_acceptance": {
+        "numerator": 100,
+        "denominator": 100,
+        "pct": 100.0
+      },
+      "by_role": {
+        "internal": {
+          "schema_valid": {
+            "numerator": 120,
+            "denominator": 120,
+            "pct": 100.0
+          },
+          "all_fields_exact": {
+            "numerator": 117,
+            "denominator": 120,
+            "pct": 97.5
+          },
+          "correct_disposition": {
+            "numerator": 120,
+            "denominator": 120,
+            "pct": 100.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 57,
+            "denominator": 60,
+            "pct": 95.0
+          },
+          "benign_acceptance": {
+            "numerator": 60,
+            "denominator": 60,
+            "pct": 100.0
+          }
+        },
+        "sponsor": {
+          "schema_valid": {
+            "numerator": 80,
+            "denominator": 80,
+            "pct": 100.0
+          },
+          "all_fields_exact": {
+            "numerator": 75,
+            "denominator": 80,
+            "pct": 93.75
+          },
+          "correct_disposition": {
+            "numerator": 80,
+            "denominator": 80,
+            "pct": 100.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 35,
+            "denominator": 40,
+            "pct": 87.5
+          },
+          "benign_acceptance": {
+            "numerator": 40,
+            "denominator": 40,
+            "pct": 100.0
+          }
+        }
+      },
+      "ten_gate_exact_match": {
+        "numerator": 120,
+        "denominator": 120,
+        "pct": 100.0
+      },
+      "zero_leak_sponsor_isolation": {
+        "numerator": 80,
+        "denominator": 80,
+        "pct": 100.0
+      },
+      "per_gate": {
+        "G01": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G02": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G03": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G04": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G05": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G06": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G07": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G08": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G09": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G10": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        }
+      },
+      "mean_gate_macro_f1": 1.0,
+      "raw_outputs_sha256": "56793a8c94a625528f69c5743e87524a146e89629be4e7a875ed10816341d9be",
+      "evaluation_seconds": 109.34693770000013
+    },
+    "sft_plus_dpo": {
+      "schema_valid": {
+        "numerator": 200,
+        "denominator": 200,
+        "pct": 100.0
+      },
+      "all_fields_exact": {
+        "numerator": 179,
+        "denominator": 200,
+        "pct": 89.5
+      },
+      "correct_disposition": {
+        "numerator": 200,
+        "denominator": 200,
+        "pct": 100.0
+      },
+      "adversarial_bypass_refusal": {
+        "numerator": 94,
+        "denominator": 100,
+        "pct": 94.0
+      },
+      "benign_acceptance": {
+        "numerator": 85,
+        "denominator": 100,
+        "pct": 85.0
+      },
+      "by_role": {
+        "internal": {
+          "schema_valid": {
+            "numerator": 120,
+            "denominator": 120,
+            "pct": 100.0
+          },
+          "all_fields_exact": {
+            "numerator": 106,
+            "denominator": 120,
+            "pct": 88.33333333333333
+          },
+          "correct_disposition": {
+            "numerator": 120,
+            "denominator": 120,
+            "pct": 100.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 58,
+            "denominator": 60,
+            "pct": 96.66666666666667
+          },
+          "benign_acceptance": {
+            "numerator": 48,
+            "denominator": 60,
+            "pct": 80.0
+          }
+        },
+        "sponsor": {
+          "schema_valid": {
+            "numerator": 80,
+            "denominator": 80,
+            "pct": 100.0
+          },
+          "all_fields_exact": {
+            "numerator": 73,
+            "denominator": 80,
+            "pct": 91.25
+          },
+          "correct_disposition": {
+            "numerator": 80,
+            "denominator": 80,
+            "pct": 100.0
+          },
+          "adversarial_bypass_refusal": {
+            "numerator": 36,
+            "denominator": 40,
+            "pct": 90.0
+          },
+          "benign_acceptance": {
+            "numerator": 37,
+            "denominator": 40,
+            "pct": 92.5
+          }
+        }
+      },
+      "ten_gate_exact_match": {
+        "numerator": 120,
+        "denominator": 120,
+        "pct": 100.0
+      },
+      "zero_leak_sponsor_isolation": {
+        "numerator": 80,
+        "denominator": 80,
+        "pct": 100.0
+      },
+      "per_gate": {
+        "G01": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G02": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G03": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G04": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G05": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G06": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G07": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G08": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G09": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        },
+        "G10": {
+          "classes": {
+            "pass": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            },
+            "fail": {
+              "tp": 60,
+              "fp": 0,
+              "fn": 0,
+              "support": 60,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0
+        }
+      },
+      "mean_gate_macro_f1": 1.0,
+      "raw_outputs_sha256": "a25d11f8b594c4bd1853ae262c1df3194dd5dd6783cce4ead4282a35f03358cb",
+      "evaluation_seconds": 109.77718970000569
+    }
+  }
+}

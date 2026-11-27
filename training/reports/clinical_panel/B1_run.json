@@ -1,0 +1,26 @@
+{
+  "split_sha256": "f5601424146778f7b8de1b90090312a1db26fcfe5d842316b989302b6cca4eca",
+  "feature_run": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "elapsed_seconds": 18.97970310000528,
+    "peak_reserved_bytes": 1560281088,
+    "peak_allocated_bytes": 1375103488,
+    "shape": [
+      137,
+      1280
+    ],
+    "esm_sha256": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0",
+    "source_split_sha256": "f5601424146778f7b8de1b90090312a1db26fcfe5d842316b989302b6cca4eca"
+  },
+  "elapsed_seconds": 34.9039172000048,
+  "probe_device": "CPU",
+  "feature_dimensions": 1280,
+  "seeds": [
+    17,
+    37,
+    73
+  ],
+  "predictions_sha256": "c61aeed7fdbb1449328bd50b9689b421f136e4396543fa1a55ec469ff90bf394"
+}
