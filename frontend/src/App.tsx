@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -7,12 +7,9 @@ import {
   CheckCircle2,
   Cpu,
   Download,
-  FileClock,
   FlaskConical,
   GitBranch,
-  Layers,
   RefreshCw,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import type {
@@ -64,12 +61,10 @@ import {
   actionUpdateSterilityRetention,
   actionUpdateYieldReconciliation,
   actionVerifyCapaEffectiveness,
-  computeBrbeGates,
   createNewCrdmoProgram,
   deriveAgentWorkItems,
   recomputeGates,
 } from './lib/crdmoEngine';
-import { computeCleaningMaco } from './lib/v3EnterpriseMath';
 import {
   type BackendHealth,
   callServerAction,
@@ -78,6 +73,7 @@ import {
   fetchServerPrograms,
   fetchServerSponsorPortals,
   hasBackendConfigured,
+  resetGuidedDemo,
 } from './lib/backendBridge';
 import { ProgramQueueView } from './components/ProgramQueueView';
 import { SponsorPortalView } from './components/SponsorPortalView';
@@ -85,6 +81,7 @@ import { CmcStageView, DiscoveryStageView } from './components/DiscoveryCmcStage
 import { ManufacturingStageView, QcStageView } from './components/ManufacturingQcStages';
 import { QaStageView, ValidationStageView } from './components/QaValidationStages';
 import { AgentCopilotDrawer, AuditLedgerModal } from './components/AgentAuditPanels';
+import type { RecipeMatch, TaskRoute } from './lib/recipeSearch';
 import { CrossStageImpactPanel } from './components/CrossStageImpactPanel';
 import { RegulatoryGlossaryModal } from './components/ProvenanceBadge';
 import { ScientificAgentPanel } from './components/ScientificAgentPanel';
@@ -92,6 +89,13 @@ import type { StoryDemoSpec } from './lib/regulatoryTerms';
 import type { CampaignSubTab } from './components/AiDiscoveryCampaign';
 import type { InSilicoCampaignResult, TradeoffPresetId } from './lib/inSilicoDiscovery';
 import type { AgentProposalAction } from './lib/crdmoAgentEngine';
+import { CORE_WORKSPACES, workspaceForStage } from './lib/manufacturingWorkspace';
+import { button, GuidedDemo, InvestigationSummary, ReviewSummary, WorkspaceHome, MANUFACTURING_STORIES } from './components/ManufacturingWorkspace';
+
+const ROLE_LABELS: Record<RoleId, string> = {
+  scientist: 'CMC 工艺工程师', production: 'EBR / MES 工程师', qa: 'QA 质量负责人',
+  qc: 'QC 分析员', validation: '验证工程师', sponsor: '申办方门户',
+};
 
 interface ToastBanner {
   ok: boolean;
@@ -112,10 +116,16 @@ export function App() {
     createInitialCrdmoPrograms().map(recomputeGates)
   );
   const [activeRoleId, setActiveRoleId] = useState<RoleId>(() => readStored('bv-role', 'qa'));
-  const [viewMode, setViewMode] = useState<'queue' | 'binder'>(() => readStored('bv-view', 'queue'));
+  const [viewMode, setViewMode] = useState<'workspace' | 'queue' | 'binder' | 'guided'>('workspace');
   const [activeProgramId, setActiveProgramId] = useState<string>(() => readStored('bv-program', 'WX-409'));
-  const [activeStage, setActiveStage] = useState<StageId>(() => readStored('bv-stage', 'discovery'));
-  const [railFilter, setRailFilter] = useState<'pending' | 'all'>('all');
+  const [activeStage, setActiveStage] = useState<StageId>('qa');
+  const [recordFocus, setRecordFocus] = useState<{ stage: StageId; id: string } | null>(null);
+  const [resumeAssessment, setResumeAssessment] = useState<string>();
+  const [recipeMatch, setRecipeMatch] = useState<RecipeMatch>();
+  const [taskIntent, setTaskIntent] = useState<string | null>(null);
+  const [autoSubmitPrompt, setAutoSubmitPrompt] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [demoRevision, setDemoRevision] = useState(0);
   const [showAgentDrawer, setShowAgentDrawer] = useState(false);
   const [showAuditModal, setShowAuditModal] = useState(false);
   const [showGlossaryModal, setShowGlossaryModal] = useState(false);
@@ -135,6 +145,7 @@ export function App() {
   const [syncing, setSyncing] = useState(false);
   const [sponsorTenant, setSponsorTenant] = useState<string>('sponsor.aurelia');
   const [serverPortals, setServerPortals] = useState<SponsorPortalData[]>([]);
+  const syncSequence = useRef(0);
 
   const activeRole = useMemo(
     () => ROLE_PROFILES.find((r) => r.id === activeRoleId) ?? ROLE_PROFILES[0],
@@ -161,29 +172,31 @@ export function App() {
   const syncFromBackend = useCallback(
     async (role: RoleId, actorName: string, tenant: string) => {
       if (!hasBackendConfigured()) return;
+      const sequence = ++syncSequence.current;
       setSyncing(true);
       const h = await checkBackendHealth();
+      if (sequence !== syncSequence.current) return;
       setHealth(h);
       if (h.connected) {
         try {
           if (role === 'sponsor') {
             const portals = await fetchServerSponsorPortals(tenant);
-            setServerPortals(portals);
+            if (sequence === syncSequence.current) setServerPortals(portals);
           } else {
             const serverProgs = await fetchServerPrograms(role, actorName);
-            if (serverProgs.length > 0) {
+            if (sequence === syncSequence.current && serverProgs.length > 0) {
               setPrograms(serverProgs);
             }
           }
         } catch (err) {
-          setToast({
+          if (sequence === syncSequence.current) setToast({
             ok: false,
             status: 503,
             message: `后端读取失败：${err instanceof Error ? err.message : '连接中断'}`,
           });
         }
       }
-      setSyncing(false);
+      if (sequence === syncSequence.current) setSyncing(false);
     },
     []
   );
@@ -210,11 +223,12 @@ export function App() {
   /** Unified action runner: uses FastAPI :8001 when connected, else falls back cleanly to local engine */
   const runAction = async (
     serverCall: (() => Promise<ActionResult & { portal?: SponsorPortalData }>) | null,
-    localFallback: () => ActionResult
+    localFallback: () => ActionResult,
+    requireServer = activeRoleId === 'sponsor' || activeStage !== 'discovery'
   ): Promise<ActionResult> => {
     if (health.connected && serverCall) {
       const res = await serverCall();
-      if (res.status === 501) {
+      if (res.status === 501 && !requireServer) {
         const localRes = localFallback();
         applyResult({
           ...localRes,
@@ -229,6 +243,11 @@ export function App() {
       }
       applyResult(res);
       return res;
+    }
+    if (requireServer) {
+      const result = { ok: false, status: 503, message: '此决定需要连接服务端并通过权限及版本检查。' };
+      applyResult(result);
+      return result;
     }
     const res = localFallback();
     applyResult(res);
@@ -248,6 +267,11 @@ export function App() {
   };
 
   const handleLaunchStory = (story: StoryDemoSpec, useSecondary = false) => {
+    closeCopilot();
+    setTaskIntent(null);
+    setResumeAssessment(undefined);
+    setRecordFocus(null);
+    window.scrollTo(0, 0);
     setActiveProgramId(story.programId);
     setToast(null);
     if (!useSecondary && story.openSponsorMode) {
@@ -264,19 +288,14 @@ export function App() {
     setShowImpactPanel(Boolean(!useSecondary && story.openImpactPanel));
     setViewMode('binder');
     if (!useSecondary && story.openImpactPanel) {
-      setTimeout(() => {
-        document.getElementById('cross-stage-impact-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 140);
+      requestAnimationFrame(() => document.getElementById('cross-stage-impact-card')?.scrollIntoView({ block: 'center' }));
     }
   };
 
   const handleRoleSwitch = (roleId: RoleId) => {
     setActiveRoleId(roleId);
     setToast(null);
-    const prof = ROLE_PROFILES.find((r) => r.id === roleId);
-    if (prof && prof.defaultStage !== 'sponsor_portal' && viewMode === 'binder') {
-      setActiveStage(prof.defaultStage);
-    }
+    closeCopilot();
   };
 
   const handleCreateProgram = async (payload: {
@@ -318,10 +337,96 @@ export function App() {
     });
   };
 
+  function closeCopilot() {
+    setShowAgentDrawer(false);
+    setCopilotSeedPrompt(null);
+    setAutoSubmitPrompt(false);
+  }
+
+  function openStage(stage: StageId, record?: string) {
+    setActiveStage(stage);
+    setViewMode('binder');
+    setRecordFocus(record ? { stage, id: record } : null);
+    setShowImpactPanel(false);
+    if (!record) window.scrollTo(0, 0);
+  }
+
+  useEffect(() => {
+    if (!recordFocus || viewMode !== 'binder' || recordFocus.stage !== activeStage) return;
+    const frame = requestAnimationFrame(() => {
+      const evidence = document.getElementById(`record-${recordFocus.id}`);
+      evidence?.focus({ preventScroll: true });
+      evidence?.scrollIntoView({ block: 'center' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeStage, recordFocus, viewMode]);
+
+  function startTask(prompt: string, route: TaskRoute = 'copilot', match?: RecipeMatch) {
+    const requested = prompt.match(/\bWX-\d+\b/i)?.[0]?.toUpperCase();
+    if (requested && !programs.some((program) => program.program_id === requested)) {
+      setToast({ ok: false, status: 404, message: `未找到项目 ${requested}。请选择可访问的项目后重试。` });
+      return;
+    }
+    if (requested) setActiveProgramId(requested);
+    if (route === 'impact') {
+      setResumeAssessment(undefined);
+      setRecipeMatch(match);
+      closeCopilot();
+      openStage('cmc');
+      setTaskIntent(prompt);
+      setShowImpactPanel(true);
+      requestAnimationFrame(() => document.getElementById('cross-stage-impact-card')?.scrollIntoView({ block: 'start' }));
+      return;
+    } else if (route === 'investigate') {
+      openStage('manufacturing');
+    } else if (route === 'review') {
+      openStage('qa');
+    }
+    setCopilotSeedPrompt(prompt);
+    setAutoSubmitPrompt(true);
+    setShowAgentDrawer(true);
+  }
+
+  function startStory(story: typeof MANUFACTURING_STORIES[number]) {
+    setActiveRoleId(story.role);
+    if (story.id === 'impact') {
+      startTask(story.prompt, 'impact');
+      return;
+    }
+    setActiveProgramId('WX-409');
+    closeCopilot();
+    openStage(story.stage);
+  }
+
+  async function restoreDemo() {
+    if (!health.guided_demo || resetting) return;
+    setResetting(true);
+    try {
+      await resetGuidedDemo(activeRoleId, activeRole.actorName);
+      closeCopilot();
+      setCampaignSnapshot(null);
+      setAgentPresetRequest(null);
+      setAgentSubTabRequest(null);
+      setShowScientificAgent(false);
+      setShowImpactPanel(false);
+      setTaskIntent(null);
+      setRecordFocus(null);
+      setActiveProgramId('WX-409');
+      setActiveRoleId('qa');
+      setDemoRevision((revision) => revision + 1);
+      const qa = ROLE_PROFILES.find((role) => role.id === 'qa')!;
+      await syncFromBackend('qa', qa.actorName, sponsorTenant);
+      setToast({ ok: true, status: 200, message: '已恢复独立演示实例的模拟卷宗。' });
+    } catch (error) {
+      setToast({ ok: false, status: 503, message: error instanceof Error ? error.message : '恢复失败' });
+    } finally {
+      setResetting(false);
+    }
+  }
+
   const isSponsorMode = activeRoleId === 'sponsor';
-  const passedStages = activeProgram.gates.filter((g) => g.status === 'passed').length;
-  const pendingStages = activeProgram.gates.filter((g) => g.status !== 'passed');
-  const visibleGates = railFilter === 'pending' && pendingStages.length > 0 ? pendingStages : activeProgram.gates;
+  const focusedChange = showImpactPanel && taskIntent != null && activeStage === 'cmc';
+  const currentWorkspace = viewMode === 'binder' ? workspaceForStage(activeStage) : 'home';
   const pidEnc = encodeURIComponent(activeProgram.program_id);
 
   return (
@@ -340,7 +445,7 @@ export function App() {
               type="button"
               onClick={() => {
                 if (isSponsorMode) setActiveRoleId('qa');
-                setViewMode('queue');
+                setViewMode('workspace');
               }}
               className="flex items-center gap-2.5 shrink-0 cursor-pointer"
             >
@@ -350,39 +455,13 @@ export function App() {
               <div className="text-left leading-tight">
                 <div className="text-sm font-semibold tracking-tight flex items-center gap-1.5">
                   BioVeritas
-                  <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/10 text-teal-200 whitespace-nowrap">
-                    Biologics Intelligence
+                  <span className="hidden sm:inline font-mono text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/10 text-teal-200 whitespace-nowrap">
+                    AI EBR
                   </span>
                 </div>
               </div>
             </button>
 
-            {!isSponsorMode && (
-              <nav className="hidden md:flex items-center gap-1 text-xs shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('queue')}
-                  className={`px-2.5 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    viewMode === 'queue'
-                      ? 'bg-white/15 text-white'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  总控队列 ({programs.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('binder')}
-                  className={`px-2.5 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    viewMode === 'binder'
-                      ? 'bg-white/15 text-white'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  卷宗 · {activeProgram.program_id}
-                </button>
-              </nav>
-            )}
 
             {/* Live FastAPI / RTX 5080 Connection Status Pill */}
             <div className="hidden xl:flex items-center gap-1 shrink-0">
@@ -398,7 +477,7 @@ export function App() {
                     health.connected ? 'bg-emerald-400' : 'bg-slate-400'
                   }`}
                 />
-                {health.connected ? 'API :8001' : health.hostLabel}
+                {health.connected ? (health.guided_demo ? '模拟数据 · Guided Demo' : health.hostLabel) : '模拟数据 · 前端沙箱'}
                 {health.connected && health.configured_ai_mode === 'rtx5080' && (
                   <span className="inline-flex items-center gap-0.5 text-teal-200">
                     · <Cpu className="w-2.5 h-2.5" /> 5080
@@ -438,33 +517,36 @@ export function App() {
                 申办方零泄露问答
               </button>
             )}
-            <div className="inline-flex items-center gap-0.5 p-1 rounded-lg bg-slate-900/60 border border-white/10 shrink-0">
-              {ROLE_PROFILES.map((r) => {
-                const isActive = r.id === activeRoleId;
-                const isSp = r.id === 'sponsor';
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => handleRoleSwitch(r.id)}
-                    title={`${r.label} — ${r.permissionsSummary}`}
-                    className={`px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
-                        ? isSp
-                          ? 'bg-[#D97706] text-white font-semibold'
-                          : 'bg-[#0F766E] text-white font-semibold'
-                        : isSp
-                          ? 'text-amber-200/80 hover:text-amber-100 hover:bg-white/5'
-                          : 'text-slate-300 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {r.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
+            <label className="text-xs text-slate-200">
+              <span className="sr-only">演示角色</span>
+              <select value={activeRoleId} onChange={(event) => handleRoleSwitch(event.target.value as RoleId)}
+                className="max-w-[145px] rounded-lg border border-white/20 bg-slate-900 px-2 py-1.5">
+                {ROLE_PROFILES.map((role) => <option key={role.id} value={role.id}>{ROLE_LABELS[role.id]}</option>)}
+              </select>
+            </label>
           </div>
         </div>
+        {!isSponsorMode && <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 pb-2">
+          <nav aria-label="主导航" className="grid w-full grid-cols-2 gap-1 sm:flex sm:w-auto">
+            {CORE_WORKSPACES.map((space) => <button key={space.id} type="button"
+              aria-current={currentWorkspace === space.id ? 'page' : undefined}
+              onClick={() => space.id === 'process' ? startTask('', 'impact') : space.stage ? openStage(space.stage) : setViewMode('workspace')}
+              className={`shrink-0 rounded-lg px-2.5 py-2 text-xs font-medium sm:text-sm ${currentWorkspace === space.id ? 'bg-teal-700 text-white' : 'text-slate-200 hover:bg-white/10'}`}>
+              {space.title}
+            </button>)}
+          </nav>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-xs text-slate-300">
+              <span className="sr-only">当前项目及批次</span>
+              <select value={activeProgram.program_id} onChange={(event) => {
+                setActiveProgramId(event.target.value); setRecordFocus(null); setTaskIntent(null); closeCopilot();
+              }} className="max-w-[220px] rounded-lg border border-white/20 bg-slate-900 p-1.5 text-xs">
+                {programs.map((p) => <option key={p.program_id} value={p.program_id}>{p.program_id} · {p.manufacturing.batch_lot_id}</option>)}
+              </select>
+            </label>
+            <button type="button" onClick={() => openStage('discovery')} className="rounded-lg px-2 py-1.5 text-xs text-slate-300 hover:bg-white/10">Advanced Tools</button>
+          </div>
+        </div>}
       </header>
 
       {/* Toast Notification Bar */}
@@ -492,7 +574,7 @@ export function App() {
       )}
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className={`min-w-0 flex-1 ${showAgentDrawer && !isSponsorMode ? 'xl:mr-[400px]' : ''}`}>
         {isSponsorMode ? (
           <SponsorPortalView
             programs={programs}
@@ -529,6 +611,14 @@ export function App() {
               setViewMode('binder');
             }}
           />
+        ) : viewMode === 'workspace' ? (
+          <WorkspaceHome key={demoRevision + activeProgram.program_id + activeRole.id} actor={activeRole} program={activeProgram} programs={programs} role={activeRoleId}
+            onResume={id => {startTask('', 'impact'); setResumeAssessment(id);}}
+            onAsk={startTask} onOpen={openStage} onGuided={() => setViewMode('guided')}
+            onQueue={() => setViewMode('queue')} onAudit={() => setShowAuditModal(true)} />
+        ) : viewMode === 'guided' ? (
+          <GuidedDemo onStart={startStory} onReset={() => void restoreDemo()} resetting={resetting}
+            connectedDemo={Boolean(health.guided_demo)} />
         ) : viewMode === 'queue' ? (
           <ProgramQueueView
             programs={programs}
@@ -539,16 +629,16 @@ export function App() {
           />
         ) : (
           <div className="max-w-[1360px] mx-auto px-5 py-6 space-y-5">
-            {/* Program Dossier Sub-header */}
+            {!focusedChange && <>
             <div className="rounded-xl bg-white border border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setViewMode('queue')}
+                  onClick={() => setViewMode('workspace')}
                   className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  队列
+                  工作台
                 </button>
                 <span className="text-slate-300">/</span>
                 <span className="text-sm font-semibold text-slate-900">{activeProgram.molecule_name}</span>
@@ -573,7 +663,7 @@ export function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <button
+                {currentWorkspace === 'advanced' && <button
                   type="button"
                   onClick={() => {
                     setShowScientificAgent((prev) => !prev);
@@ -589,8 +679,8 @@ export function App() {
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   5 步科研 Agent
-                </button>
-                <button
+                </button>}
+                {currentWorkspace === 'process' && <button
                   type="button"
                   onClick={() => {
                     setShowImpactPanel((prev) => !prev);
@@ -606,7 +696,7 @@ export function App() {
                 >
                   <GitBranch className="w-3.5 h-3.5" />
                   跨阶段影响分析
-                </button>
+                </button>}
                 <button
                   type="button"
                   onClick={() => setShowAgentDrawer(true)}
@@ -631,215 +721,34 @@ export function App() {
               </div>
             </div>
 
-            {/* Persistent 6-Stage Full-Lifecycle Causal Digital Thread Ribbon */}
-            {(() => {
-              const brbe = computeBrbeGates(activeProgram);
-              const passedBrbe = brbe.filter((g) => g.passed).length;
-              const openOos = activeProgram.qc.oos_records.filter(
-                (o) => o.phase !== 'closed_root_cause' && o.phase !== 'closed_lab_error'
-              ).length;
-              const firstResin = activeProgram.manufacturing.resin_cycles[0];
-              const dcsTamper = activeProgram.cmc.biovia_recipe.phases.some((ph) => ph.manual_override_detected);
-              const macoRes = computeCleaningMaco(activeProgram.validation.cleaning_maco);
-              const tiles = [
-                {
-                  stage: 'discovery' as StageId,
-                  code: 'R · 新药发现',
-                  metric: activeProgram.discovery.selected_variant_id ?? '待锁定',
-                  sub: `E0.1% ${activeProgram.discovery.locked_e01_percent} · 序列指纹`,
-                  ok: activeProgram.gates.find((g) => g.stage === 'discovery')?.status === 'passed',
-                },
-                {
-                  stage: 'cmc' as StageId,
-                  code: 'D · CMC / BIOVIA',
-                  metric: `${activeProgram.cmc.biovia_recipe.master_recipe_id} ${activeProgram.cmc.biovia_recipe.active_version}`,
-                  sub: activeProgram.cmc.biovia_recipe.draft_version
-                    ? `待批 ${activeProgram.cmc.biovia_recipe.draft_version} · MCB ${activeProgram.cmc.cell_bank.mcb_lot}`
-                    : `MCB ${activeProgram.cmc.cell_bank.mcb_lot}`,
-                  ok: activeProgram.gates.find((g) => g.stage === 'cmc')?.status === 'passed',
-                },
-                {
-                  stage: 'manufacturing' as StageId,
-                  code: 'M · GMP 生产',
-                  metric: activeProgram.manufacturing.batch_lot_id,
-                  sub: dcsTamper
-                    ? 'DeltaV 回读漂移阻断'
-                    : firstResin
-                      ? `DeltaV 一致 · 填料 ${firstResin.current_cycles}/${firstResin.max_validated_cycles}`
-                      : 'DeltaV / UNICORN 回读一致',
-                  ok: activeProgram.gates.find((g) => g.stage === 'manufacturing')?.status === 'passed',
-                },
-                {
-                  stage: 'qc' as StageId,
-                  code: 'QC · 质控 / CDS',
-                  metric: `OOS ${openOos} 未关`,
-                  sub: `Empower ${activeProgram.qc.cds_audit.audit_status === 'clean' ? 'Clean' : 'Hold'} · 无菌 ${activeProgram.qc.sterility_retention.sterility_result === 'Negative_Final' ? '14d阴性' : '培养中'}`,
-                  ok: activeProgram.gates.find((g) => g.stage === 'qc')?.status === 'passed',
-                },
-                {
-                  stage: 'qa' as StageId,
-                  code: 'QA · 十门禁 BRBE',
-                  metric: `${passedBrbe} / ${brbe.length} 通过`,
-                  sub: activeProgram.qa.atr_review.reviewed
-                    ? 'ATR 已审阅 · LMS 核验'
-                    : '待 ATR 审阅 · 放行拦截 409',
-                  ok: activeProgram.gates.find((g) => g.stage === 'qa')?.status === 'passed',
-                },
-                {
-                  stage: 'validation' as StageId,
-                  code: 'V · 验证 / PPQ',
-                  metric: `CSV 漂移 ${activeProgram.validation.env_drifts.filter((d) => !d.resolved).length}`,
-                  sub: `PPQ Cpk · MACO ${macoRes.observed_pass ? '达标' : '待复核'}`,
-                  ok: activeProgram.gates.find((g) => g.stage === 'validation')?.status === 'passed',
-                },
-              ];
-
-              return (
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
-                  {tiles.map((tile) => {
-                    const isCur = activeStage === tile.stage;
-                    return (
-                      <button
-                        key={tile.stage}
-                        type="button"
-                        onClick={() => setActiveStage(tile.stage)}
-                        className={`text-left rounded-xl border px-3 py-2.5 transition-all cursor-pointer ${
-                          isCur
-                            ? 'bg-[#0B1F1C] text-white border-[#0B1F1C] shadow-xs'
-                            : 'bg-white border-slate-200 hover:border-teal-400 text-slate-800'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-1 text-[10px] font-mono">
-                          <span className={isCur ? 'text-teal-300 font-semibold' : 'text-slate-500 font-semibold'}>
-                            {tile.code}
-                          </span>
-                          <span className={`w-1.5 h-1.5 rounded-full ${tile.ok ? 'bg-emerald-400' : 'bg-rose-500'}`} />
-                        </div>
-                        <div className={`font-mono text-xs font-bold mt-1 truncate ${isCur ? 'text-white' : 'text-slate-900'}`}>
-                          {tile.metric}
-                        </div>
-                        <div className={`text-[10px] mt-0.5 truncate ${isCur ? 'text-teal-100/75' : 'text-slate-500'}`}>
-                          {tile.sub}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              );
-            })()}
-
-            {/* 2-Column Binder Layout: Left Stage Gate Rail + Right Stage Workspace */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <aside className="lg:col-span-3 lg:sticky lg:top-20 rounded-xl bg-white border border-slate-200 p-4 space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-900">全链路闭环进度</span>
-                    <span className="font-mono font-semibold text-teal-700">{passedStages} / 6</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                    <div
-                      className="h-full bg-[#0F766E] rounded-full transition-all"
-                      style={{ width: `${(passedStages / 6) * 100}%` }}
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-slate-100 text-[11px]">
-                    <button
-                      type="button"
-                      onClick={() => setRailFilter('pending')}
-                      className={`py-1 rounded-md font-medium cursor-pointer ${
-                        railFilter === 'pending' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
-                      }`}
-                    >
-                      待处理 ({pendingStages.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRailFilter('all')}
-                      className={`py-1 rounded-md font-medium cursor-pointer ${
-                        railFilter === 'all' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
-                      }`}
-                    >
-                      全部 (6)
-                    </button>
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  {visibleGates.map((g) => {
-                    const isSel = g.stage === activeStage;
-                    return (
-                      <button
-                        key={g.stage}
-                        type="button"
-                        onClick={() => setActiveStage(g.stage)}
-                        className={`w-full text-left px-3 py-2.5 rounded-lg border transition-colors cursor-pointer ${
-                          isSel
-                            ? 'bg-slate-900 text-white border-slate-900'
-                            : 'bg-white text-slate-700 border-transparent hover:bg-slate-50'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-medium flex items-center gap-2">
-                            <span className={`font-mono text-[11px] ${isSel ? 'text-teal-300' : 'text-slate-400'}`}>
-                              {g.code}
-                            </span>
-                            {g.label}
-                          </span>
-                          <span
-                            className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${
-                              g.status === 'passed'
-                                ? isSel
-                                  ? 'bg-teal-500/20 text-teal-200'
-                                  : 'bg-teal-50 text-teal-700'
-                                : g.status === 'blocked' || g.status === 'reopened'
-                                  ? isSel
-                                    ? 'bg-rose-500/30 text-rose-200'
-                                    : 'bg-rose-50 text-rose-700'
-                                  : isSel
-                                    ? 'bg-amber-500/25 text-amber-200'
-                                    : 'bg-amber-50 text-amber-800'
-                            }`}
-                          >
-                            {g.status === 'passed' ? '通过' : g.status === 'reopened' ? '重开' : g.status === 'blocked' ? '阻断' : '待办'}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 space-y-2 text-[11px] text-slate-500">
-                  <button
-                    type="button"
-                    onClick={() => setShowAuditModal(true)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium cursor-pointer"
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <FileClock className="w-3.5 h-3.5 text-slate-400" />
-                      原件与 ALCOA+ 审计
-                    </span>
-                    <span className="font-mono">{activeProgram.audit_trail.length}</span>
-                  </button>
-                  <div className="px-1 space-y-0.5 font-mono text-[10.5px]">
-                    <div className="flex items-center gap-1.5 text-slate-600">
-                      <Layers className="w-3 h-3" />
-                      当前署名：{activeRole.actorName}
-                    </div>
-                    <div className="flex items-center gap-1.5 text-slate-400">
-                      <ShieldCheck className="w-3 h-3" />
-                      E0.1%：{activeProgram.discovery.locked_e01_percent} mL/mg·cm
-                    </div>
-                  </div>
-                </div>
-              </aside>
-
-              <section className="lg:col-span-9 space-y-5">
-                {showScientificAgent && (
+            {currentWorkspace === 'process' && <nav aria-label="工艺工作台" className="flex flex-wrap gap-2">
+              <button className={button} onClick={() => openStage('cmc')}>Recipe 与工艺参数</button>
+              <button className={button} onClick={() => { startTask('', 'impact'); }}>影响评估与测试计划</button>
+              <button className={button} onClick={() => openStage('validation')}>依赖图、环境差异与验证</button>
+            </nav>}
+            </>}
+            {focusedChange && <details className="text-sm"><summary className="cursor-pointer text-slate-600">工艺资料与历史评估</summary>
+              <div className="mt-2 flex flex-wrap gap-2"><button className={button} onClick={() => openStage('cmc')}>打开受控配方</button>
+              <button className={button} onClick={() => {setTaskIntent(null); setShowImpactPanel(true);}}>历史评估</button>
+              <button className={button} onClick={() => openStage('validation')}>查看验证资料</button></div></details>}
+            {currentWorkspace === 'quality' && <nav aria-label="质量工作台" className="flex flex-wrap gap-2">
+              <button className={button} onClick={() => openStage('qa')}>异常审核、CAPA 与放行</button>
+              <button className={button} onClick={() => openStage('qc')}>QC 与 OOS 调查</button>
+            </nav>}
+            {activeStage === 'manufacturing' && <InvestigationSummary program={activeProgram} programs={programs}
+              role={activeRoleId} onOpen={openStage} onAsk={startTask} />}
+            {activeStage === 'qa' && <ReviewSummary program={activeProgram} programs={programs}
+              role={activeRoleId} onOpen={openStage} />}
+            <div className="min-w-0 space-y-5">
+              <section className="min-w-0 space-y-5">
+                {showScientificAgent && currentWorkspace === 'advanced' && (
                   <ScientificAgentPanel
                     program={activeProgram}
                     activeRole={activeRole}
                     backendConnected={health.connected}
                     onOpenImpactCard={() => {
+                      setActiveStage('cmc');
+                      setTaskIntent(null);
                       setShowImpactPanel(true);
                       setTimeout(() => {
                         document.getElementById('cross-stage-impact-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -851,8 +760,13 @@ export function App() {
                     }}
                   />
                 )}
-                {showImpactPanel && (
+                {showImpactPanel && currentWorkspace === 'process' && (
                   <CrossStageImpactPanel
+                    key={JSON.stringify([activeProgram.program_id, taskIntent])}
+                    initialAssessment={resumeAssessment}
+                    onOpenChange={id => openStage('qa', id)}
+                    match={recipeMatch}
+                    taskIntent={taskIntent}
                     program={activeProgram}
                     activeRole={activeRole}
                     backendConnected={health.connected}
@@ -866,7 +780,7 @@ export function App() {
                     }}
                   />
                 )}
-                <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7">
+                {!focusedChange && <div className="min-w-0 overflow-x-auto rounded-2xl bg-white border border-slate-200 p-4 sm:p-7">
                 {activeStage === 'discovery' && (
                   <DiscoveryStageView
                     program={activeProgram}
@@ -955,7 +869,7 @@ export function App() {
                             { record_id: evidenceId('BIOVIA') },
                             activeProgram.version
                           ),
-                        () => actionApproveBioviaRecipe(activeProgram, activeRole.actorName, activeRoleId)
+                        () => actionApproveBioviaRecipe(activeProgram, activeRole.actorName, activeRoleId), true
                       )
                     }
                     onUpdateFormulation={(patch) =>
@@ -1034,6 +948,7 @@ export function App() {
 
                 {activeStage === 'manufacturing' && (
                   <ManufacturingStageView
+                    key={`${activeProgram.program_id}:${recordFocus?.id ?? ''}`}
                     program={activeProgram}
                     activeRole={activeRoleId}
                     onUpdateBom={(itemId, patch, verifier) =>
@@ -1187,6 +1102,8 @@ export function App() {
 
                 {activeStage === 'qc' && (
                   <QcStageView
+                    key={`${activeProgram.program_id}:${recordFocus?.id ?? ''}`}
+                    focusTrend={recordFocus?.stage === 'qc' && recordFocus.id === 'trend'}
                     program={activeProgram}
                     activeRole={activeRoleId}
                     onUpdateSst={(aid, rs) =>
@@ -1292,6 +1209,8 @@ export function App() {
 
                 {activeStage === 'qa' && (
                   <QaStageView
+                    key={`${activeProgram.program_id}:${recordFocus?.id ?? ''}`}
+                    focusGovernance={Boolean(recordFocus?.stage === 'qa' && activeProgram.qa.change_controls.some((item) => item.cc_id === recordFocus.id))}
                     program={activeProgram}
                     activeRole={activeRoleId}
                     activeActor={activeRole.actorName}
@@ -1320,7 +1239,8 @@ export function App() {
                             { rationale: rat },
                             activeProgram.version
                           ),
-                        () => actionCloseDeviationCapa(activeProgram, did, rat, activeRole.actorName, activeRoleId)
+                        () => actionCloseDeviationCapa(activeProgram, did, rat, activeRole.actorName, activeRoleId),
+                        true
                       )
                     }
                     onSubmitRelease={async (dec, signer, meaning, rat) => {
@@ -1339,7 +1259,8 @@ export function App() {
                             },
                             activeProgram.version
                           ),
-                        () => actionQaReleaseDecision(activeProgram, dec, signer, meaning, rat, activeRoleId)
+                        () => actionQaReleaseDecision(activeProgram, dec, signer, meaning, rat, activeRoleId),
+                        true
                       );
                       return { ok: res.ok, message: res.message, blockers: res.blockers };
                     }}
@@ -1379,21 +1300,25 @@ export function App() {
                         () => actionToggleLmsTraining(activeProgram, aname, activeRole.actorName, activeRoleId)
                       );
                     }}
-                    onApproveCcQta={(ccId) =>
-                      void runAction(
+                    onOpenAssessment={id => { startTask('', 'impact'); setResumeAssessment(id); }}
+                    onResolvePostEvent={(id, evidence) => runAction(
+                      () => callServerAction(activeRoleId, activeRole.actorName,
+                        `/programs/${pidEnc}/qa/post-release-events/${encodeURIComponent(id)}/resolve`,
+                        'POST', evidence, activeProgram.version),
+                      () => ({ ok: false, status: 503, message: '复审需要服务端连接。' }), true)}
+                    onApproveCcQta={(ccId, evidence) =>
+                      runAction(
                         () =>
                           callServerAction(
                             activeRoleId,
                             activeRole.actorName,
                             `/programs/${pidEnc}/qa/change-controls/${encodeURIComponent(ccId)}/qta`,
                             'POST',
-                            {
-                              record_id: evidenceId('QTA'),
-                              rationale: '已收到申办方书面 QTA 变更批准并归档生效。',
-                            },
+                            evidence,
                             activeProgram.version
                           ),
-                        () => actionApproveChangeControlQta(activeProgram, ccId, activeRole.actorName, activeRoleId)
+                        () => actionApproveChangeControlQta(activeProgram, ccId, activeRole.actorName, activeRoleId),
+                        true
                       )
                     }
                     onSignAtr={() =>
@@ -1406,8 +1331,8 @@ export function App() {
                             'POST',
                             {
                               record_id: evidenceId('ATR'),
-                              high_risk_events_checked: activeProgram.audit_trail.length + 12,
-                              data_integrity_findings: 0,
+                              high_risk_events_checked: activeProgram.qa.atr_review.high_risk_events_checked,
+                              data_integrity_findings: activeProgram.qa.atr_review.data_integrity_findings,
                             },
                             activeProgram.version
                           ),
@@ -1531,13 +1456,13 @@ export function App() {
                             { ppq_decision: ppq, rationale: rat },
                             activeProgram.version
                           ),
-                        () => actionApproveValidation(activeProgram, ppq, rat, activeRole.actorName, activeRoleId)
+                        () => actionApproveValidation(activeProgram, ppq, rat, activeRole.actorName, activeRoleId), true
                       )
                     }
                     onJumpQa={() => setActiveStage('qa')}
                   />
                 )}
-                </div>
+                </div>}
               </section>
             </div>
           </div>
@@ -1545,9 +1470,10 @@ export function App() {
       </main>
 
       <AgentCopilotDrawer
+        key={`${activeProgram.program_id}:${activeRoleId}:${demoRevision}`}
         open={showAgentDrawer}
-        onClose={() => setShowAgentDrawer(false)}
-        items={agentItems}
+        onClose={closeCopilot}
+        items={agentItems.filter((item) => item.target_role === activeRoleId)}
         program={
           isSponsorMode
             ? programs.find(
@@ -1569,7 +1495,8 @@ export function App() {
         geminiModel={health.gemini_model}
         campaignSnapshot={campaignSnapshot}
         initialPrompt={copilotSeedPrompt}
-        onConsumeInitialPrompt={() => setCopilotSeedPrompt(null)}
+        autoSubmitPrompt={autoSubmitPrompt}
+        onConsumeInitialPrompt={() => { setCopilotSeedPrompt(null); setAutoSubmitPrompt(false); }}
         onJumpToItem={(role, stage) => {
           setActiveRoleId(role);
           setActiveStage(stage);

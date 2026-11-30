@@ -232,7 +232,7 @@ export const STORY_DEMOS: StoryDemoSpec[] = [
       '针对 ADC 高 DAR 聚集倾向（4.0 → 3.5），对比 Pareto 权衡与湿实验回传后，触发三层「跨阶段影响分析 Decision Card」，识别 6 维依赖与证据缺口并交由 QA 人工审批立案。',
     provenanceNote: '确定性依赖识别 + 证据缺口标注 + QA 幂等审批',
     targetRole: 'qa',
-    targetStage: 'discovery',
+    targetStage: 'cmc',
     openImpactPanel: true,
     ctaLabel: '打开跨阶段影响决策卡',
     secondaryCtaLabel: '先看研发权衡面板',

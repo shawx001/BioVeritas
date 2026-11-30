@@ -21,6 +21,7 @@ export interface BackendHealth {
   configured_ai_mode?: string;
   gemini_configured?: boolean;
   gemini_model?: string;
+  guided_demo?: boolean;
   hostLabel: string;
 }
 
@@ -126,6 +127,7 @@ export async function checkBackendHealth(): Promise<BackendHealth> {
       configured_ai_mode: data?.configured_ai_mode,
       gemini_configured: Boolean(data?.gemini_configured),
       gemini_model: data?.gemini_model,
+      guided_demo: data?.guided_demo === true,
       hostLabel,
     };
   } catch {
@@ -334,7 +336,6 @@ export interface ImpactToolTraceItem {
   tool: string;
   business_label: string;
   objects_scanned: number;
-  duration_ms: number;
   provenance_tier: ProvenanceTier;
 }
 
@@ -373,7 +374,13 @@ export interface ImpactAssessmentRecord {
       recipe_fingerprint: string;
       captured_at: string;
     };
+    review_flow?: { suggestions?: Record<string,'include' | 'follow_up'>; items: Record<string, { action: 'include' | 'follow_up' | 'exclude'; reason?: string; actor: string; at: string }>; submitted_by: string | null };
+    semantic_evidence?: { model: string | null; matches: { type: string; id: string; fields: Record<string, string>; score: number }[] };
     dimensions: ImpactDimension[];
+    verification_drafts?: {
+      case_id: string; dimension: string; title: string; preconditions: string; steps: string;
+      expected_result: string; evidence_sources: string[]; evidence_gap: string | null;
+    }[];
     summary_counts: {
       tools_executed: number;
       objects_identified: number;
@@ -404,11 +411,23 @@ export async function fetchImpactAnalyses(
       },
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error(`HTTP ${res.status}：无法读取影响评估`);
     const data = await res.json();
     return Array.isArray(data?.items) ? (data.items as ImpactAssessmentRecord[]) : [];
-  } catch {
-    return [];
+  } catch (error) {
+    throw new Error(error instanceof Error ? error.message : '无法读取影响评估');
+  }
+}
+
+export async function resetGuidedDemo(role: RoleId, actor: string) {
+  const response = await fetch(`${qmsApiBase}/guided-demo/reset`, {
+    method: 'POST',
+    headers: { 'X-Actor-Role': role, 'X-Actor-Name': actor },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new Error(data?.message || `恢复失败（HTTP ${response.status}）`);
   }
 }
 

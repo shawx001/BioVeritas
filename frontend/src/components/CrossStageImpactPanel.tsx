@@ -25,10 +25,18 @@ import {
 } from '../lib/backendBridge';
 import { ProvenanceBadge } from './ProvenanceBadge';
 
+import { ImpactReviewFlow } from './ImpactReviewFlow';
+import { RecipeChangeForm } from './RecipeChangeForm';
+import type { RecipeMatch } from '../lib/recipeSearch';
+
 interface CrossStageImpactPanelProps {
   program: CrdmoProgram;
   activeRole: RoleProfile;
   backendConnected: boolean;
+  initialAssessment?: string;
+  onOpenChange: (id: string) => void;
+  match?: RecipeMatch;
+  taskIntent?: string | null;
   onProgramUpdated?: (updated: CrdmoProgram, message: string, ok?: boolean) => void;
   onAskCopilotAboutAssessment?: (prompt: string) => void;
 }
@@ -90,6 +98,8 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
   program,
   activeRole,
   backendConnected,
+  taskIntent,
+  initialAssessment, onOpenChange, match,
   onProgramUpdated,
   onAskCopilotAboutAssessment,
 }) => {
@@ -98,60 +108,50 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showTechTrace, setShowTechTrace] = useState(false);
-  const [rationale, setRationale] = useState(
-    '已核查 6 维跨阶段依赖与证据缺口；同意先立项受控变更单并补充分析方法适用性与聚集/稳定性实测数据，未完成前不自动修改受控主配方。'
-  );
+  const [draftId, setDraftId] = useState<string | null>(initialAssessment ?? null);
+  const [rationale, setRationale] = useState('');
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const guided = taskIntent != null;
   const scenario = defaultScenarioFor(program);
-  const active = items.find((i) => i.assessment_id === selectedId) ?? items[0] ?? null;
+  const active = guided ? items.find((item) => item.assessment_id === draftId)
+    : items.find((item) => item.assessment_id === selectedId) ?? items[0];
+  useEffect(() => setRationale(''), [active?.assessment_id, activeRole.id]);
 
   const loadList = useCallback(
-    async (autoCreateIfEmpty = false) => {
+    async (signal?: AbortSignal) => {
       if (!backendConnected || activeRole.id === 'sponsor') return;
       setLoading(true);
       try {
         const list = await fetchImpactAnalyses(activeRole.id, activeRole.actorName, program.program_id);
-        if (list.length === 0 && autoCreateIfEmpty) {
-          const created = await createImpactAnalysis(
-            activeRole.id,
-            activeRole.actorName,
-            program.program_id,
-            defaultScenarioFor(program)
-          );
-          if (created.ok && created.assessment) {
-            setItems([created.assessment]);
-            setSelectedId(created.assessment.assessment_id);
-            return;
-          }
-        }
+        if (signal?.aborted) return;
         setItems(list);
-        if (list.length > 0 && !list.some((x) => x.assessment_id === selectedId)) {
-          setSelectedId(list[0].assessment_id);
-        }
+        setSelectedId((previous) => list.some((item) => item.assessment_id === previous) ? previous : list[0]?.assessment_id ?? null);
+      } catch (error) {
+        if (!signal?.aborted) setFeedback({ ok: false, text: error instanceof Error ? error.message : '无法读取影响评估' });
       } finally {
-        setLoading(false);
+        if (!signal?.aborted) setLoading(false);
       }
     },
     [backendConnected, activeRole.id, activeRole.actorName, program.program_id, program.version]
   );
 
   useEffect(() => {
-    void loadList(true);
-  }, [program.program_id, program.version, backendConnected, activeRole.id]);
+    const request = new AbortController();
+    void loadList(request.signal);
+    return () => request.abort();
+  }, [loadList]);
 
-  const handleGenerateFresh = async (missingExpMode = false) => {
-    if (!backendConnected) return;
+  const handleGenerateFresh = async (spec?: Record<string, unknown>) => {
+    if (!backendConnected || (guided && !spec)) return;
     setLoading(true);
     setFeedback(null);
     try {
-      const res = await createImpactAnalysis(activeRole.id, activeRole.actorName, program.program_id, {
-        ...scenario,
-        ...(missingExpMode ? { experimental_data_available: false } : {}),
-      });
+      const res = await createImpactAnalysis(activeRole.id, activeRole.actorName, program.program_id, spec ?? scenario);
       if (res.ok && res.assessment) {
         setItems((prev) => [res.assessment!, ...prev]);
         setSelectedId(res.assessment.assessment_id);
+        setDraftId(res.assessment.assessment_id);
         setFeedback({
           ok: true,
           text: `已绑定当前卷宗 v${program.version} 与受控配方快照生成新评估单 ${res.assessment.assessment_id}。`,
@@ -198,7 +198,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
         }
       } else {
         setFeedback({ ok: false, text: `HTTP ${res.status} · ${res.message}` });
-        await loadList(false);
+        await loadList();
       }
     } finally {
       setSubmitting(false);
@@ -211,12 +211,25 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
   const canReject = activeRole.id === 'qa' || activeRole.id === 'scientist';
   const canApprove = Boolean(
     active &&
-      isQa &&
+      isQa && (!active.payload.review_flow || active.payload.review_flow.submitted_by) &&
       active.effective_status === 'pending_review' &&
       !active.is_stale &&
+      rationale.trim() &&
       backendConnected &&
       !submitting
   );
+
+  if (guided && !active) return <section id="cross-stage-impact-card" className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <h2 className="bg-teal-950 px-5 py-4 font-semibold text-white">{program.program_id} · 找到要改的工艺步骤</h2>
+    <RecipeChangeForm program={program} actor={activeRole} initialQuery={taskIntent} match={match}
+      disabled={loading || !backendConnected} onGenerate={(phase, target, query) => void handleGenerateFresh({
+        phase_code: phase.phase_code, target_value: target, query, expected_version: program.version,
+      })} />
+    {items.some(i => i.payload.review_flow) && <details className="border-t p-4 text-sm"><summary className="cursor-pointer">继续已保存的变更草案</summary>
+      {items.filter(i => i.payload.review_flow).map(i => <button key={i.assessment_id} className="block py-2 text-left text-teal-800 underline"
+        onClick={() => setDraftId(i.assessment_id)}>{i.assessment_id} · {i.change_to} · {i.created_cc_id ?? (i.payload.review_flow?.submitted_by ? '已交 QA' : '复核记录')}</button>)}</details>}
+    {(!backendConnected || feedback) && <p role="status" className="px-5 pb-4 text-sm">{feedback?.text ?? '后端未连接，暂时只能查看配方。'}</p>}
+  </section>;
 
   return (
     <section
@@ -229,7 +242,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <GitBranch className="w-4 h-4 text-teal-300" />
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-200">
-              Change Impact Assessment · 跨阶段影响分析决策卡
+              {guided ? '我的工艺变更' : 'Change Impact Assessment · 跨阶段影响分析决策卡'}
             </span>
             {active && (
               <span
@@ -249,7 +262,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
                     ? '快照已过期 · 需重新评估'
                     : active.effective_status === 'rejected'
                       ? '草案已驳回'
-                      : '待人工审核'}
+                      : active.payload.review_flow && !active.payload.review_flow.submitted_by ? '待逐项复核' : '待 QA 审阅'}
               </span>
             )}
           </div>
@@ -275,16 +288,16 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
           <button
             type="button"
             disabled={loading || !backendConnected}
-            onClick={() => void handleGenerateFresh(false)}
+            onClick={() => guided ? setDraftId(null) : void handleGenerateFresh()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/15 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            绑定当前版本重评
+            {guided ? '重新选择变更' : '绑定当前版本重评'}
           </button>
         </div>
       </div>
 
-      {/* 3-Layer Governance Strip */}
+      {!active?.payload.review_flow && <>
       <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200 grid md:grid-cols-3 gap-2 text-[11px]">
         <div className="flex items-start gap-2">
           <span className="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-mono font-semibold shrink-0">L1 确定性</span>
@@ -300,17 +313,22 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
         </div>
       </div>
 
+      </>}
       {!backendConnected ? (
         <div className="p-5 text-xs text-amber-800 bg-amber-50">
           当前处于离线前端演示模式。启动本地 FastAPI 后端（:8001）后即可执行带版本快照校验、幂等防重和不可篡改审计流的跨阶段影响分析。
         </div>
       ) : !active ? (
-        <div className="p-6 text-center text-xs text-slate-500">
-          {loading ? '正在扫描卷宗、BIOVIA 配方与历史批次依赖…' : '点击右上角“绑定当前版本重评”生成跨阶段影响评估单。'}
+        <div className="p-6 text-center text-xs text-slate-500" role="status">
+          {feedback ? feedback.text : loading ? '正在读取已有评估…' : '确认拟议变更后，点击“绑定当前版本重评”生成草案。'}
         </div>
       ) : (
         <div className="p-5 space-y-4">
-          {/* Snapshot & Stale Guard Bar */}
+          {active.payload.review_flow && <ImpactReviewFlow key={active.assessment_id} actor={activeRole} assessment={active}
+            onSaved={saved => setItems(prev => prev.map(i => i.assessment_id === saved.assessment_id ? saved : i))} />}
+          {active.is_stale && active.payload.review_flow && <p role="alert">此快照已过期，请重新选择变更并生成草案。</p>}
+          <details open={!active.payload.review_flow || undefined}><summary className="cursor-pointer text-sm font-medium text-teal-800">完整影响报告与验证测试计划</summary>
+          <div className="mt-3 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2 text-slate-600">
               <span className="inline-flex items-center gap-1 font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">
@@ -325,7 +343,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
               </span>
             </div>
 
-            {items.length > 1 && (
+            {!guided && items.length > 1 && (
               <div className="flex items-center gap-1.5">
                 <span className="text-[11px] text-slate-400">历史快照：</span>
                 <select
@@ -354,7 +372,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => void handleGenerateFresh(false)}
+                onClick={() => guided ? setDraftId(null) : void handleGenerateFresh()}
                 className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-medium hover:bg-rose-700 cursor-pointer"
               >
                 基于当前版本重新评估
@@ -362,14 +380,25 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
             </div>
           )}
 
-          {/* 6-Dimension Impact Grid */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+            <strong>依赖关系 · {active.change_title}</strong>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {active.payload.dimensions.map((dimension) => (
+                <a key={dimension.key} href={`#impact-${dimension.key}`}
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-teal-800 hover:border-teal-600">
+                  → {dimension.title}
+                </a>
+              ))}
+            </div>
+          </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
             {active.payload.dimensions.map((dim) => {
               const st = STATUS_STYLE[dim.status];
               return (
                 <div
                   key={dim.key}
-                  className={`rounded-xl border p-3.5 bg-white flex flex-col justify-between gap-2.5 ${st.border}`}
+                  id={`impact-${dim.key}`}
+                  className={`scroll-mt-32 rounded-xl border p-3.5 bg-white flex flex-col justify-between gap-2.5 ${st.border}`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
@@ -417,7 +446,31 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
             })}
           </div>
 
-          {/* Agent Recommendation Box */}
+          <section className="space-y-3 rounded-xl border border-slate-200 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-semibold">验证测试计划草案</h3>
+              <button type="button" className="text-sm text-teal-800 underline" onClick={() => {
+                const url = URL.createObjectURL(new Blob([JSON.stringify(active, null, 2)], { type: 'application/json' }));
+                const anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.download = `${active.assessment_id}.json`;
+                anchor.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}>导出影响评估报告</button>
+            </div>
+            {active.payload.verification_drafts?.length ? <div className="overflow-x-auto">
+              <table className="w-full min-w-[620px] text-left text-xs">
+                <thead className="bg-slate-100"><tr>{['检查项', '前置条件', '测试步骤', '预期结果', '证据来源'].map((heading) =>
+                  <th key={heading} scope="col" className="p-2">{heading}</th>)}</tr></thead>
+                <tbody>{active.payload.verification_drafts.map((item) => <tr className="border-b border-slate-100 align-top" key={item.case_id}>
+                  <th scope="row" className="p-2">{item.title}{active.payload.review_flow?.items[item.dimension] && <p className="font-normal">复核 · {{include:"纳入验证",follow_up:"待补证",exclude:"已排除"}[active.payload.review_flow.items[item.dimension].action]}</p>}</th><td className="p-2">{item.preconditions}</td>
+                  <td className="p-2">{item.steps}</td><td className="p-2">{item.expected_result}</td>
+                  <td className="p-2">{item.evidence_sources.join('、')}{item.evidence_gap && <p className="mt-1 text-amber-800">{item.evidence_gap}</p>}</td>
+                </tr>)}</tbody>
+              </table>
+            </div> : <p className="text-sm text-slate-600">此历史快照没有测试草案。重新评估可生成。</p>}
+          </section>
+
           <div className="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5 flex items-start gap-2.5 text-xs">
             <Bot className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
             <div className="space-y-1 flex-1">
@@ -483,7 +536,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
                         <span>
                           {t.step}. {t.tool}
                         </span>
-                        <span className="text-slate-400">{t.duration_ms}ms</span>
+                        <span className="text-slate-500">{t.objects_scanned} 项</span>
                       </div>
                       <div className="text-slate-600 mt-0.5">{t.business_label}</div>
                     </div>
@@ -493,7 +546,8 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
             )}
           </div>
 
-          {/* Human Approval Footer */}
+          </div></details>
+          {(!active.payload.review_flow || (active.payload.review_flow.submitted_by && (isQa || active.effective_status !== 'pending_review'))) && (
           <div className="rounded-xl border border-slate-200 p-4 bg-white space-y-3">
             {active.effective_status === 'approved_change_created' ? (
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5">
@@ -504,7 +558,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
                     <code className="font-mono font-semibold">{active.created_cc_id}</code>，写入 QA 变更控制与防篡改审计流。
                   </span>
                 </div>
-                <span className="font-mono text-[11px] text-emerald-700">幂等保护已锁定</span>
+                {active.created_cc_id && <button className="rounded-lg bg-teal-800 px-3 py-2 text-white" onClick={() => onOpenChange(active.created_cc_id!)}>打开正式变更单</button>}
               </div>
             ) : active.effective_status === 'rejected' ? (
               <div className="flex items-center gap-2 text-xs text-slate-700 bg-slate-100 rounded-lg px-3.5 py-2.5">
@@ -516,15 +570,17 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
             ) : (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-xs font-medium text-slate-800">
-                    审批意见 / 变更立案说明（写入审计流，防重复提交幂等键保护）
+                  <label htmlFor="impact-rationale" className="text-xs font-medium text-slate-800">
+                    审批意见 · 写下你同意立案或驳回的理由
                   </label>
                   <span className="text-[11px] text-slate-500">
                     当前身份：<strong className="text-slate-800">{activeRole.label}</strong>（{activeRole.actorName}）
                   </span>
                 </div>
                 <textarea
+                  id="impact-rationale"
                   value={rationale}
+                  maxLength={2000}
                   onChange={(e) => setRationale(e.target.value)}
                   rows={2}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600"
@@ -541,14 +597,14 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
                     ) : (
                       <>
                         <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
-                        <span>确认立案后将在单一数据库事务内同步生成 QA 变更单（CC-IA）与 SHA-256 审计记录。</span>
+                        <span>立案后生成正式变更单。批次放行仍须单独审核。</span>
                       </>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      disabled={!canReject || active.is_stale || submitting}
+                      disabled={!canReject || active.is_stale || submitting || !rationale.trim()}
                       onClick={() => void handleDecision('reject')}
                       className="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                     >
@@ -578,7 +634,7 @@ export const CrossStageImpactPanel: React.FC<CrossStageImpactPanelProps> = ({
                 {feedback.text}
               </div>
             )}
-          </div>
+          </div>)}
         </div>
       )}
     </section>

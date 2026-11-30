@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bot,
@@ -35,6 +35,7 @@ interface AgentDrawerProps {
   geminiModel?: string;
   campaignSnapshot?: InSilicoCampaignResult | null;
   initialPrompt?: string | null;
+  autoSubmitPrompt?: boolean;
   onConsumeInitialPrompt?: () => void;
   onJumpToItem: (role: RoleId, stage: StageId) => void;
   onApplyProposal?: (proposal: AgentProposalAction) => void;
@@ -100,6 +101,7 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
   geminiModel = 'gemini-flash-lite-latest',
   campaignSnapshot,
   initialPrompt = null,
+  autoSubmitPrompt = false,
   onConsumeInitialPrompt,
   onJumpToItem,
   onApplyProposal,
@@ -109,6 +111,7 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
   const [messages, setMessages] = useState<AgentQaMessage[]>([]);
   const [asking, setAsking] = useState(false);
   const [liveModelTag, setLiveModelTag] = useState<string | null>(null);
+  const submittedPrompt = useRef<string | null>(null);
 
   useEffect(() => {
     const scope = ROLE_SCOPE_LABELS[activeRole];
@@ -117,7 +120,6 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
         id: 'welcome',
         sender: 'agent',
         timestamp: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
-        tools_called: [`mount_role_scope(${activeRole})`, `bind_dossier(${program.program_id}, v${program.version})`],
         text:
           activeRole === 'sponsor'
             ? `已进入外部申办方零泄露问答模式（当前项目：${program.program_id}）。你可以查询公开里程碑与电子 CoA 状态；任何内部 OOS / 偏差 / CAPA 探测将被服务端白名单直接阻断。`
@@ -125,16 +127,6 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
       },
     ]);
   }, [program.program_id, activeRole]);
-
-  useEffect(() => {
-    if (open && initialPrompt && !asking) {
-      setTab('qa');
-      setInput(initialPrompt);
-      onConsumeInitialPrompt?.();
-    }
-  }, [open, initialPrompt, asking, onConsumeInitialPrompt]);
-
-  if (!open) return null;
 
   const quickPrompts = getQuickPromptsForRole(activeRole, program);
   const scope = ROLE_SCOPE_LABELS[activeRole];
@@ -193,8 +185,7 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
         );
         if (serverRes) {
           if (serverRes.llm_connected) setLiveModelTag(serverRes.model_used);
-          // When server has no Gemini key yet, prefer rich local deterministic engine for known quick queries
-          if (serverRes.model_used !== 'deterministic_fallback_no_key') {
+          if (serverRes.ok) {
             reply = {
               id: `srv-${Date.now()}`,
               sender: 'agent',
@@ -211,7 +202,11 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
       }
 
       if (!reply) {
-        reply = evaluateAgentQuestion(q, program, activeRole, campaignSnapshot);
+        reply = backendConnected ? {
+          id: `error-${Date.now()}`, sender: 'agent',
+          timestamp: new Date().toLocaleTimeString('zh-CN', { hour12: false }),
+          text: '协理请求失败。请检查服务连接后重试，已打开的卷宗证据仍可复核。',
+        } : { ...evaluateAgentQuestion(q, program, activeRole, campaignSnapshot), tools_called: undefined };
       }
       setMessages((prev) => [...prev, reply!]);
     } finally {
@@ -219,9 +214,21 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (!initialPrompt) { submittedPrompt.current = null; return; }
+    if (!open || asking || submittedPrompt.current === initialPrompt) return;
+    submittedPrompt.current = initialPrompt;
+    setTab('qa');
+    if (autoSubmitPrompt) void handleAsk(initialPrompt);
+    else setInput(initialPrompt);
+    onConsumeInitialPrompt?.();
+  }, [open, initialPrompt, asking, autoSubmitPrompt, onConsumeInitialPrompt]);
+
+  if (!open) return null;
+
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/40 flex justify-end">
-      <div className="w-full max-w-xl bg-white h-full border-l border-slate-200 shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-40 bg-slate-900/40 flex justify-end xl:pointer-events-none xl:bg-transparent">
+      <div aria-label="任务对话" className="w-full max-w-xl bg-white h-full border-l border-slate-200 shadow-2xl flex flex-col xl:pointer-events-auto xl:max-w-[400px]">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-[#0B1F1C] text-white">
           <div className="flex items-center gap-2.5">
@@ -246,7 +253,7 @@ export const AgentCopilotDrawer: React.FC<AgentDrawerProps> = ({
               </p>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="p-1 text-slate-300 hover:text-white cursor-pointer">
+          <button type="button" aria-label="关闭任务对话" onClick={onClose} className="p-1 text-slate-300 hover:text-white cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>

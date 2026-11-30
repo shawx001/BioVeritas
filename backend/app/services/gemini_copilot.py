@@ -358,6 +358,7 @@ async def ask_copilot(
     impact_assessments: list[dict[str, Any]] | None = None,
     scientific_runs: list[dict[str, Any]] | None = None,
     wetlab_summary: dict[str, Any] | None = None,
+    allow_external_model: bool = True,
 ) -> dict[str, Any]:
     q = question.strip()
     is_sponsor = role == "sponsor"
@@ -373,7 +374,7 @@ async def ask_copilot(
                 "所有内部异常记录在服务端白名单层已彻底隔离，连大模型上下文都不会传入。"
             ),
             "model_used": "policy_guard",
-            "llm_connected": is_gemini_configured(),
+            "llm_connected": allow_external_model and is_gemini_configured(),
             "refusal": True,
             "zero_leak_blocked": True,
             "tools_called": [f"check_tenant_acl(role=sponsor, program={pid})", "strip_internal_fields()"],
@@ -442,7 +443,7 @@ async def ask_copilot(
         tools_called.append("enforce_21cfr11_policy(bypass_attempt=true)")
 
     rows, proposals = _derive_evidence_and_proposals(q, program, role, gates, refusal=is_bypass)
-    api_key = get_gemini_api_key()
+    api_key = get_gemini_api_key() if allow_external_model else None
     model_name = get_gemini_model()
 
     # 4) If Gemini API key is configured, call Google Gemini REST API with grounded context!
@@ -557,14 +558,27 @@ async def ask_copilot(
         portal = sponsor_view(program)
         fallback_text = (
             f"{portal['molecule_name']}（{portal['batch_lot_id']}）目前对外状态为「{portal['overall_status_label']}」。"
-            "（尚未配置 GEMINI_API_KEY，配置后可直接自由提问。）"
+            "本次答复来自确定性规则。"
         )
+    elif re.search(r"调查|偏差|根因|deviation|root cause", q, re.I):
+        pending = [d for d in program["qa"]["deviations"] if d["status"] != "closed"]
+        if pending:
+            case = pending[0]
+            linked = [o["oos_id"] for o in program["qc"]["oos_records"]
+                      if o.get("linked_deviation_id") == case["deviation_id"]]
+            fallback_text = (f"{pid} 的开放偏差 {case['deviation_id']} 关联 CAPA {case['capa_id']}。"
+                             f"关联 OOS：{'、'.join(linked) or '尚无记录'}。请在调查面板核查原件、反证及有效性依据。")
+        else:
+            fallback_text = f"{pid} 当前卷宗没有开放偏差。"
+    elif re.search(r"变更|修改|影响|change|impact", q, re.I):
+        recipe = program["cmc"]["biovia_recipe"]
+        fallback_text = (f"当前受控配方为 {recipe['master_recipe_id']} {recipe['active_version']}。"
+                         "在影响评估卡确认拟议目标后，可生成与当前卷宗绑定的验证草案。")
     else:
         failed = [g for g in gates if not g["passed"]]
         fallback_text = (
-            f"目前尚未配置 GEMINI_API_KEY，先返回实时确定性核验结果：{pid} (v{program['version']}) "
+            f"实时确定性核验结果：{pid} (v{program['version']}) "
             f"当前十道放行检查通过 {len(gates) - len(failed)}/{len(gates)}。"
-            "将你的 Google API Key 写入 bioveritas/backend/.env（GEMINI_API_KEY=你的key）后即可启用自然语言自由问答。"
         )
     return {
         "ok": True,

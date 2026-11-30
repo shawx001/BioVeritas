@@ -13,7 +13,7 @@ from .auth import actor_info, sponsor_directory
 from .db import ConflictError, RELEASE_ACTION, Store
 from .programs import new_program, seeds, sponsor_view, summarize
 from .schemas import FixedReferenceRequest, ModalityDistributionRequest, NewProgram
-from .services import quality, records
+from .services import quality, records, recipe_search
 from .services.gemini_copilot import ask_copilot, get_gemini_model, is_gemini_configured
 from .services.gpu_bio_models import fixed_inference, latest_reference, reference_check
 from .services.impact_analysis import build_impact_assessment
@@ -51,15 +51,17 @@ def envelope(status, message, **extra):
                         blockers=[message] if status>=400 else [],**extra))
 
 
-def create_app(database_url=None):
-    store=Store(database_url or os.environ.get("DATABASE_URL",DEFAULT_DB))
+def create_app(database_url=None, *, guided_demo=False):
+    demo_url="sqlite:///:memory:"
+    store=Store(demo_url if guided_demo else database_url or os.environ.get("DATABASE_URL",DEFAULT_DB))
+    active_requests=0
     @asynccontextmanager
     async def lifespan(application):
         store.initialize(seeds())
         yield
         store.engine.dispose()
 
-    app=FastAPI(title="BioVeritas CRDMO OS",version="3.0.0",lifespan=lifespan)
+    app=FastAPI(title="BioVeritas — AI EBR & Manufacturing Intelligence",version="3.0.0",lifespan=lifespan)
     app.state.store=store
     app.state.sponsors=sponsor_directory()
 
@@ -74,7 +76,43 @@ def create_app(database_url=None):
                 return envelope(403,"Sponsor access denied")
         return await call_next(request)
 
-    app.add_middleware(CORSMiddleware,allow_origins=["http://127.0.0.1:5174","http://localhost:5174"],
+    if guided_demo:
+        reset_path=PREFIX+"/guided-demo/reset"
+
+        @app.middleware("http")
+        async def track_demo_requests(request,call_next):
+            nonlocal active_requests
+            if request.url.path.rstrip("/")==reset_path:
+                return await call_next(request)
+            active_requests+=1
+            try:
+                return await call_next(request)
+            finally:
+                active_requests-=1
+
+        @app.post(reset_path)
+        async def reset_guided_demo(identity=Depends(actor_info)):
+            nonlocal store
+            if identity[0]!="qa":
+                return envelope(403,"Guided Demo reset requires QA role")
+            if active_requests:
+                return envelope(409,"Wait for current demo operations to finish and retry")
+            replacement=Store(demo_url)
+            try:
+                replacement.initialize(seeds())
+            except Exception:
+                replacement.engine.dispose()
+                raise
+            previous=store
+            store=replacement
+            app.state.store=replacement
+            previous.engine.dispose()
+            return envelope(200,"Guided Demo restored from synthetic fixtures")
+
+    origins=["http://127.0.0.1:5174","http://localhost:5174"]
+    if os.getenv("BIO_FRONTEND_ORIGIN"):
+        origins.append(os.environ["BIO_FRONTEND_ORIGIN"])
+    app.add_middleware(CORSMiddleware,allow_origins=origins,
                        allow_methods=["GET","POST","PATCH"],
                        allow_headers=["Content-Type","X-Actor-Role","X-Actor-Name","If-Match","Idempotency-Key"])
 
@@ -108,7 +146,7 @@ def create_app(database_url=None):
             conn.execute(text("SELECT 1"))
         return dict(status="ok",database=store.dialect,api_version="3.0.0",configured_ai_mode=os.getenv("BIO_AI_MODE","proxy"),
                     model_backend="deterministic_proxy",iptm_is_real_folding=False,
-                    gemini_configured=is_gemini_configured(),gemini_model=get_gemini_model())
+                    guided_demo=guided_demo,gemini_configured=not guided_demo and is_gemini_configured(),gemini_model=get_gemini_model())
 
     @app.get(PREFIX+"/programs")
     def listing(identity=Depends(actor_info)):
@@ -320,6 +358,17 @@ def create_app(database_url=None):
         return envelope(201,"5-step Scientific Agent Workflow executed and persisted",
                         run=saved_run,campaign=saved_camp,assessment=saved_assessment)
 
+    @app.post(PREFIX+"/programs/{program_id}/recipe-search")
+    def match_recipe(program_id:str,body:dict=Body(...),identity=Depends(actor_info)):
+        p=visible_program(program_id,identity)
+        query=body.get("query")
+        if not isinstance(query,str) or not 1 <= len(query.strip()) <= 4000:
+            raise HTTPException(422,"请输入 1 至 4000 字的任务描述")
+        try:
+            return recipe_search.search_recipe(p,query.strip())
+        except recipe_search.SearchUnavailable as exc:
+            raise HTTPException(503,str(exc)) from exc
+
     @app.get(PREFIX+"/programs/{program_id}/impact-analyses")
     def list_impact_analyses(program_id:str,identity=Depends(actor_info)):
         if identity[0]=="sponsor":
@@ -333,10 +382,57 @@ def create_app(database_url=None):
         if role=="sponsor":
             raise HTTPException(403,"Sponsor access denied")
         p=get(program_id)
+        structured = "phase_code" in body or "target_value" in body
+        if structured:
+            question=str(body.get("query",""))[:4000]
+            if body.get("expected_version") != p["version"]:
+                raise HTTPException(409,"卷宗已更新，请重新确认配方")
+            phase=next((x for x in p["cmc"]["biovia_recipe"]["phases"] if x["phase_code"]==body.get("phase_code")),None)
+            if not phase or program_id!="WX-409" or phase["phase_code"]!="PH-ELUTE-01":
+                raise HTTPException(422,"当前步骤尚未配置变更验证计划")
+            value=str(body.get("target_value","")).strip()
+            if not re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]{1,16})?",value) or not 0<=float(value)<=14 or float(value)==phase["setpoint"]:
+                raise HTTPException(422,"请输入有效且不同于当前设定的 pH 数值")
+            body=dict(change_type="elution_ph_window",change_title=f'{phase["phase_code"]} · {phase["param_name"]}变更',
+                      change_from=f'pH {phase["setpoint"]}（受控 Recipe）',change_to=f"pH {value}")
         all_progs=store.list_programs()
         record=build_impact_assessment(p,all_progs,actor,role,change_spec=body if isinstance(body,dict) else None)
+        if structured:
+            payload=record["payload_json"]
+            payload["review_flow"]={"items":{}, "submitted_by":None}
+            try:
+                payload["semantic_evidence"]={"model":recipe_search.MODEL,
+                    "matches":recipe_search.evidence_matches(p,question,phase)}
+            except recipe_search.SearchUnavailable:
+                payload["semantic_evidence"]={"model":None,"matches":[]}
         saved=store.create_impact_assessment(record)
         return envelope(201,"Cross-stage impact assessment generated",assessment=saved)
+
+    @app.post(PREFIX+"/programs/{program_id}/impact-analyses/{assessment_id}/review")
+    def review_impact(program_id:str,assessment_id:str,body:dict=Body(...),identity=Depends(actor_info)):
+        role,actor=identity
+        if role not in ("scientist","qa"):
+            raise HTTPException(403,"仅 CMC 或 QA 可复核")
+        action=body.get("action")
+        key=body.get("dimension")
+        if action == "handoff":
+            if role != "scientist":
+                raise HTTPException(403,"只有提出变更的 CMC 可确认这份交接单")
+            if not isinstance(body.get("actions"), dict) or not isinstance(body.get("expected_items"), dict):
+                raise HTTPException(422,"请核对完整交接单")
+        elif action not in ("include","follow_up","exclude","submit") or (action!="submit" and not isinstance(key,str)):
+            raise HTTPException(422,"请选择有效的复核操作")
+        reason=body.get("reason","")
+        if not isinstance(reason,str) or len(reason)>1000 or (action=="exclude" and not reason.strip()):
+            raise HTTPException(422,"排除验证项目需要填写理由，最多 1000 字")
+        try:
+            result=store.review_impact(program_id,assessment_id,actor,role,action,key,reason.strip(),
+                                       body.get("actions"),body.get("expected_items"))
+        except PermissionError as exc:
+            raise HTTPException(403,str(exc))
+        except KeyError:
+            raise HTTPException(404,"找不到评估或复核项")
+        return {"assessment":result}
 
     @app.post(PREFIX+"/programs/{program_id}/impact-analyses/{assessment_id}/decision")
     def decide_impact_analysis(program_id:str,assessment_id:str,request:Request,
@@ -390,7 +486,8 @@ def create_app(database_url=None):
         sci_runs=None if role=="sponsor" else store.list_scientific_agent_runs(program_id)[:2]
         wl_summary=None if role=="sponsor" else summarize_wetlab_records(store.list_wetlab_records(program_id))
         return await ask_copilot(p,role,actor,q,history=history,campaign_summary=campaign_summary,
-                                 impact_assessments=assessments,scientific_runs=sci_runs,wetlab_summary=wl_summary)
+                                 impact_assessments=assessments,scientific_runs=sci_runs,wetlab_summary=wl_summary,
+                                 allow_external_model=not guided_demo)
 
     def handler(template,service):
         def run(program_id:str,request:Request,body:dict=Body(default_factory=dict),identity=Depends(actor_info)):
@@ -474,5 +571,5 @@ def create_app(database_url=None):
     return app
 
 
-app=create_app()
+app=create_app(guided_demo=os.getenv("BIO_GUIDED_DEMO")=="1")
 

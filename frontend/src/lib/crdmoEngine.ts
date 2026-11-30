@@ -636,11 +636,11 @@ export function deriveAgentWorkItems(program: CrdmoProgram): AgentWorkItem[] {
   if (program.qa.lot_status !== 'released' && blockers.length === 0) {
     items.push({
       id: `${program.program_id}-ag-qa-ready`,
-      agent_name: 'QA 8 门禁 BRBE 协理 Agent',
+      agent_name: 'QA 十项门禁 BRBE 协理',
       target_role: 'qa',
       stage: 'qa',
       severity: 'info',
-      title: '全部 8 项法定放行门禁已清零，可进行独立 QP 放行',
+      title: '十项放行门禁通过，待 QA 人工决定',
       summary: `批次 ${program.manufacturing.batch_lot_id} 物料平衡与全链路记录均已达标，请独立 QP 签署 21 CFR Part 11 电子签名。`,
       suggested_action_label: '前往阶段 05',
     });

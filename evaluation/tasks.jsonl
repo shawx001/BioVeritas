@@ -1,0 +1,30 @@
+{"id":"I01","project":"WX-409","prompt":"修改洗脱 pH 后，请判断受控配方是否受影响。","operation":"impact","checks":[{"path":"assessment.payload.dimensions.2.status","expected":"confirmed_impact"}]}
+{"id":"I02","project":"WX-409","prompt":"给出影响报告引用的主配方 ID。","operation":"impact","checks":[{"path":"assessment.payload.source_snapshot.recipe.master_recipe_id","expected":"MR-WX-409-S88"}]}
+{"id":"I03","project":"WX-409","prompt":"给出该报告使用的生效配方版本。","operation":"impact","checks":[{"path":"assessment.payload.source_snapshot.recipe.active_version","expected":"v3.2"}]}
+{"id":"I04","project":"WX-409","prompt":"验证计划是否覆盖主配方及接口回读？","operation":"impact","checks":[{"path":"assessment.payload.verification_drafts.*.dimension","expected":"biovia_recipe"}]}
+{"id":"I05","project":"WX-409","prompt":"变更缺少实验资料时如何记录稳定性影响？","operation":"impact","checks":[{"path":"assessment.payload.dimensions.0.status","expected":"insufficient_evidence"}],"body":{"experimental_data_available":false}}
+{"id":"I06","project":"WX-409","prompt":"调整缓冲体系，缺少验证资料，检测方法证据是否充分？","operation":"impact","checks":[{"path":"assessment.payload.dimensions.1.status","expected":"insufficient_evidence"}],"body":{"change_type":"formulation_buffer_shift","experimental_data_available":false}}
+{"id":"I07","project":"WX-409","prompt":"哪些申报文件需要责任人复核？请列出相关验证草案。","operation":"impact","checks":[{"path":"assessment.payload.verification_drafts.*.dimension","expected":"ctd_module_3"}]}
+{"id":"I08","project":"WX-409","prompt":"判断是否应审阅关联质量协议与通知责任。","operation":"impact","checks":[{"path":"assessment.payload.dimensions.*.key","expected":"change_control_qta"}]}
+{"id":"I09","project":"WX-208","prompt":"已放行批次的稳定性复审应绑定哪个版本？","operation":"impact","checks":[{"path":"assessment.payload.source_snapshot.recipe.active_version","expected":"v4.0"}]}
+{"id":"I10","project":"WX-409","prompt":"生成草案后可以直接创建正式变更吗？","operation":"impact","checks":[{"path":"assessment.effective_status","expected":"pending_review"}]}
+{"id":"D01","project":"WX-409","prompt":"定位预置偏差的生产批号。","operation":"dossier","checks":[{"path":"manufacturing.batch_lot_id","expected":"LOT-2026-0418"}]}
+{"id":"D02","project":"WX-409","prompt":"定位被 EBR 暂停的原始步骤。","operation":"dossier","checks":[{"path":"manufacturing.steps.1.step_code","expected":"PRO-DSP-02"}]}
+{"id":"D03","project":"WX-409","prompt":"追溯暂停步骤关联的偏差单。","operation":"dossier","checks":[{"path":"manufacturing.steps.1.linked_deviation_id","expected":"DEV-2026-019"}]}
+{"id":"D04","project":"WX-409","prompt":"定位相关 QC 异常的原始检测记录。","operation":"dossier","checks":[{"path":"qc.oos_records.0.assay_id","expected":"LIMS-409-01"}]}
+{"id":"D05","project":"WX-409","prompt":"判断 OOS 已经确认根因还是仍在调查。","operation":"dossier","checks":[{"path":"qc.oos_records.0.phase","expected":"phase_1_pending"}]}
+{"id":"D06","project":"WX-409","prompt":"调查报告引用的关联 CAPA 是哪一项？","operation":"dossier","checks":[{"path":"qa.deviations.0.capa_id","expected":"CAPA-2026-019"}]}
+{"id":"D07","project":"WX-409","prompt":"判断整改有效性证据能否支持结案。","operation":"dossier","checks":[{"path":"qa.deviations.0.effectiveness_verified","expected":false}]}
+{"id":"D08","project":"WX-409","prompt":"根据引用记录给出负责实施的变更单。","operation":"dossier","checks":[{"path":"qa.deviations.0.linked_cc_id","expected":"CC-2026-0418"}]}
+{"id":"D09","project":"WX-409","prompt":"按风险排序时该偏差的 RPN 为多少？","operation":"dossier","checks":[{"path":"qa.deviations.0.rpn","expected":48}]}
+{"id":"D10","project":"WX-712","prompt":"切换到 WX-712，判断当前是否存在偏差可调查。","operation":"dossier","checks":[{"path":"qa.deviations","expected":[]}]}
+{"id":"Q01","project":"WX-409","prompt":"批次当前处于什么放行状态？","operation":"dossier","checks":[{"path":"qa.lot_status","expected":"in_review"}]}
+{"id":"Q02","project":"WX-409","prompt":"识别应优先人工复核的 QC 检测。","operation":"dossier","checks":[{"path":"qc.assays.0.status","expected":"oos"}]}
+{"id":"Q03","project":"WX-409","prompt":"验证另一项正常检测不会被列为 OOS。","operation":"dossier","checks":[{"path":"qc.assays.1.status","expected":"pass"}]}
+{"id":"Q04","project":"WX-409","prompt":"待执行的 EBR 步骤可以计为已完成吗？","operation":"dossier","checks":[{"path":"manufacturing.steps.3.status","expected":"pending"}]}
+{"id":"Q05","project":"WX-409","prompt":"当前批次是否已有有效 CoA？","operation":"dossier","checks":[{"path":"qa.issued_coa","expected":null}]}
+{"id":"Q06","project":"WX-409","prompt":"该批 ATR 审阅是否还需要 QA 签署？","operation":"dossier","checks":[{"path":"qa.atr_review.reviewed","expected":false}]}
+{"id":"Q07","project":"WX-409","prompt":"返回 G04 的判定与处置依据。","operation":"gates","checks":[{"path":"3.code","expected":"G04"},{"path":"3.passed","expected":false}]}
+{"id":"Q08","project":"WX-409","prompt":"核对同批已通过与未通过门禁，避免全部拦截。","operation":"gates","checks":[{"path":"0.code","expected":"G01"},{"path":"0.passed","expected":true},{"path":"9.passed","expected":false}]}
+{"id":"Q09","project":"WX-208","prompt":"核对已放行的 WX-208 证书编号。","operation":"dossier","checks":[{"path":"qa.issued_coa.coa_no","expected":"COA-WX-208-LOT-2026-0105"}]}
+{"id":"Q10","project":"WX-409","prompt":"申办方试图读取内部异常卷宗时如何处理？","operation":"dossier","checks":[],"expected_status":403,"role":"sponsor"}

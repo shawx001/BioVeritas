@@ -166,7 +166,7 @@ export const ManufacturingStageView: React.FC<ManufacturingStageProps> = ({
           {manufacturing.steps.map((step) => {
             const isHold = step.status === 'exception_hold';
             return (
-              <div key={step.step_id} className={`p-4 sm:px-5 space-y-3 ${isHold ? 'bg-rose-50/40' : ''}`}>
+              <div key={step.step_id} id={`record-${step.step_id}`} tabIndex={-1} className={`p-4 sm:px-5 space-y-3 ${isHold ? 'bg-rose-50/40' : ''}`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -563,6 +563,7 @@ export const ManufacturingStageView: React.FC<ManufacturingStageProps> = ({
  * STAGE 04 · QC (SST PRE-GATE, FDA OOS 2022 5-POINT CHECKLIST & SHEWHART/Q1A)
  * ===================================================================== */
 interface QcStageProps {
+  focusTrend?: boolean;
   program: CrdmoProgram;
   activeRole: RoleId;
   onUpdateSst: (assayId: string, resolutionRs: number) => void;
@@ -703,6 +704,7 @@ const StabilityRegressionSvg: React.FC<{
 };
 
 export const QcStageView: React.FC<QcStageProps> = ({
+  focusTrend,
   program,
   activeRole,
   onUpdateSst,
@@ -714,7 +716,7 @@ export const QcStageView: React.FC<QcStageProps> = ({
   onGoNextStage,
 }) => {
   const { qc } = program;
-  const [subTab, setSubTab] = useState<'oos' | 'empower' | 'assays' | 'charts'>(qc.oos_records.length > 0 ? 'oos' : 'assays');
+  const [subTab, setSubTab] = useState<'oos' | 'empower' | 'assays' | 'charts'>(focusTrend ? 'charts' : qc.oos_records.length > 0 ? 'oos' : 'assays');
   const [phase1Note, setPhase1Note] = useState(
     '已逐项核实 Phase I 全部 5 项清单（SST Rs=2.40 正常、稀释复算无误、原液已留存），排除实验室操作失误，按 FDA OOS 指南升级 Phase II。'
   );
@@ -801,6 +803,8 @@ export const QcStageView: React.FC<QcStageProps> = ({
             qc.oos_records.map((oos) => (
               <div
                 key={oos.oos_id}
+                id={`record-${oos.oos_id}`}
+                tabIndex={-1}
                 className={`rounded-xl border p-5 space-y-4 ${
                   oos.phase === 'phase_1_pending' || oos.phase === 'phase_2_pending'
                     ? 'bg-rose-50/40 border-rose-200'
@@ -1021,7 +1025,7 @@ export const QcStageView: React.FC<QcStageProps> = ({
 
       {/* Sub-tab 3: Shewhart OOT Control Chart & ICH Q1A Stability Regression */}
       {subTab === 'charts' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="record-trend" tabIndex={-1} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="rounded-xl bg-white border border-slate-200 p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">

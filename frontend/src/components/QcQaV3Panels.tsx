@@ -1,3 +1,5 @@
+import { ReviewEvidenceForm, type ReviewEvidence } from './ReviewEvidenceForm';
+import { lotStatus } from '../lib/manufacturingWorkspace';
 import React, { useMemo } from 'react';
 import {
   Activity,
@@ -186,9 +188,10 @@ export const QaV3GovernancePanel: React.FC<{
   program: CrdmoProgram;
   activeRole: RoleId;
   onToggleLmsTraining: (actorName: string) => void;
-  onApproveCcQta: (ccId: string) => void;
+  onApproveCcQta: (ccId: string, evidence: ReviewEvidence) => Promise<{ok: boolean; message: string}>;
+  onOpenAssessment: (id: string) => void;
   onSignAtr: () => void;
-}> = ({ program, activeRole, onToggleLmsTraining, onApproveCcQta, onSignAtr }) => {
+}> = ({ program, activeRole, onToggleLmsTraining, onApproveCcQta, onOpenAssessment, onSignAtr }) => {
   const { lms_training, change_controls, atr_review, issued_coa } = program.qa;
   const isQa = activeRole === 'qa';
 
@@ -298,7 +301,7 @@ export const QaV3GovernancePanel: React.FC<{
           <div className="rounded-xl bg-white border border-slate-200 p-4 space-y-2.5">
             <div className="font-semibold text-slate-900">变更控制与申办方 QTA 通知义务</div>
             {change_controls.map((cc) => (
-              <div key={cc.cc_id} className="rounded-lg bg-slate-50 border border-slate-200 p-2.5 space-y-1.5">
+              <div key={cc.cc_id} id={`record-${cc.cc_id}`} tabIndex={-1} className="rounded-lg bg-slate-50 border border-slate-200 p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
                   <span className="font-bold text-slate-900">{cc.cc_id}</span>
                   <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -306,20 +309,15 @@ export const QaV3GovernancePanel: React.FC<{
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-700">{cc.title}</div>
-                <div className="flex items-center justify-between pt-1">
-                  <span className={`text-[11px] font-medium ${cc.sponsor_notified_approved ? 'text-teal-700' : 'text-amber-800'}`}>
-                    {cc.sponsor_notified_approved ? '✓ 已获申办方 QTA 书面同意' : '需提前 30 天征得申办方 QTA 同意'}
-                  </span>
-                  {!cc.sponsor_notified_approved && (
-                    <button
-                      type="button"
-                      onClick={() => onApproveCcQta(cc.cc_id)}
-                      className="px-2.5 py-1 rounded bg-slate-900 text-white text-[10.5px] hover:bg-teal-800 cursor-pointer"
-                    >
-                      登记 QTA 同意并生效
-                    </button>
-                  )}
-                </div>
+                {cc.source_assessment_id && <div className="space-y-1 border-y border-slate-200 py-2 text-sm">
+                  <p><strong>工艺变更已立案</strong> · 本批 {program.manufacturing.batch_lot_id} {lotStatus[program.qa.lot_status]}</p>
+                  <button className="text-teal-800 underline" onClick={() => onOpenAssessment(cc.source_assessment_id!)}>查看验证范围与待补证记录 · {cc.source_assessment_id}</button>
+                </div>}
+                <p className="text-sm">{cc.sponsor_notified_approved ? '已登记申办方同意' : cc.qta_sponsor_approval_required
+                  ? '下一步由 QA 核对申办方书面同意，再登记依据。' : '此变更单无需申办方事先同意。'} {cc.record_id}</p>
+                {isQa && cc.status === 'Open' && cc.qta_sponsor_approval_required && !cc.sponsor_notified_approved &&
+                  <ReviewEvidenceForm label="登记申办方书面同意" onSave={evidence => onApproveCcQta(cc.cc_id, evidence)} />}
+
               </div>
             ))}
           </div>

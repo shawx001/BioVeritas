@@ -567,6 +567,8 @@ export interface ReleaseSnapshot {
 }
 
 export interface PostReleaseEvent {
+  record_id?: string;
+  resolution?: string;
   event_id: string;
   event_type: 'stability_oot' | 'regulatory_query' | 'field_alert';
   timepoint: string;
@@ -586,6 +588,8 @@ export interface LmsTrainingRecord {
 }
 
 export interface ChangeControlItem {
+  source_assessment_id?: string;
+  record_id?: string;
   cc_id: string;
   title: string;
   classification: 'Major' | 'Moderate' | 'Minor';
@@ -804,6 +808,7 @@ export interface AgentWorkItem {
 }
 
 export interface AuditEvent {
+  source_audit_json?: AuditEvent[];
   event_hash?: string;
   event_id: string;
   version: number;

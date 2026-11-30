@@ -169,7 +169,7 @@ export const SponsorPortalView: React.FC<SponsorPortalViewProps> = ({
                     </span>
                   ) : del.available ? (
                     <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-medium shrink-0">
-                      待确认
+                      {del.requires_sponsor_signoff ? '待确认签收' : '已发布 · 无需签收'}
                     </span>
                   ) : (
                     <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] shrink-0">

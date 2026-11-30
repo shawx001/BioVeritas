@@ -144,6 +144,42 @@ def _dimension(
     }
 
 
+VERIFICATION_CHECKS = {
+    "biovia_recipe": ("对照受控 Recipe 与拟议差异，复核工艺步骤和接口映射，记录回读证据。",
+                      "每个改动对象均能追溯到受控版本和批准的接受标准，接口差异有责任人。"),
+    "analytical_methods": ("核对受影响的检测方法版本、适用性资料和审核人。",
+                           "每个关联方法均有适用性结论或经批准的补证任务。"),
+    "aggregation_stability": ("核查可归属于拟议条件的质量和稳定性记录，记录缺失及反证。",
+                              "支持、反对和缺失证据分别留痕，缺失时保留待验证状态。"),
+    "ctd_module_3": ("让文件责任人核对引用的受控章节和变更范围。",
+                     "每个关联章节有处置结论、依据和责任人。"),
+    "change_control_qta": ("核对当前变更单与质量协议中的审阅和通知责任。",
+                           "审阅签批和通知义务有证据引用或指定跟进人。"),
+    "historical_batches": ("复核历史批次与本批的配方版本、来源和可比性。",
+                           "仅引用可追溯批次，记录不可比项及缺失证据。"),
+}
+
+
+def _verification_drafts(dimensions, recipe_label, version):
+    drafts = []
+    for dimension in dimensions:
+        key = dimension["key"]
+        if dimension["status"] == "not_applicable" or key not in VERIFICATION_CHECKS:
+            continue
+        step, expected = VERIFICATION_CHECKS[key]
+        drafts.append({
+            "case_id": f"VT-{key}",
+            "dimension": key,
+            "title": dimension["title"],
+            "preconditions": f"锁定卷宗 v{version}、受控 Recipe 及拟议变更范围；由责任人确认执行环境。",
+            "steps": step,
+            "expected_result": expected,
+            "evidence_sources": list(dict.fromkeys([recipe_label, *dimension["dependent_objects"]])),
+            "evidence_gap": dimension["evidence_gap"],
+        })
+    return drafts
+
+
 def build_impact_assessment(
     program: dict[str, Any],
     all_programs: list[dict[str, Any]],
@@ -443,7 +479,6 @@ def build_impact_assessment(
             "tool": "get_program_dossier",
             "business_label": f"读取卷宗 {pid} v{program['version']} 快照",
             "objects_scanned": 1 + len(variants),
-            "duration_ms": 11,
             "provenance_tier": "computed",
         },
         {
@@ -451,7 +486,6 @@ def build_impact_assessment(
             "tool": "check_biovia_recipe",
             "business_label": f"核验 BIOVIA 受控配方 {r_snap['master_recipe_id']} {r_snap['active_version']}",
             "objects_scanned": 1 + len(phases),
-            "duration_ms": 14,
             "provenance_tier": "computed",
         },
         {
@@ -459,7 +493,6 @@ def build_impact_assessment(
             "tool": "check_qc_methods_and_stability",
             "business_label": f"检索 {len(assays)} 项 QC 方法与 {len(stability_points)} 个稳定性时间点",
             "objects_scanned": len(assays) + len(stability_points) + len(method_quals),
-            "duration_ms": 18,
             "provenance_tier": "measured" if stability_points else "computed",
         },
         {
@@ -467,7 +500,6 @@ def build_impact_assessment(
             "tool": "scan_lineage_and_historical_lots",
             "business_label": f"扫描历史批次（{len(historical_lots)} 批）与候选序列谱系",
             "objects_scanned": 1 + len(historical_lots) + len(sibling_refs),
-            "duration_ms": 15,
             "provenance_tier": "computed",
         },
         {
@@ -475,7 +507,6 @@ def build_impact_assessment(
             "tool": "evaluate_change_control_qta",
             "business_label": f"核查 {len(change_controls)} 项变更单与申办方 {sponsor} QTA 条款",
             "objects_scanned": 1 + len(change_controls),
-            "duration_ms": 9,
             "provenance_tier": "computed",
         },
     ]
@@ -505,6 +536,7 @@ def build_impact_assessment(
             "captured_at": now,
         },
         "dimensions": dimensions,
+        "verification_drafts": _verification_drafts(dimensions, recipe_label, program["version"]),
         "summary_counts": {
             "tools_executed": len(tool_trace),
             "objects_identified": total_objects,

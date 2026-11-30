@@ -201,7 +201,13 @@ class Store:
     @staticmethod
     def _enrich_assessment(row_map, live_program):
         item = dict(row_map)
-        payload = item.pop("payload_json")
+        payload = deepcopy(item.pop("payload_json"))
+        flow = payload.get("review_flow")
+        dimensions = payload.get("dimensions", [])
+        if flow is not None and dimensions and all(d["status"] != "not_applicable" for d in dimensions):
+            flow.setdefault("suggestions", {
+                d["key"]: "follow_up" if d.get("evidence_gap") else "include" for d in dimensions
+            })
         item["payload"] = payload
         is_stale, stale_reason = detect_staleness(item, live_program)
         item["is_stale"] = is_stale
@@ -229,6 +235,50 @@ class Store:
                 .order_by(impact_assessments.c.created_at.desc())
             ).mappings().all()
             return [self._enrich_assessment(r, live) for r in rows]
+
+    def review_impact(self, program_id, assessment_id, actor, role, action, key, reason, actions=None, expected_items=None):
+        with self._transaction(write=True) as conn:
+            live = self._document(conn, self._row(conn, program_id, lock=True))
+            query = select(impact_assessments).where(impact_assessments.c.program_id == program_id,
+                                                     impact_assessments.c.assessment_id == assessment_id)
+            row = conn.execute(query).mappings().one_or_none()
+            if row is None:
+                raise KeyError(assessment_id)
+            current = self._enrich_assessment(row, live)
+            payload = deepcopy(current["payload"])
+            flow = payload.get("review_flow")
+            if current["effective_status"] != "pending_review" or flow is None:
+                raise ConflictError("此草案无法继续复核，请检查快照状态")
+            keys = {dim["key"] for dim in payload["dimensions"]}
+            if action == "handoff":
+                if role != "scientist" or current["created_by"] != actor:
+                    raise PermissionError("请由这份评估的发起人交接")
+                proposed = dict(flow.get("suggestions", {}))
+                proposed.update({k: v["action"] for k, v in flow["items"].items()})
+                if not flow.get("suggestions") or set(proposed) != keys or actions != proposed:
+                    raise ConflictError("清单已变化，请重新打开并核对")
+            if flow["submitted_by"]:
+                if action == "submit" or (action == "handoff" and flow["submitted_by"] == actor):
+                    return current
+                raise ConflictError("已提交 QA，复核清单已锁定")
+            now = datetime.now(timezone.utc).isoformat()
+            if action == "handoff":
+                if expected_items != flow["items"]:
+                    raise ConflictError("已有其他复核记录，请重新打开并核对")
+                for dimension, choice in actions.items():
+                    flow["items"].setdefault(dimension, {"action":choice, "actor":actor, "role":role, "at":now, "reason":""})
+                flow.update(submitted_by=actor, submitted_at=now)
+            elif action == "submit":
+                if keys != set(flow["items"]):
+                    raise ConflictError("请先逐项确认验证范围或标记待补证据")
+                flow.update(submitted_by=actor, submitted_at=now)
+            else:
+                if key not in keys:
+                    raise KeyError(key)
+                flow["items"][key] = {"action":action, "actor":actor, "role":role, "at":now, "reason":reason}
+            conn.execute(impact_assessments.update().where(
+                impact_assessments.c.assessment_id == assessment_id).values(payload_json=payload))
+            return self._enrich_assessment(conn.execute(query).mappings().one(), live)
 
     def decide_impact_assessment(
         self,
@@ -282,6 +332,9 @@ class Store:
                         f"Assessment snapshot is stale ({enriched['stale_reason']}); re-evaluate before approval"
                     )
 
+                flow = enriched["payload"].get("review_flow")
+                if decision == "approve" and flow is not None and not flow["submitted_by"]:
+                    raise ConflictError("草案尚未完成复核并提交 QA")
                 now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
                 updated_payload = deepcopy(prior["payload_json"])
                 created_cc_id = None

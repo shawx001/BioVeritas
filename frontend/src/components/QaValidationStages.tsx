@@ -1,3 +1,4 @@
+import { ReviewEvidenceForm, type ReviewEvidence } from './ReviewEvidenceForm';
 import React, { useState } from 'react';
 import {
   AlertTriangle,
@@ -23,6 +24,7 @@ import { QaV3GovernancePanel, ValidationV3MacoInterfacePanel } from './QcQaV3Pan
  * STAGE 05 · QA / QMS (8-GATE BRBE, ICH Q9 RPN, CAPA EFFECTIVENESS & QP RELEASE)
  * ===================================================================== */
 interface QaStageProps {
+  focusGovernance?: boolean;
   program: CrdmoProgram;
   activeRole: RoleId;
   activeActor: string;
@@ -38,12 +40,15 @@ interface QaStageProps {
     | Promise<{ ok: boolean; message: string; blockers?: string[] }>;
   onTriggerPostReleaseOot: (timepoint: string, detail: string) => void;
   onToggleLmsTraining: (actorName: string) => void;
-  onApproveCcQta: (ccId: string) => void;
+  onApproveCcQta: (ccId: string, evidence: ReviewEvidence) => Promise<{ok: boolean; message: string}>;
+  onResolvePostEvent: (id: string, evidence: ReviewEvidence) => Promise<{ok: boolean; message: string}>;
+  onOpenAssessment: (id: string) => void;
   onSignAtr: () => void;
   onJumpStage: (stage: StageId) => void;
 }
 
 export const QaStageView: React.FC<QaStageProps> = ({
+  focusGovernance,
   program,
   activeRole,
   activeActor,
@@ -52,7 +57,7 @@ export const QaStageView: React.FC<QaStageProps> = ({
   onSubmitRelease,
   onTriggerPostReleaseOot,
   onToggleLmsTraining,
-  onApproveCcQta,
+  onApproveCcQta, onResolvePostEvent, onOpenAssessment,
   onSignAtr,
   onJumpStage,
 }) => {
@@ -61,7 +66,7 @@ export const QaStageView: React.FC<QaStageProps> = ({
   const brbeGates = computeBrbeGates(program);
   const blockers = getReleaseBlockers(program);
   const passedBrbe = brbeGates.filter((g) => g.passed).length;
-  const [qaTab, setQaTab] = useState<'brbe' | 'governance'>('brbe');
+  const [qaTab, setQaTab] = useState<'brbe' | 'governance'>(focusGovernance ? 'governance' : 'brbe');
 
   const [showReleaseModal, setShowReleaseModal] = useState(false);
   const [decision, setDecision] = useState<'release_lot' | 'return_for_investigation' | 'reject_lot'>(
@@ -69,7 +74,7 @@ export const QaStageView: React.FC<QaStageProps> = ({
   );
   const [signerName, setSignerName] = useState(isQa ? activeActor : 'qp.lin.wei');
   const [signingMeaning, setSigningMeaning] = useState(
-    'I certify as independent Qualified Person (21 CFR Part 11) that this disposition reflects full 8-gate BRBE review.'
+    'I certify that this disposition reflects the ten-gate BRBE review.'
   );
   const [rationale, setRationale] = useState('');
   const [modalError, setModalError] = useState<{ message: string; blockers?: string[] } | null>(null);
@@ -158,6 +163,7 @@ export const QaStageView: React.FC<QaStageProps> = ({
           program={program}
           activeRole={activeRole}
           onToggleLmsTraining={onToggleLmsTraining}
+          onOpenAssessment={onOpenAssessment}
           onApproveCcQta={onApproveCcQta}
           onSignAtr={onSignAtr}
         />
@@ -218,7 +224,7 @@ export const QaStageView: React.FC<QaStageProps> = ({
         ) : (
           <div className="divide-y divide-slate-100">
             {qa.deviations.map((dev) => (
-              <div key={dev.deviation_id} className="p-5 space-y-3 text-xs">
+              <div key={dev.deviation_id} id={`record-${dev.deviation_id}`} tabIndex={-1} className="p-5 space-y-3 text-xs">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -357,7 +363,9 @@ export const QaStageView: React.FC<QaStageProps> = ({
                 <span className="font-semibold">{ev.event_id} · {ev.timepoint} 批后事件</span>
                 <span>{ev.resolved ? '已复审关闭' : '待重新签批处置'}</span>
               </div>
-              <p className="mt-1">{ev.detail}</p>
+              <p className="my-2">{ev.detail}</p>
+              {ev.resolved ? <p>复审依据 {ev.record_id} · {ev.resolution}</p> : isQa &&
+                <ReviewEvidenceForm label="登记批后复审核查结论" onSave={evidence => onResolvePostEvent(ev.event_id, evidence)} />}
             </div>
           ))}
 
@@ -386,10 +394,10 @@ export const QaStageView: React.FC<QaStageProps> = ({
               <div>
                 <h3 className="text-base font-semibold text-slate-900">提交批次放行决策（21 CFR Part 11 风格控制原型）</h3>
                 <p className="text-xs text-slate-500 mt-0.5 font-mono">
-                  10 门禁进度 {passedBrbe}/10 · v{program.version} · 指纹 {program.state_fingerprint.slice(0, 14)}…
+                  批次 {program.manufacturing.batch_lot_id} · 10 门禁进度 {passedBrbe}/10 · v{program.version} · 指纹 {program.state_fingerprint.slice(0, 14)}…
                 </p>
               </div>
-              <button type="button" onClick={() => setShowReleaseModal(false)} className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
+              <button type="button" aria-label="关闭批次签批" onClick={() => setShowReleaseModal(false)} className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>

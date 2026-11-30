@@ -21,3 +21,5 @@
 *.pth
 *.bin
 *.pkl
+
+/.models/
