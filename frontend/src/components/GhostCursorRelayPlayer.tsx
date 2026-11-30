@@ -47,6 +47,17 @@ export interface RelayStep {
   waitAfterMs: number;
 }
 
+export interface ValueComparisonSpec {
+  headline: string;
+  beforeSteps: string[];
+  afterSteps: string[];
+  manualMinutes: number;
+  aiTargetMinutes: number;
+  targetSavingPct: number;
+  guardrailHighlight: string;
+  caveat: string;
+}
+
 export interface RelayTaskSpec {
   id: RelayTaskId;
   code: string;
@@ -54,6 +65,7 @@ export interface RelayTaskSpec {
   title: string;
   subtitle: string;
   rolesChain: string;
+  valueComparison: ValueComparisonSpec;
   steps: RelayStep[];
 }
 
@@ -110,6 +122,27 @@ export const RELAY_TASKS: RelayTaskSpec[] = [
     title: '异常调查 → 工艺窗口修订 → QA 立案与 409 硬拦截',
     subtitle: '车间纯化洗脱 pH 偏离且下游聚体超标，三角色接力查根因、改工艺并防违规放行',
     rolesChain: 'MES 赵工 → CMC 陈工 → QA 林总',
+    valueComparison: {
+      headline: '将跨系统偏差取证、变更影响评估与批放行审核从“人肉拼接”升级为“证据锚定闭环”',
+      beforeSteps: [
+        '人工登录 MES、Empower/LIMS、QMS 分别导出截图与记录',
+        '手动对齐时间戳与历史批次，容易先入为主遗漏实验室反证',
+        '人工翻查配方、分析方法与稳定性表格，逐条估算变更影响',
+        '手动整理偏差报告与验证草案，跨部门邮件往返容易错用旧版本',
+        'QA 逐页通读 300+ 页批记录，耗时且存在疲劳误放行风险',
+      ],
+      afterSteps: [
+        '提出业务目标或点击告警，AI 自动跨系统拉齐因果时间线与正反证据天平',
+        '确定性规则扫描 6 大受控领域，缺少实测数据时主动触发「AI 拒答保护」',
+        '人工 1 秒点击高亮右侧原件核查真伪，锁定版本指纹无缝移交 QA 立案',
+        'QA 按异常审核折叠常规项，服务端 10 项门禁 HTTP 409 零容错硬兜底',
+      ],
+      manualMinutes: 120,
+      aiTargetMinutes: 30,
+      targetSavingPct: 75,
+      guardrailHighlight: '关键异常漏检率 0% · HTTP 409 门禁硬拦截 · SHA-256 全链路审计',
+      caveat: '示例产品目标，实际节时收益与专家修改率尚待企业真实历史批次对照评测验证。',
+    },
     steps: [
       {
         id: 't1-1',
@@ -303,6 +336,26 @@ export const RELAY_TASKS: RelayTaskSpec[] = [
     title: 'SPC 预警 → CMC 降压优化 → Stale 重评 → QA 立案 → 客户确认 → 车间 EBR 按新参数生产闭环',
     subtitle: '从聚体爬坡预警到工艺降压审批，最终真正下发车间 MES/EBR 按 0.88 bar 实操生产并写入 SHA-256 审计链',
     rolesChain: 'CMC 陈工 → QA 林总 → 申办方 Helios → 车间 MES/EBR 实操 → 审计归档',
+    valueComparison: {
+      headline: '从“超标后报废救火”升级为“SPC 事前预警 + 版本防呆重评 + 生产实测验证有效”的真闭环',
+      beforeSteps: [
+        '单看 LIMS 检验单均“合格”，人工难以及时察觉跨批次聚体连续爬坡趋势',
+        '人工收集多系统影响依据，审批期间底层配方若被更新极易误批过期草案',
+        '手动撰写跨部门变更方案，再人工整理脱敏版文档邮件通知外部申办方',
+        '车间 EBR 执行结果与后续 LIMS 验证数据割裂，变更是否有效靠事后人工复盘',
+      ],
+      afterSteps: [
+        '四系统实时串联 SPC 趋势提前预警，CMC 主动下调跨膜压防 ADC 剪切聚集',
+        '底层配方一旦变动，State Fingerprint 自动标红 Stale 锁死旧评估、一键重评',
+        'QA 签批立案并零泄露同步申办方确认，车间 EBR 实测合规自动点亮',
+        'LIMS 回传 1.18% 实测值，SPC 曲线拐头向下验证变更有效并刻录 SHA-256 账本',
+      ],
+      manualMinutes: 180,
+      aiTargetMinutes: 40,
+      targetSavingPct: 78,
+      guardrailHighlight: 'State Fingerprint 100% 阻断过期审批 · PDCA 实测有效性验证闭环',
+      caveat: '示例产品目标，实际收益尚待企业试点对照评测；AI 草案不替代 QA 独立审批。',
+    },
     steps: [
       {
         id: 't2-0-trigger',
@@ -643,6 +696,26 @@ export const RELAY_TASKS: RelayTaskSpec[] = [
     title: '合规放行 CoA → 批后 6M 突发超标反向重开 → 外部客户 CoA 实时撤销',
     subtitle: '已放行交付的商业化批次 6 个月后突发稳定性异常，如何自动重开复审并零延迟撤销外部客户 CoA？',
     rolesChain: 'QA 林总 (核验放行) → 突发 6M 异常重开 → 外部申办方 (实时同步撤销) → 审计归档',
+    valueComparison: {
+      headline: '消除“内部已重开复审、外部客户仍在使用旧 PDF CoA”的重大质量信任风险',
+      beforeSteps: [
+        '批放行后导出静态 PDF CoA 邮件发给客户，发出即失控、无法实时同步状态',
+        '6M 长期留样出现趋势异常时，人工跨部门查批号、发紧急通知耗时数天',
+        '客户频繁追问进度时，人工手工脱敏整理邮件，存在泄露内部偏差/OOS 风险',
+        '质量重开与客户通知记录分散在邮件和不同系统中，迎检追溯极慢',
+      ],
+      afterSteps: [
+        'QA 核验 10/10 门禁一键签发带 SHA-256 防伪哈希的受控电子 CoA',
+        '登记 6M 批后稳定性异常后，系统原子重开复审并自动撤销外部 CoA',
+        '外部申办方零泄露门户毫秒级同步撤销状态，AI 问答严格受租户白名单隔离',
+        '全生命周期状态流转自动写入不可篡改 ALCOA+ 审计链，一键迎检',
+      ],
+      manualMinutes: 90,
+      aiTargetMinutes: 15,
+      targetSavingPct: 83,
+      guardrailHighlight: '内外部质量状态 0 延迟同步 · 申办方零泄露白名单硬隔离',
+      caveat: '示例产品目标，实际通知与追溯节时收益尚待企业合规流程对照评测。',
+    },
     steps: [
       {
         id: 't3-1',
@@ -843,7 +916,9 @@ export const RelayTaskPickerModal: React.FC<RelayTaskPickerModalProps> = ({
                           {task.code}
                         </span>
                         <span className="text-[11px] font-medium text-teal-800">{task.rolesChain}</span>
-                        <span className="font-mono text-[10px] text-slate-400">{task.steps.length} 步实操</span>
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          {task.valueComparison.manualMinutes}min → {task.valueComparison.aiTargetMinutes}min · 目标节时 {task.valueComparison.targetSavingPct}%
+                        </span>
                       </div>
                       <div className="text-sm font-bold text-slate-900">{task.title}</div>
                       <p className="text-xs text-slate-600 leading-relaxed">{task.subtitle}</p>
@@ -880,6 +955,7 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
   const [stepIdx, setStepIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [showSummaryCard, setShowSummaryCard] = useState(false);
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number; visible: boolean }>({
     x: window.innerWidth * 0.5,
     y: window.innerHeight * 0.4,
@@ -894,6 +970,7 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
     setStepIdx(0);
     setPaused(false);
     setFinished(false);
+    setShowSummaryCard(false);
   }, [taskId]);
 
   const step = task?.steps[stepIdx] ?? null;
@@ -1003,6 +1080,8 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
         setStepIdx((i) => i + 1);
       } else {
         setFinished(true);
+        setShowSummaryCard(true);
+        setCursorPos((p) => ({ ...p, visible: false }));
         setStatusNote(`${task.code} 全链路演练圆满完成！`);
       }
     };
@@ -1104,6 +1183,17 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
+                data-demo-id="open-before-after-summary"
+                onClick={() => {
+                  setPaused(true);
+                  setShowSummaryCard(true);
+                }}
+                className="rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 px-2.5 py-1 text-[11px] font-medium text-emerald-200 cursor-pointer"
+              >
+                Before &amp; After 价值对照
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setPaused(true);
                   onOpenPicker();
@@ -1117,6 +1207,7 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
                   type="button"
                   onClick={() => {
                     setFinished(false);
+                    setShowSummaryCard(false);
                     setPaused(false);
                     setStepIdx(0);
                   }}
@@ -1174,6 +1265,150 @@ export const GhostCursorRelayPlayer: React.FC<GhostCursorRelayProps> = ({
           </div>
         </div>
       </div>
+
+      {/* 3. Executive Before & After Value Comparison Modal (auto-opens upon Task completion or on demand) */}
+      {showSummaryCard && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Before & After 业务价值对照复盘"
+        >
+          <div className="w-full max-w-3xl rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+            {/* Modal Header */}
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-[10px] font-semibold">
+                    {finished ? '演练闭环复盘 · VALUE SUMMARY' : '产品价值对照 · BEFORE & AFTER'}
+                  </span>
+                  <span className="font-mono text-xs text-teal-200">{task.code}</span>
+                </div>
+                <h3 className="text-base font-bold text-white">{task.valueComparison.headline}</h3>
+              </div>
+              <button
+                type="button"
+                data-demo-id="close-before-after-modal"
+                onClick={() => setShowSummaryCard(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {/* Before vs After Two-Column Contrast */}
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-700">Before · 传统方式</span>
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700">
+                      孤岛人工串联
+                    </span>
+                  </div>
+                  <ul className="space-y-2 text-xs text-slate-600">
+                    {task.valueComparison.beforeSteps.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2 leading-relaxed">
+                        <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-600 font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                          {i + 1}
+                        </span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-teal-950">After · BioVeritas</span>
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-teal-700 text-white">
+                      AI 证据锚定闭环
+                    </span>
+                  </div>
+                  <ul className="space-y-2 text-xs text-teal-950">
+                    {task.valueComparison.afterSteps.map((line, i) => (
+                      <li key={i} className="flex items-start gap-2 leading-relaxed">
+                        <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Quantified Product Target Strip */}
+              <div className="rounded-xl border border-slate-200 bg-slate-900 text-white p-4 space-y-3">
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div className="rounded-lg bg-white/5 border border-white/10 p-3">
+                    <div className="text-[11px] text-slate-400">人工耗时假设</div>
+                    <div className="mt-1 font-mono text-2xl font-bold text-slate-200">
+                      {task.valueComparison.manualMinutes} <span className="text-xs font-normal">min</span>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-teal-500/15 border border-teal-400/30 p-3">
+                    <div className="text-[11px] text-teal-200">AI 辅助目标</div>
+                    <div className="mt-1 font-mono text-2xl font-bold text-teal-300">
+                      {task.valueComparison.aiTargetMinutes} <span className="text-xs font-normal">min</span>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-emerald-500/20 border border-emerald-400/40 p-3">
+                    <div className="text-[11px] text-emerald-200">目标节时</div>
+                    <div className="mt-1 font-mono text-2xl font-bold text-emerald-300">
+                      {task.valueComparison.targetSavingPct}%
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px]">
+                  <span className="text-amber-300 font-medium">
+                    合规安全底线：{task.valueComparison.guardrailHighlight}
+                  </span>
+                  <span className="text-slate-400">{task.valueComparison.caveat}</span>
+                </div>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowSummaryCard(false);
+                    onOpenPicker();
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  演练其他业务 Task
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowSummaryCard(false);
+                      setFinished(false);
+                      setPaused(false);
+                      setStepIdx(0);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-xs font-medium text-teal-900 hover:bg-teal-100 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> 重演本 Task
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowSummaryCard(false);
+                      if (finished) onClose();
+                      else setPaused(false);
+                    }}
+                    className="rounded-lg bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+                  >
+                    {finished ? '完成并返回自由操作' : '关闭并继续演练'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };

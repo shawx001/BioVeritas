@@ -65,11 +65,13 @@ export const LiveConnectedOverview: React.FC<LiveConnectedOverviewProps> = ({
   );
   const openDevs = program.qa.deviations.filter((d) => d.status !== 'closed');
 
-  // Build SPC / OOT chart data combining historical HMW lots + current batch SEC/HMW assay
-  const currentHmwAssay = program.qc.assays.find((a) =>
-    (a.test_name + ' ' + a.method_code).toUpperCase().includes('HMW') ||
-    (a.test_name + ' ' + a.method_code).toUpperCase().includes('SEC')
+  // Build SPC / OOT chart data combining historical HMW lots + latest SEC/HMW assay reading
+  const hmwAssays = program.qc.assays.filter(
+    (a) =>
+      (a.test_name + ' ' + a.method_code).toUpperCase().includes('HMW') ||
+      (a.test_name + ' ' + a.method_code).toUpperCase().includes('SEC')
   );
+  const currentHmwAssay = hmwAssays.length > 0 ? hmwAssays[hmwAssays.length - 1] : undefined;
   const currentHmwVal = currentHmwAssay
     ? Number(currentHmwAssay.observed_value.match(/\d+(?:\.\d+)?/)?.[0] ?? 0)
     : null;
@@ -83,7 +85,7 @@ export const LiveConnectedOverview: React.FC<LiveConnectedOverviewProps> = ({
     ...(currentHmwVal && currentHmwVal > 0
       ? [
           {
-            lot: `本批 (${program.manufacturing.batch_lot_id.slice(-4)})`,
+            lot: hmwAssays.length > 1 ? '新工艺验证批' : `本批 (${program.manufacturing.batch_lot_id.slice(-4)})`,
             hmw: currentHmwVal,
             isCurrent: true,
           },
@@ -376,7 +378,7 @@ export const LiveConnectedOverview: React.FC<LiveConnectedOverviewProps> = ({
                   contentStyle={{ fontSize: 11, borderRadius: 8, borderColor: '#cbd5e1' }}
                   formatter={(v: unknown) => [`${v}%`, 'HMW 聚体含量']}
                 />
-                <ReferenceLine y={2.0} stroke="#e11d48" strokeDasharray="4 4" label={{ value: '标准上限 2.0%', position: 'insideTopRight', fontSize: 10, fill: '#be123c' }} />
+                <ReferenceLine y={2.0} stroke="#e11d48" strokeDasharray="4 4" label={{ value: '标准上限 2.0%', position: 'insideTopLeft', fontSize: 10, fill: '#be123c' }} />
                 <ReferenceLine y={ucl} stroke="#d97706" strokeDasharray="3 3" label={{ value: `UCL ${ucl}%`, position: 'insideBottomRight', fontSize: 10, fill: '#b45309' }} />
                 <Line
                   type="monotone"
