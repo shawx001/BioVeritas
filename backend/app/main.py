@@ -13,7 +13,7 @@ from .auth import actor_info, sponsor_directory
 from .db import ConflictError, RELEASE_ACTION, Store
 from .programs import new_program, seeds, sponsor_view, summarize
 from .schemas import FixedReferenceRequest, ModalityDistributionRequest, NewProgram
-from .services import quality, records, recipe_search
+from .services import data_ingestion, quality, records, recipe_search
 from .services.gemini_copilot import ask_copilot, get_gemini_model, is_gemini_configured
 from .services.gpu_bio_models import fixed_inference, latest_reference, reference_check
 from .services.impact_analysis import build_impact_assessment
@@ -175,6 +175,50 @@ def create_app(database_url=None, *, guided_demo=False):
     @app.get(PREFIX+"/programs/{program_id}/release-gates")
     def release_gates(program_id:str,identity=Depends(actor_info)):
         return quality.gates(get(program_id))
+
+    @app.post(PREFIX+"/demo/reset-all")
+    def reset_local_sandbox(identity=Depends(actor_info)):
+        nonlocal store
+        if identity[0] == "sponsor":
+            raise HTTPException(403, "Sponsor access denied")
+        url_str = str(store.engine.url)
+        if not url_str.startswith("sqlite"):
+            raise HTTPException(409, "Reset is only available for local SQLite workspace")
+        db_file = store.engine.url.database
+        store.engine.dispose()
+        if db_file and db_file != ":memory:":
+            p_file = Path(db_file)
+            if p_file.exists():
+                p_file.unlink()
+        replacement = Store(url_str)
+        replacement.initialize(seeds())
+        store = replacement
+        app.state.store = replacement
+        return envelope(200, "已重置 WX-409、WX-712、WX-208 至初始干净状态", programs=store.list_programs())
+
+    @app.post(PREFIX+"/programs/{program_id}/ingest/records")
+    def ingest_records(program_id:str,body:dict=Body(...),identity=Depends(actor_info)):
+        role,actor=identity
+        if role=="sponsor":
+            raise HTTPException(403,"Sponsor access denied")
+        p=get(program_id)
+        source_system=str(body.get("source_system","")).strip()
+        csv_text=body.get("csv_text")
+        rows=body.get("rows")
+        try:
+            parsed_rows=data_ingestion.parse_csv_rows(csv_text) if isinstance(csv_text,str) and csv_text.strip() else rows
+            if not isinstance(parsed_rows,list) or not parsed_rows:
+                raise ValueError("请提供 csv_text 或非空的 rows 数组")
+            updated,summary=data_ingestion.ingest_external_records(p,source_system,parsed_rows,actor)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+        action=f"INGEST_{summary['source_system'].upper()}"
+        reason=(
+            f"接入 {summary['source_system']} 数据 {summary['records_processed']} 条"
+            + (f"（自动识别异常 {len(summary['anomalies_detected'])} 项）" if summary["anomalies_detected"] else "（全部在控）")
+        )
+        saved=store.save(summarize(updated),p["version"],actor,role,action,reason,"manufacturing",coa=None)
+        return envelope(200,reason,program=saved,ingestion_summary=summary)
 
     @app.get(PREFIX+"/programs/{program_id}/reference-identity/{variant_id}")
     def reference_identity(program_id:str, variant_id:str, identity=Depends(actor_info)):
@@ -388,13 +432,31 @@ def create_app(database_url=None, *, guided_demo=False):
             if body.get("expected_version") != p["version"]:
                 raise HTTPException(409,"卷宗已更新，请重新确认配方")
             phase=next((x for x in p["cmc"]["biovia_recipe"]["phases"] if x["phase_code"]==body.get("phase_code")),None)
-            if not phase or program_id!="WX-409" or phase["phase_code"]!="PH-ELUTE-01":
-                raise HTTPException(422,"当前步骤尚未配置变更验证计划")
+            if not phase:
+                raise HTTPException(422,"未在当前受控配方中找到指定步骤")
             value=str(body.get("target_value","")).strip()
-            if not re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]{1,16})?",value) or not 0<=float(value)<=14 or float(value)==phase["setpoint"]:
-                raise HTTPException(422,"请输入有效且不同于当前设定的 pH 数值")
-            body=dict(change_type="elution_ph_window",change_title=f'{phase["phase_code"]} · {phase["param_name"]}变更',
-                      change_from=f'pH {phase["setpoint"]}（受控 Recipe）',change_to=f"pH {value}")
+            if not value or len(value)>40:
+                raise HTTPException(422,"请输入有效的拟议目标值")
+            is_ph = "PH" in (phase.get("param_name","") + " " + phase.get("unit","")).upper()
+            if is_ph:
+                if not re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]{1,16})?",value) or not 0<=float(value)<=14 or float(value)==phase["setpoint"]:
+                    raise HTTPException(422,"请输入有效且不同于当前设定的 pH 数值 (0–14)")
+                change_type="elution_ph_window"
+                change_from=f'pH {phase["setpoint"]}（受控 Recipe）'
+                change_to=f"pH {value}"
+            else:
+                try:
+                    num=float(value)
+                except ValueError:
+                    raise HTTPException(422,"请输入有效的数值目标")
+                if num==float(phase["setpoint"]):
+                    raise HTTPException(422,"拟议目标值需不同于当前设定值")
+                unit=phase.get("unit","")
+                change_type="recipe_param_change"
+                change_from=f'{phase["setpoint"]} {unit}（受控 Recipe）'.strip()
+                change_to=f'{value} {unit}'.strip()
+            body=dict(change_type=change_type,change_title=f'{phase["phase_code"]} · {phase["param_name"]}变更',
+                      change_from=change_from,change_to=change_to)
         all_progs=store.list_programs()
         record=build_impact_assessment(p,all_progs,actor,role,change_spec=body if isinstance(body,dict) else None)
         if structured:

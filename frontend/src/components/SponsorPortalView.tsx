@@ -56,6 +56,7 @@ export const SponsorPortalView: React.FC<SponsorPortalViewProps> = ({
         </div>
         <button
           type="button"
+          data-demo-id="sponsor-exit-btn"
           onClick={onExitSponsorMode}
           className="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-medium text-amber-900 hover:bg-amber-50 cursor-pointer"
         >

@@ -9,6 +9,8 @@ import {
   Download,
   FlaskConical,
   GitBranch,
+  Play,
+  Plug,
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
@@ -89,8 +91,16 @@ import type { StoryDemoSpec } from './lib/regulatoryTerms';
 import type { CampaignSubTab } from './components/AiDiscoveryCampaign';
 import type { InSilicoCampaignResult, TradeoffPresetId } from './lib/inSilicoDiscovery';
 import type { AgentProposalAction } from './lib/crdmoAgentEngine';
-import { CORE_WORKSPACES, workspaceForStage } from './lib/manufacturingWorkspace';
-import { button, GuidedDemo, InvestigationSummary, ReviewSummary, WorkspaceHome, MANUFACTURING_STORIES } from './components/ManufacturingWorkspace';
+import { workspaceForStage } from './lib/manufacturingWorkspace';
+import { button, GuidedDemo, InvestigationSummary, ReviewSummary, MANUFACTURING_STORIES } from './components/ManufacturingWorkspace';
+import { SplitDecisionWorkbench, type WorkbenchTab } from './components/SplitDecisionWorkbench';
+import { DataConnectorModal } from './components/DataConnectorModal';
+import {
+  GhostCursorRelayPlayer,
+  type RelayStep,
+  type RelayTaskId,
+  RelayTaskPickerModal,
+} from './components/GhostCursorRelayPlayer';
 
 const ROLE_LABELS: Record<RoleId, string> = {
   scientist: 'CMC 工艺工程师', production: 'EBR / MES 工程师', qa: 'QA 质量负责人',
@@ -115,8 +125,13 @@ export function App() {
   const [programs, setPrograms] = useState<CrdmoProgram[]>(() =>
     createInitialCrdmoPrograms().map(recomputeGates)
   );
-  const [activeRoleId, setActiveRoleId] = useState<RoleId>(() => readStored('bv-role', 'qa'));
+  const [activeRoleId, setActiveRoleId] = useState<RoleId>(() => readStored('bv-role', 'scientist'));
   const [viewMode, setViewMode] = useState<'workspace' | 'queue' | 'binder' | 'guided'>('workspace');
+  const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTab>('overview');
+  const [showPmNotes, setShowPmNotes] = useState(false);
+  const [showConnectorModal, setShowConnectorModal] = useState(false);
+  const [showRelayPicker, setShowRelayPicker] = useState(false);
+  const [activeRelayTaskId, setActiveRelayTaskId] = useState<RelayTaskId | null>(null);
   const [activeProgramId, setActiveProgramId] = useState<string>(() => readStored('bv-program', 'WX-409'));
   const [activeStage, setActiveStage] = useState<StageId>('qa');
   const [recordFocus, setRecordFocus] = useState<{ stage: StageId; id: string } | null>(null);
@@ -425,6 +440,19 @@ export function App() {
   }
 
   const isSponsorMode = activeRoleId === 'sponsor';
+
+  const handleRelayContextSwitch = useCallback((ctx: NonNullable<RelayStep['switchContext']>) => {
+    setViewMode('workspace');
+    setShowConnectorModal(false);
+    setShowAgentDrawer(false);
+    setToast(null);
+    if (ctx.programId) setActiveProgramId(ctx.programId);
+    if (ctx.sponsorTenant) setSponsorTenant(ctx.sponsorTenant);
+    if (ctx.roleId) setActiveRoleId(ctx.roleId);
+    if (ctx.tab) setWorkbenchTab(ctx.tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const focusedChange = showImpactPanel && taskIntent != null && activeStage === 'cmc';
   const currentWorkspace = viewMode === 'binder' ? workspaceForStage(activeStage) : 'home';
   const pidEnc = encodeURIComponent(activeProgram.program_id);
@@ -456,7 +484,7 @@ export function App() {
                 <div className="text-sm font-semibold tracking-tight flex items-center gap-1.5">
                   BioVeritas
                   <span className="hidden sm:inline font-mono text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/10 text-teal-200 whitespace-nowrap">
-                    AI EBR
+                    Biologics Quality AI
                   </span>
                 </div>
               </div>
@@ -498,6 +526,64 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {!isSponsorMode && (
+              <label className="text-xs text-slate-300">
+                <span className="sr-only">当前项目及批次</span>
+                <select
+                  value={activeProgram.program_id}
+                  onChange={(event) => {
+                    setActiveProgramId(event.target.value);
+                    setRecordFocus(null);
+                    setTaskIntent(null);
+                    closeCopilot();
+                  }}
+                  className="max-w-[230px] rounded-lg border border-white/20 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                >
+                  {programs.map((p) => (
+                    <option key={p.program_id} value={p.program_id}>
+                      {p.program_id} · {p.manufacturing.batch_lot_id} ({p.qa.lot_status === 'released' ? '已放行' : '待闭环'})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!isSponsorMode && (
+              <button
+                type="button"
+                onClick={() => setShowRelayPicker(true)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 border ${
+                  activeRelayTaskId
+                    ? 'bg-amber-400 text-slate-950 border-amber-300'
+                    : 'bg-white/10 hover:bg-white/20 text-amber-200 border-amber-300/40'
+                }`}
+                title="选择 3 大真实业务 Task（WX-409 / WX-712 / WX-208）启动拟人光标接力演练"
+              >
+                <Play className="w-3 h-3 fill-current" />
+                {activeRelayTaskId ? '接力演练中' : '全链路接力演练 (3 Task)'}
+              </button>
+            )}
+            {!isSponsorMode && (
+              <button
+                type="button"
+                data-demo-id="header-open-connector"
+                onClick={() => setShowConnectorModal(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                title="通过 CSV 或 REST Webhook 接入真实 MES / LIMS / Recipe 数据"
+              >
+                <Plug className="w-3.5 h-3.5" />
+                数据接入 (MES/LIMS)
+              </button>
+            )}
+            <button
+              type="button"
+              data-demo-id="header-open-audit"
+              onClick={() => setShowAuditModal(true)}
+              className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-slate-200 text-[11px] font-medium hover:bg-white/15 whitespace-nowrap cursor-pointer shrink-0"
+              title="查看 SHA-256 不可篡改审计账本"
+            >
+              <Download className="w-3.5 h-3.5 text-teal-300" />
+              审计账本 ({activeProgram.audit_trail.length})
+            </button>
             <button
               type="button"
               onClick={() => setShowGlossaryModal(true)}
@@ -510,6 +596,7 @@ export function App() {
             {isSponsorMode && (
               <button
                 type="button"
+                data-demo-id="sponsor-copilot-btn"
                 onClick={() => setShowAgentDrawer(true)}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/20 border border-teal-300/30 text-teal-100 text-[11px] font-medium hover:bg-teal-500/30 whitespace-nowrap cursor-pointer shrink-0"
               >
@@ -526,27 +613,6 @@ export function App() {
             </label>
           </div>
         </div>
-        {!isSponsorMode && <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 pb-2">
-          <nav aria-label="主导航" className="grid w-full grid-cols-2 gap-1 sm:flex sm:w-auto">
-            {CORE_WORKSPACES.map((space) => <button key={space.id} type="button"
-              aria-current={currentWorkspace === space.id ? 'page' : undefined}
-              onClick={() => space.id === 'process' ? startTask('', 'impact') : space.stage ? openStage(space.stage) : setViewMode('workspace')}
-              className={`shrink-0 rounded-lg px-2.5 py-2 text-xs font-medium sm:text-sm ${currentWorkspace === space.id ? 'bg-teal-700 text-white' : 'text-slate-200 hover:bg-white/10'}`}>
-              {space.title}
-            </button>)}
-          </nav>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="text-xs text-slate-300">
-              <span className="sr-only">当前项目及批次</span>
-              <select value={activeProgram.program_id} onChange={(event) => {
-                setActiveProgramId(event.target.value); setRecordFocus(null); setTaskIntent(null); closeCopilot();
-              }} className="max-w-[220px] rounded-lg border border-white/20 bg-slate-900 p-1.5 text-xs">
-                {programs.map((p) => <option key={p.program_id} value={p.program_id}>{p.program_id} · {p.manufacturing.batch_lot_id}</option>)}
-              </select>
-            </label>
-            <button type="button" onClick={() => openStage('discovery')} className="rounded-lg px-2 py-1.5 text-xs text-slate-300 hover:bg-white/10">Advanced Tools</button>
-          </div>
-        </div>}
       </header>
 
       {/* Toast Notification Bar */}
@@ -607,15 +673,81 @@ export function App() {
               );
             }}
             onExitSponsorMode={() => {
-              setActiveRoleId('qa');
-              setViewMode('binder');
+              closeCopilot();
+              setActiveRoleId('scientist');
+              setViewMode('workspace');
             }}
           />
         ) : viewMode === 'workspace' ? (
-          <WorkspaceHome key={demoRevision + activeProgram.program_id + activeRole.id} actor={activeRole} program={activeProgram} programs={programs} role={activeRoleId}
-            onResume={id => {startTask('', 'impact'); setResumeAssessment(id);}}
-            onAsk={startTask} onOpen={openStage} onGuided={() => setViewMode('guided')}
-            onQueue={() => setViewMode('queue')} onAudit={() => setShowAuditModal(true)} />
+          <SplitDecisionWorkbench
+            activeTab={workbenchTab}
+            onTabChange={setWorkbenchTab}
+            program={activeProgram}
+            programs={programs}
+            activeRole={activeRole}
+            backendConnected={health.connected}
+            showPmNotes={showPmNotes}
+            onTogglePmNotes={() => setShowPmNotes((v) => !v)}
+            onSelectProgram={(pid) => {
+              setActiveProgramId(pid);
+              setToast(null);
+            }}
+            onSwitchRole={(role) => handleRoleSwitch(role)}
+            onSwitchRoleAndTab={(role, tab) => {
+              handleRoleSwitch(role);
+              setWorkbenchTab(tab);
+            }}
+            onProgramUpdated={(updated, msg, ok = true) => {
+              setPrograms((prev) => prev.map((p) => (p.program_id === updated.program_id ? updated : p)));
+              setToast({ ok, status: 200, message: msg });
+            }}
+            onOpenAudit={() => setShowAuditModal(true)}
+            onOpenConnector={() => setShowConnectorModal(true)}
+            onAskCopilot={(prompt) => {
+              if (prompt) {
+                setCopilotSeedPrompt(prompt);
+                setAutoSubmitPrompt(true);
+              }
+              setShowAgentDrawer(true);
+            }}
+            onSubmitRelease={async (dec, signer, meaning, rat) => {
+              const res = await runAction(
+                () =>
+                  callServerAction(
+                    activeRoleId,
+                    activeRole.actorName,
+                    `/programs/${pidEnc}/qa/release`,
+                    'POST',
+                    {
+                      decision: dec,
+                      signer_name: signer,
+                      signing_meaning: meaning,
+                      rationale: rat,
+                    },
+                    activeProgram.version
+                  ),
+                () => actionQaReleaseDecision(activeProgram, dec, signer, meaning, rat, activeRoleId),
+                true
+              );
+              return { ok: res.ok, status: res.status, message: res.message, blockers: res.blockers };
+            }}
+            onTriggerPostReleaseOot={async (tp, detail) => {
+              const res = await runAction(
+                () =>
+                  callServerAction(
+                    activeRoleId,
+                    activeRole.actorName,
+                    `/programs/${pidEnc}/qa/post-release-events`,
+                    'POST',
+                    { event_type: 'stability_oot', timepoint: tp, detail },
+                    activeProgram.version
+                  ),
+                () => actionTriggerPostReleaseEvent(activeProgram, tp, detail, activeRole.actorName, activeRoleId),
+                true
+              );
+              return { ok: res.ok, message: res.message };
+            }}
+          />
         ) : viewMode === 'guided' ? (
           <GuidedDemo onStart={startStory} onReset={() => void restoreDemo()} resetting={resetting}
             connectedDemo={Boolean(health.guided_demo)} />
@@ -1511,7 +1643,49 @@ export function App() {
         }}
       />
       <AuditLedgerModal open={showAuditModal} onClose={() => setShowAuditModal(false)} program={activeProgram} />
+      <DataConnectorModal
+        open={showConnectorModal}
+        onClose={() => setShowConnectorModal(false)}
+        program={activeProgram}
+        activeRole={activeRole}
+        backendConnected={health.connected}
+        onProgramUpdated={(updated, msg, ok = true) => {
+          setPrograms((prev) => prev.map((p) => (p.program_id === updated.program_id ? updated : p)));
+          setToast({ ok, status: 200, message: msg });
+        }}
+      />
       {showGlossaryModal && <RegulatoryGlossaryModal onClose={() => setShowGlossaryModal(false)} />}
+      <RelayTaskPickerModal
+        open={showRelayPicker}
+        onClose={() => setShowRelayPicker(false)}
+        onSelectTask={(tid) => setActiveRelayTaskId(tid)}
+        resettingSandbox={resetting}
+        onResetSandbox={async () => {
+          if (!health.connected || resetting) return;
+          setResetting(true);
+          try {
+            const res = await callServerAction('qa', 'qp.lin.wei', '/demo/reset-all', 'POST', {});
+            const fresh = (res as unknown as { programs?: CrdmoProgram[] }).programs;
+            if (res.ok && Array.isArray(fresh) && fresh.length > 0) {
+              setPrograms(fresh.map(recomputeGates));
+              setActiveProgramId('WX-409');
+              setWorkbenchTab('overview');
+              setToast({ ok: true, status: 200, message: '已重置 WX-409、WX-712、WX-208 至初始干净状态，可直接开演！' });
+            } else {
+              await syncFromBackend(activeRoleId, activeRole.actorName, sponsorTenant);
+              setToast({ ok: res.ok, status: res.status, message: res.message });
+            }
+          } finally {
+            setResetting(false);
+          }
+        }}
+      />
+      <GhostCursorRelayPlayer
+        taskId={activeRelayTaskId}
+        onSwitchContext={handleRelayContextSwitch}
+        onOpenPicker={() => setShowRelayPicker(true)}
+        onClose={() => setActiveRelayTaskId(null)}
+      />
     </div>
   );
 }

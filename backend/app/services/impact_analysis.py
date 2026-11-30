@@ -332,19 +332,19 @@ def build_impact_assessment(
     # --- Dimension 3: BIOVIA Recipe ---
     phase_names = [f"{ph.get('phase_name', ph.get('phase_id'))} ({ph.get('param_name', '')})" for ph in phases[:3]]
     recipe_objects = [recipe_label, f"生产基地 {r_snap['site_id']}"] + phase_names
-    if change_type == "elution_ph_window":
+    if change_type in ("elution_ph_window", "recipe_param_change"):
         dim_recipe = _dimension(
             key="biovia_recipe",
             title="BIOVIA 配方",
-            focus_label="受控主配方与纯化工艺参数",
+            focus_label="受控主配方与工艺参数设定点",
             status="confirmed_impact",
             layer="deterministic",
             provenance_tier="computed",
             owner_roles=["cmc", "production"],
             dependent_objects=recipe_objects,
             summary=(
-                f"确定性依赖命中：主配方 {recipe_label} 包含受控洗脱 pH 设定点与 NOR/PAR 边界，"
-                "修改窗口必须升版 BIOVIA 主配方并重新执行 QA 批准与 DCS 回读校验。"
+                f"确定性依赖命中：主配方 {recipe_label} 直接管理「{change_title}」设定点与 NOR/PAR 边界"
+                f"（{change_from} → {change_to}），修改参数必须升版 BIOVIA 主配方并重新执行 QA 批准与 DCS 回读校验。"
             ),
             evidence_gap=None,
         )

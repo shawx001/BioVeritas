@@ -558,7 +558,7 @@ export const AuditLedgerModal: React.FC<AuditModalProps> = ({ open, onClose, pro
               <Download className="w-3.5 h-3.5" />
               导出审计卷宗 JSON
             </button>
-            <button type="button" onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-700 cursor-pointer">
+            <button type="button" data-demo-id="audit-modal-close" onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-700 cursor-pointer">
               <X className="w-4 h-4" />
             </button>
           </div>
